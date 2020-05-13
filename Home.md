@@ -1,1 +1,1 @@
-Welcome to the ldp-analytics wiki!
+Welcome to the wiki for ldp-analytics!
