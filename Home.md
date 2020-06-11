@@ -1,1 +1,1 @@
-Welcome to the wiki for ldp-analytics!
+Welcome to the wiki for folio-analytics!
