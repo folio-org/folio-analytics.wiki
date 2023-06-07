@@ -1,3 +1,11 @@
+## Upcoming Release
+
+### Derived Table Additions and Changes 
+
+### Report Query Additions and Changes
+
+### Documentation Additions and Changes
+
 ## 1.6.0
 
 * __Breaking changes:__ created_location is renamed to bill_to,
