@@ -1,10 +1,22 @@
-## Upcoming Release
+## 1.7.0 - Poppy (November 2023)
 
 ### Derived Table Additions and Changes 
+
+* Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
+* LDP1 table removed: invoice_transactions
+* Metadb table removed: finance_po_inv_transactions
+* Remove extra join from Metadb derived table instance_subjects, instance_notes, instance_series
+* Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
+* Add sample script for loading LDP derived tables
+* Fix po_lines columns in ldp_add_column.conf
 
 ### Report Query Additions and Changes
 
 ### Documentation Additions and Changes
+
+* CHANGES.md removed
+* PORTING.md removed
+* CONTRIBUTING.md updated
 
 ## 1.6.0
 
