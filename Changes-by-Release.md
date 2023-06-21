@@ -20,6 +20,8 @@
 
 ### Report Query Additions and Changes
 
+* Only works as of Orchid: Report query to unpack subject lists [Example only]
+
 ### Documentation Additions and Changes
 
 * CHANGES.md removed
