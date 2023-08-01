@@ -1,8 +1,8 @@
 # MARC queries
 
-## Example of parsing the leader and joining to FOLIO inventory data
+## Identifying records that are suppressed but where status is not deleted
 
-This query extracts the character at position 6 of the leader, which indicates 'type of record'. It also joins MARC data from Source Record Storage to instance data from Inventory. Then it filters to records where type of record is not 'd' ('Manuscript notated music') and where discovery suppress is TRUE.
+This query extracts the character at position 6 of the leader, which is actually the '05' position since the first position is position number '00'. This character indicates 'record status'. The query also joins MARC data from Source Record Storage to instance data from Inventory. Then it filters to records where record status is not 'd' ('Deleted') and where discovery suppress is TRUE.
 
 ```
 SELECT
