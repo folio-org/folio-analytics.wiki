@@ -26,7 +26,7 @@ AND
 
 ## Extract language from 008
 
-This query pulls MARC records where the field is 008 and positions 35-37 (which indicate language) match 'eng'.
+This query pulls MARC records where the field is 008 and positions 35-37 (which indicate language) match 'eng'. This query uses `LIMIT 100` to get only the first 100 records, but you can remove that if you need all of them. Just be cautious with how large of a query that might be!
 
 ```
 SELECT
