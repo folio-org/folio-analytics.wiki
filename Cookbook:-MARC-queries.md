@@ -20,4 +20,19 @@ AND
     ie.discovery_suppress IS TRUE;
 ```
 
-## Example snippet 2
+## Extract language from 008
+
+This query pulls MARC records where the field is 008 and positions 35-37 (which indicate language) match 'eng'.
+
+```
+SELECT
+    sm.instance_id,
+    sm.field,
+    substring(sm.content, 36,3) AS language
+FROM
+    srs_marctab sm
+WHERE
+    (sm.field = '008' AND substring(sm.content, 36,3) IN ('eng'))
+    LIMIT 100
+;
+```
