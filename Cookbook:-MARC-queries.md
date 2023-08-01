@@ -1,6 +1,8 @@
 # MARC queries
 
-## Example of parsing '000' to determine if instance is suppressed
+## Example of parsing the leader and joining to FOLIO inventory data
+
+This query extracts the character at position 6 of the leader, which indicates 'type of record'. It also joins MARC data from Source Record Storage to instance data from Inventory. Then it filters to records where type of record is not 'd' ('Manuscript notated music') and where discovery suppress is TRUE.
 
 ```
 SELECT
