@@ -1,5 +1,9 @@
 # MARC queries
 
+## A note about positions in MARC fields like the leader and 008
+
+MARC positions start with '00'. When you want to extract just part of a text value in SQL, though, the first character is said to be at position number 1. When you write your SQL, you will use the `substring()` function, but you have to add 1 to the normal MARC position numbers to get the correct starting value for your substring. In the examples below, you use the number 6 in the SQL code for the '05' position of the leader, and the number 36 in SQL corresponds to MARC position 35.
+
 ## Identifying records that are suppressed but where status is not deleted
 
 This query extracts the character at position 6 of the leader, which is actually the '05' position since the first position is position number '00'. This character indicates 'record status'. The query also joins MARC data from Source Record Storage to instance data from Inventory. Then it filters to records where record status is not 'd' ('Deleted') and where discovery suppress is TRUE.
