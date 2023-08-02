@@ -40,3 +40,33 @@ WHERE
     LIMIT 100
 ;
 ```
+
+## Concatenating across subfields that are split into multiple rows
+
+```
+SELECT
+    sm.instance_hrid,
+    sm.field,
+    string_agg('$'::varchar || sm.sf || sm.content, '') AS sf_content
+FROM
+    srs_marctab as sm
+WHERE
+    sm.field IN ('336','337','338')
+GROUP BY
+    sm.instance_hrid,
+    sm.field
+```
+
+## Identify records where a particular MARC subfield is missing
+
+Note: this is likely to be very slow, since it has to compare the full list of the instances to a list of instances that do have a particular subfield. If the subfield is already mapped to inventory, it's likely faster to use the Inventory tables or derived tables instead.
+
+```
+# Needs testing!
+SELECT
+    DISTINCT sm1.instance_hrid
+FROM
+    srs_marctab AS sm1
+WHERE NOT EXISTS
+    (SELECT DISTINCT sm2.instance_hrid FROM srs_marctab AS sm2 WHERE sm2.field ='245' AND sm2.sf = 'c')
+```
