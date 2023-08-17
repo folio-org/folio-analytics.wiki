@@ -8,7 +8,7 @@ This query extracts the 'record status' from the leader. The query also joins MA
 
 **A note about positions in MARC fields like the leader and 008**
 
-MARC positions start with '00'. When you want to extract just part of a text value in SQL, though, the first character is said to be at position number 1. When you write your SQL, you will use the `substring()` function, but you have to add 1 to the normal MARC position numbers to get the correct starting value for your substring. In the example below, you use the number 6 in the SQL code for the '05' position of the leader, and the number 36 in SQL corresponds to MARC position 35.
+MARC positions start with '00'. When you want to extract just part of a text value in SQL, though, the first character is said to be at position number 1. When you write your SQL, you will use the `substring()` function, but you have to add 1 to the normal MARC position numbers to get the correct starting value for your substring. In the example below, you use the number 6 in the SQL code for the '05' position of the leader.
 
 ```
 SELECT
