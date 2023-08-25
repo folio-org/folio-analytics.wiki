@@ -2,24 +2,36 @@
 ## Table of Contents
 - [2023](#2023)
     - [May 2023](#may-2023)
+        - [Derived Table Additions and Changes](#05-2023-derived-table-additions-and-changes)
+        - [Report Query Additions and Changes](#05-2023-report-query-additions-and-changes)
+        - [Derived Table Additions and Changes](#05-2023-documentation-additions-and-changes)
     - [April 2023](#april-2023)
+        - [Derived Table Additions and Changes](#04-2023-derived-table-additions-and-changes)
+        - [Report Query Additions and Changes](#04-2023-report-query-additions-and-changes)
+        - [Derived Table Additions and Changes](#04-2023-documentation-additions-and-changes)
     - [1.6.0](#160)
     - [1.5.0](#150)
 
 2023 
 --------------------
+
 May 2023
 --------------------
-### Derived Table Additions and Changes 
 
-### Report Query Additions and Changes
+05-2023 Derived Table Additions and Changes 
+--------------------
 
-### Documentation Additions and Changes
+05-2023 Report Query Additions and Changes
+--------------------
+
+05-2023 Documentation Additions and Changes
+--------------------
 
 April 2023
 --------------------
-### Derived Table Additions and Changes 
 
+04-2023 Derived Table Additions and Changes 
+--------------------
 * Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
 * LDP1 table removed: invoice_transactions
 * Metadb table removed: finance_po_inv_transactions
@@ -28,12 +40,12 @@ April 2023
 * Add sample script for loading LDP derived tables
 * Fix po_lines columns in ldp_add_column.conf
 
-### Report Query Additions and Changes
-
+04-2023 Report Query Additions and Changes
+--------------------
 * Only works as of Orchid: Report query to unpack subject lists [Example only]
 
-### Documentation Additions and Changes
-
+04-2023 Documentation Additions and Changes
+--------------------
 * CHANGES.md removed
 * PORTING.md removed
 * CONTRIBUTING.md updated
