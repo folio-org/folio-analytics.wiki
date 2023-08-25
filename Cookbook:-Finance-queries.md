@@ -24,7 +24,7 @@ FROM
     LEFT JOIN folio_finance.ledger    ON ledger.id = fund.ledgerid;
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
-### Query "finance_transaction_invoices"
+### Query "Transactions and their linked invoices"
 A common use case is the viewing of transaction data and the associated invoices from the FOLIO App Invoices. The linking is realized via UUIDs that link between the apps.
 ```
 SELECT
