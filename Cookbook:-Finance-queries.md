@@ -8,6 +8,17 @@ Foreign currencies can be entered in the apps in FOLIO. These are converted into
 The transactions from the FOLIO App Finance provide reliable data on the financial flows within FOLIO. You can also use the data from the different apps, but these may be inaccurate.
 
 ## Querying financial data from the FOLIO App Finance
-### Query 1
-
+### Query "Funds by fiscal year"
+In FOLIO there is the possibility to use a fund over several fiscal years. This is the case, for example, when a Fiscal Year Rollover (FYRO) is to carry over the encumbrances into the new year. Because a fund is linked to a UUID and it remains the same after FYRO, the tables must be linked in a specific way.
+```
+SELECT
+...
+FROM
+    folio_finance.fiscal_year
+    LEFT JOIN folio_finance.budget    ON budget.fiscalyearid = fiscal_year.id
+    LEFT JOIN folio_finance.fund      ON fund.id = budget.fundid
+    LEFT JOIN folio_finance.fund_type ON fund_type.id = fund.fundtypeid
+    LEFT JOIN folio_finance.ledger    ON ledger.id = fund.ledgerid;
+```
+Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
 ### Query 2
