@@ -6,6 +6,8 @@ FOLIO has an app called "Finance". Within the app, transactions are created that
 Foreign currencies can be entered in the apps in FOLIO. These are converted into the set system currency in the Finance app transactions. The exchange rate can be generated automatically or entered manually.
 ### Transactions
 The transactions from the FOLIO App Finance provide reliable data on the financial flows within FOLIO. You can also use the data from the different apps, but these may be inaccurate.
+### Expense Classes
+A fiscal entity used to track transactions against a specific purpose or function within a Fund. Optional, tenant-defined, and can be assigned to one or more funds. Applied to order lines and invoice lines during fund distribution. Each fund can support multiple expense classes.
 
 ## Querying financial data from the FOLIO App Finance
 All queries shown here are for Metadb.
