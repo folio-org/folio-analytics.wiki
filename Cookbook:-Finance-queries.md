@@ -1,13 +1,13 @@
 # Finance queries
 ## Table of Contents
-- [1\. General](#1--general)
-- [1.1\. What does the FOLIO App Finance do?](#11--what-does-the-folio-app-finance-do-)
-- [1.2\. Currencies](#12--currencies)
-- [1.3\. Transactions](#13--transactions)
-- [1.4\. Expense Classes](#14--expense-classes)
-- [2\. Querying financial data from the FOLIO App Finance](#2--querying-financial-data-from-the-folio-app-finance)
-- [2.1\. Query "Funds by fiscal year"](#21--query--funds-by-fiscal-year-)
-- [2.2\. Query "Transactions and their linked invoices"](#22--query--transactions-and-their-linked-invoices-)
+- [1\. General](#1-general)
+- [1.1\. What does the FOLIO App Finance do?](#11-what-does-the-folio-app-finance-do)
+- [1.2\. Currencies](#12-currencies)
+- [1.3\. Transactions](#13-transactions)
+- [1.4\. Expense Classes](#14-expense-classes)
+- [2\. Querying financial data from the FOLIO App Finance](#2-querying-financial-data-from-the-folio-app-finance)
+- [2.1\. Query "Funds by fiscal year"](#21-query-funds-by-fiscal-year)
+- [2.2\. Query "Transactions and their linked invoices"](#22-query-transactions-and-their-linked-invoices)
 
 1\. General
 --------------------
