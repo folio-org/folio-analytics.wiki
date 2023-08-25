@@ -1,13 +1,23 @@
-## May 2023
+# Changes by release
+## Table of Contents
+- [2023](#2023)
+    - [May 2023](#may-2023)
+    - [April 2023](#april-2023)
+    - [1.6.0](#160)
+    - [1.5.0](#150)
 
+2023 
+--------------------
+May 2023
+--------------------
 ### Derived Table Additions and Changes 
 
 ### Report Query Additions and Changes
 
 ### Documentation Additions and Changes
 
-## April 2023
-
+April 2023
+--------------------
 ### Derived Table Additions and Changes 
 
 * Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
@@ -28,8 +38,8 @@
 * PORTING.md removed
 * CONTRIBUTING.md updated
 
-## 1.6.0
-
+1.6.0
+--------------------
 * __Breaking changes:__ created_location is renamed to bill_to,
   po_wf_status renamed to po_workflow_status,
   created_by renamed to created_by_user_name;
@@ -93,9 +103,8 @@
 
 * Ported derived table users_addresses from LDP1.
 
-
-## 1.5.0
-
+1.5.0
+--------------------
 * Additional columns added for po_lines_locations:
   pol_location_name and pol_location source to accomodate data structure change with adding holding_id field for po lines,
   Added comments to all columns for po_lines_locations.sql.
