@@ -21,4 +21,24 @@ FROM
     LEFT JOIN folio_finance.ledger    ON ledger.id = fund.ledgerid;
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
-### Query 2
+### Query "finance_transaction_invoices"
+A common use case is the viewing of transaction data and the associated invoices from the FOLIO App Invoices. The linking is realized via UUIDs that link between the apps.
+```
+SELECT
+...
+FROM
+    folio_finance.transaction AS ft
+    LEFT JOIN folio_invoice.invoices AS ii            ON jsonb_extract_path_text(ft.jsonb, 'sourceInvoiceId')::uuid = ii.id
+    LEFT JOIN folio_invoice.invoice_lines AS il       ON jsonb_extract_path_text(ft.jsonb, 'sourceInvoiceLineId')::uuid = il.id
+    LEFT JOIN folio_finance.fund AS ff                ON ft.fromfundid = ff.id
+    LEFT JOIN folio_finance.fund AS tf                ON ft.tofundid = tf.id
+    LEFT JOIN folio_finance.budget AS fb              ON ft.fromfundid = fb.fundid AND ft.fiscalyearid = fb.fiscalyearid
+    LEFT JOIN folio_organizations.organizations AS oo ON jsonb_extract_path_text(ii.jsonb, 'vendorId')::uuid = oo.id
+WHERE 
+    (
+        jsonb_extract_path_text(ft.jsonb, 'transactionType')    = 'Pending payment'
+        OR jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Payment'
+        OR jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Credit'
+    );
+```
+Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
