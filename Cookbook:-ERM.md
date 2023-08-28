@@ -134,14 +134,20 @@ The eUsage app allows you to manage usage data reports for electronic resources.
 The app provides automatic harvesting of COUNTER standard usage reports via SUSHI and manual uploading of standard and non-standard statistics. Usage data providers managed in eUsage can be referred to from the Agreements app.
 [Source: [https://docs.folio.org/docs/erm/eusage/](https://docs.folio.org/docs/erm/eusage/)]
 
+The COUNTER reports are available in the FOLIO database as JSON objects. The JSON objects are very nested and very large. For this reason, the Reporting SIG created some reports that transform the data into a relational format grouped by the type of COUNTER report. Please note: You can also create reports inside the FOLIO app.
+
 4.1\. COUNTER Platform Master Report
 --------------------
+In review process.
 
 4.2\. COUNTER Database Master Report
 --------------------
+In review process.
 
 4.3\. COUNTER Title Master Report
 --------------------
+In review process.
 
 4.4\. COUNTER Item Master Report
 --------------------
+In review process.
