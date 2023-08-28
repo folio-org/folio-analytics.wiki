@@ -31,6 +31,19 @@ In the Agreements app you can create and manage your agreements.
 
 1.1\. Agreements and orders 
 --------------------
+An agreement can be linked via an agreement line (entitlement) to an purchase order line to manage their costs.
+
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.entitlement ON entitlement.ent_owner_fk = subscription_agreement.sa_id
+    LEFT JOIN folio_agreements.order_line ON order_line.pol_owner_fk = entitlement.ent_id
+    LEFT JOIN folio_orders.po_line__t ON po_line__t.id = order_line.pol_orders_fk
+```
+In the Orders module, a link can be create to invoices.
 
 1.1.1\. Agreements Cost Cluster
 --------------------
