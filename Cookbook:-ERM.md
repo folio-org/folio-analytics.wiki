@@ -27,6 +27,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 
 1\. Agreements
 --------------------
+In the Agreements app you can create and manage your agreements.
 
 1.1\. Agreements and orders 
 --------------------
@@ -36,6 +37,9 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 
 1.2\. Internal Knowledge Base
 --------------------
+A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
+Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
+[Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
 
 1.2.1\. Agreements Count Cluster
 --------------------
