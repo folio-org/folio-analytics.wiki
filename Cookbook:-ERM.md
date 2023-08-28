@@ -43,7 +43,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 1.3\. Custom Properties
 --------------------
 
-1.4\. Agreements and licenses
+1.4\. Agreements and Licenses
 --------------------
 
 2\. Electronic Resources from inventory
