@@ -233,8 +233,11 @@ The link between the tables "work" and "title_instance" has to be an left join. 
 
 Example:
 ```
-folio_oa.work
-LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
+SELECT
+    ...
+FROM
+    folio_oa.work
+    LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
 ```
 
 
