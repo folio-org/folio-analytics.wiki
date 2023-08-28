@@ -124,7 +124,10 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 
 2.2\. ERM Inventory Count Report 
 --------------------
+The aim is to provide title counts for electronic resources cataloged in the Inventory, by various filters.
 
+You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `erm_inventory_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
+The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
 3\. Open Access
 --------------------
