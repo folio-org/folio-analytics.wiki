@@ -98,6 +98,7 @@ There are more connections for custom properties.
 1.4\. Agreements and Licenses
 --------------------
 There is a FOLIO app Licenses. You have the option to link agreements to records in the app licenses.
+
 Example:
 ```
 SELECT 
