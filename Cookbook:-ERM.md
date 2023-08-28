@@ -317,6 +317,7 @@ The COUNTER reports are available in the FOLIO database as JSON objects. The JSO
 
 4.1\. Why there are no derived tables for the COUNTER reports?
 --------------------
+Derived tables can be used to simplify complex issues or improve query performance. Derived tables are similar to materialized views. These tables are updated at certain intervals. In the case of COUNTER reports, the creation of such a derived table takes a lot of time. That would slow down the database enormously. In order not to impair performance, there are no derived tables for the COUNTER reports.
 
 
 4.2\. COUNTER Master Reports
