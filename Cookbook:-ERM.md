@@ -222,17 +222,21 @@ FROM
 
 3.3.2\. Works and title instances
 --------------------
-A "work" can have several "title instances". The link between the tables "work" and "title_instance" has to be an left join. There is no direct connection in the ER diagram, but there is a FK in the table "title_instance" to the table "work".
+A "work" can have several "title instances". 
+
+| Work | title instance |
+|---|---|
+| A | A |
+| A | B |
+
+The link between the tables "work" and "title_instance" has to be an left join. There is no direct connection in the ER diagram, but there is a FK in the table "title_instance" to the table "work".
 
 Example:
 ```
 folio_oa.work
 LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
 ```
-| Work | title instance |
-|---|---|
-| A | A |
-| A | B |
+
 
 3.3.2\. Title instances and identifiers
 --------------------
