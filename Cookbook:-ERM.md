@@ -8,6 +8,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
         - [1.1.1\. Agreements Cost Cluster](#111-agreements-cost-cluster)
     - [1.2\. Internal Knowledge Base](#12-internal-knowledge-base)
         - [1.2.1\. Agreements Count Cluster](#121-agreements-count-cluster)
+        - [1.2.2\. Package content items](#122-package-content-items)
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
 - [2\. Electronic Resources from inventory](#2-electronic-resources-from-inventory) 
@@ -59,6 +60,13 @@ Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s
 
 1.2.1\. Agreements Count Cluster
 --------------------
+This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
+The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
+
+1.2.2\. Package content items
+--------------------
+The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
+You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
 
 1.3\. Custom Properties
 --------------------
