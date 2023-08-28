@@ -21,6 +21,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [3.3\. Works](#33-works)
     - [3.4\. Party](#34-party)
     - [3.5\. Checklists](#35-checklists)
+    - [3.6\. Refdata values](#36-refdata-values)
 - [4\. eUsage](#4-eusage)
     - [4.1\. COUNTER Platform Master Report](#41-counter-platform-master-report)
     - [4.2\. COUNTER Database Master Report](#42-counter-database-master-report)
@@ -151,6 +152,7 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 
 3\. Open Access
 --------------------
+The FOLIO App Open Access offers the possibility to manage publication requests that should published or has been published as Open Access. Additional data on a publication request can be recorded within the app, e.g. costs, contact persons or journals.
 
 
 3.1\. Publication requests
@@ -172,6 +174,31 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 3.5\. Checklists
 --------------------
 
+
+3.6\. Refdata values
+--------------------
+Within Open Access, values ​​can be stored in the settings. These values ​​can be used in certain fields when creating records. They behave like variables whose value can be freely determined. 
+
+When reporting the data records, these values ​​can be integrated via a separate table. Foreign keys from a record to the table with the values ​​are used as connections. Since there are several values ​​to be connected, the table with the values ​​must be connected multiple times.
+
+Example:
+```
+SELECT
+    ...
+FROM
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.refdata_value AS pr_status ON pr_status.rdv_id = publication_request.pr_request_status
+    LEFT JOIN folio_oa.refdata_value AS pr_pub_type ON pr_pub_type.rdv_id = publication_request.pr_pub_type_fk
+    LEFT JOIN folio_oa.refdata_value AS pr_subtype ON pr_subtype.rdv_id = publication_request.pr_subtype
+    LEFT JOIN folio_oa.refdata_value AS pr_publisher ON pr_publisher.rdv_id = publication_request.pr_publisher
+    LEFT JOIN folio_oa.refdata_value AS pr_license ON pr_license.rdv_id = publication_request.pr_license
+    LEFT JOIN folio_oa.refdata_value AS pr_doaj_status ON pr_doaj_status.rdv_id  = publication_request.pr_work_indexed_in_doaj_fk
+    LEFT JOIN folio_oa.refdata_value AS pr_oa_status ON pr_oa_status.rdv_id  = publication_request.pr_work_oa_status_fk
+    LEFT JOIN folio_oa.refdata_value AS pr_corresponding_institution_level_1 ON pr_corresponding_institution_level_1.rdv_id = publication_request.pr_corresponding_institution_level_1_fk
+    LEFT JOIN folio_oa.refdata_value AS pr_closure_reason ON pr_closure_reason.rdv_id = publication_request.pr_closure_reason_fk
+    LEFT JOIN folio_oa.request_party AS pr_corresponding_author ON pr_corresponding_author.rp_id = publication_request.pr_corresponding_author_fk
+    LEFT JOIN folio_oa.refdata_value AS rp_role_corresponding_author ON rp_role_corresponding_author.rdv_id = pr_corresponding_author.rp_role
+```
 
 4\. eUsage
 --------------------
