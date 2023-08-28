@@ -129,6 +129,10 @@ FROM
 
 4\. eUsage
 --------------------
+The eUsage app allows you to manage usage data reports for electronic resources.
+
+The app provides automatic harvesting of COUNTER standard usage reports via SUSHI and manual uploading of standard and non-standard statistics. Usage data providers managed in eUsage can be referred to from the Agreements app.
+[Source: [https://docs.folio.org/docs/erm/eusage/](https://docs.folio.org/docs/erm/eusage/)]
 
 4.1\. COUNTER Platform Master Report
 --------------------
