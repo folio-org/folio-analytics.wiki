@@ -48,7 +48,7 @@ In the Orders module, a link can be create to invoices.
 1.1.1\. Agreements Cost Cluster
 --------------------
 This report is to provide a dataset of invoice lines to summarize costs by agreements. Filters were designed to customize this queries on local needs.
-You can find the report in the repository under the section for reports in the category erm. The name of the directory is "agreement_cost". Inside this directory you find an explanation to the report and a sql file with the sql statement.
+You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
 1.2\. Internal Knowledge Base
