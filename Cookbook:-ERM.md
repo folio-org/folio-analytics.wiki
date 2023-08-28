@@ -158,6 +158,7 @@ The FOLIO App Open Access offers the possibility to manage publication requests 
 
 3.1\. Publication requests
 --------------------
+The publication requests are the start point for the reporting in this area. The most data in the FOLIO App Open Access need the informations from the publication request record. There are also scenarios where you can use the other data separately. However, these data records only really make sense together with the publication requests as part of the management of the publication requests.
 
 
 3.2\. Charges
