@@ -11,6 +11,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
         - [1.2.2\. Package content items](#122-package-content-items)
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
+    - [1.5\. Agreements and Refdata values](#15-agreements-and-refdata-values)
 - [2\. Electronic Resources from inventory](#2-electronic-resources-from-inventory) 
     - [2.1\. ERM Inventory Costs Report](#21-erm-inventory-costs-report)
     - [2.2\. ERM Inventory Count Report](#22-erm-inventory-count-report)
@@ -104,6 +105,25 @@ FROM
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
     LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
+```
+
+
+1.5\. Agreements and Refdata values
+--------------------
+Within agreements, values ​​can be stored in the settings. These values ​​can be used in certain fields when creating records. They behave like variables whose value can be freely determined. 
+
+When reporting the data records for agreements, these values ​​can be integrated via a separate table. Foreign keys from the agreements record to the table with the values ​​are used as connections. Since there are several values ​​to be connected, the table with the values ​​must be connected multiple times.
+
+Example:
+```
+SELECT
+    ...
+FROM
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.refdata_value AS sa_renewal_priority ON sa_renewal_priority.rdv_id = subscription_agreement.sa_renewal_priority
+    LEFT JOIN folio_agreements.refdata_value AS sa_is_perpetual ON sa_is_perpetual.rdv_id = subscription_agreement.sa_is_perpetual
+    LEFT JOIN folio_agreements.refdata_value AS sa_agreement_status ON sa_agreement_status.rdv_id = subscription_agreement.sa_agreement_status
+    LEFT JOIN folio_agreements.refdata_value AS sa_reason_for_closure ON sa_reason_for_closure.rdv_id = subscription_agreement.sa_reason_for_closure
 ```
 
 
