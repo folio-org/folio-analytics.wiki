@@ -19,6 +19,8 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [3.1\. Publication requests](#31-publication-requests)
     - [3.2\. Charges](#32-charges)
     - [3.3\. Works](#33-works)
+        - [3.3.1\. Works and publication requests](#331-works-and-publication-requests)
+        - [3.3.2\. Works and title instances](#332-works-and-title-instances)
     - [3.4\. Party](#34-party)
     - [3.5\. Checklists](#35-checklists)
     - [3.6\. Refdata values](#36-refdata-values)
@@ -192,6 +194,60 @@ ORDER BY
 
 3.3\. Works
 --------------------
+
+3.3.1\. Works and publication requests
+--------------------
+It appears that some data is duplicated in the "publication_request" and "works". However, that is not entirely true. What is the difference?
+
+* "publication_request" contains the data for a publication when the publication request was created in the system.
+* "works" contains the data for a "work" with the current data (The data needs to be refreshed to get the latest.). These may change over time and differ at the time the publication request was made.
+
+Here is an example to quering the data for the works:
+```
+SELECT
+    ...
+FROM
+    folio_oa.work
+    LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
+    LEFT JOIN folio_oa.identifier_occurrence ON identifier_occurrence.io_ti_fk = title_instance.ti_id
+    LEFT JOIN folio_oa.identifier ON identifier.id_id = identifier_occurrence.io_identifier_fk
+    LEFT JOIN folio_oa.identifier_namespace ON identifier_namespace.idns_id = identifier.id_ns_fk
+    LEFT JOIN folio_oa.refdata_value AS journal_doaj_status ON journal_doaj_status.rdv_id = work.w_indexed_in_doaj_fk
+    LEFT JOIN folio_oa.refdata_value AS jounal_oa_status ON jounal_oa_status.rdv_id = work.w_oa_status_fk
+    LEFT JOIN folio_oa.refdata_value AS ti_type ON ti_type.rdv_id = title_instance.ti_type_fk
+    LEFT JOIN folio_oa.refdata_value AS ti_subtype ON ti_subtype.rdv_id = title_instance.ti_subtype_fk
+    LEFT JOIN folio_oa.refdata_value AS ti_publication_type ON ti_publication_type.rdv_id = title_instance.ti_publication_type_fk
+    LEFT JOIN folio_oa.refdata_value AS io_status ON io_status.rdv_id = identifier_occurrence.io_status_fk
+```
+
+3.3.2\. Works and title instances
+--------------------
+A "work" can have several "title instances". The link between the tables "work" and "title_instance" has to be an left join. There is no direct connection in the ER diagram, but there is a FK in the table "title_instance" to the table "work".
+
+Example:
+```
+folio_oa.work
+LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
+```
+| Work | title instance |
+|---|---|
+| A | A |
+| A | B |
+
+3.3.2\. Title instances and identifiers
+--------------------
+The link between the tables "title_instance" and "identifier" has to be an left join. There is no direct connection in the ER diagram, but you can use the FK "io_identifier_fk" in the table "identifier_occurrence" to link to table "identifier" with the attribute "id_id ".
+
+Example:
+```
+SELECT
+    ...
+FROM
+    folio_oa.title_instance
+    LEFT JOIN folio_oa.identifier_occurrence ON identifier_occurrence.io_ti_fk = title_instance.ti_id
+    LEFT JOIN folio_oa.identifier ON identifier.id_id = identifier_occurrence.io_identifier_fk
+    LEFT JOIN folio_oa.identifier_namespace ON identifier_namespace.idns_id = identifier.id_ns_fk
+```
 
 
 3.4\. Party
