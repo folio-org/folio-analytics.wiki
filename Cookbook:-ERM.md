@@ -200,6 +200,19 @@ ORDER BY
 
 3.5\. Checklists
 --------------------
+Checklists can be used to keep an eye on the processing steps of a publication request. The data for the checklists are available in various tables. You can join these data and link to the publication request. Then you have the checklist items for a publication request.
+
+Example:
+```
+SELECT
+    ...
+FROM 
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.checklist_item ON checklist_item.cli_parent_fk = publication_request.pr_id
+    LEFT JOIN folio_oa.checklist_item_definition ON checklist_item_definition.clid_id = checklist_item.cli_definition_fk
+    LEFT JOIN folio_oa.refdata_value AS cli_outcome ON cli_outcome.rdv_id = checklist_item.cli_outcome_fk
+    LEFT JOIN folio_oa.refdata_value AS cli_status ON cli_status.rdv_id = checklist_item.cli_status_fk
+```
 
 
 3.6\. Refdata values
