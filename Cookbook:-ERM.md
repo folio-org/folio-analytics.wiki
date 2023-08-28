@@ -70,6 +70,22 @@ You can find this sql statement in the repository under the section for `derived
 
 1.3\. Custom Properties
 --------------------
+You can create cutom properties for an agreement, that means the properties can be defined by the user and linked inside a record for an agreement.
+To query the linked custom properties you have to know, that each agreement has a ID `custom_properties_id`. This ID is linked to a container. A container can linked to several properties.
+
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.custom_property_container ON custom_property_container.id = subscription_agreement.custom_properties_id
+    LEFT JOIN folio_agreements.custom_property ON custom_property.parent_id = custom_property_container.id 
+    LEFT JOIN folio_agreements.custom_property_definition ON custom_property_definition.pd_id = custom_property.definition_id
+    LEFT JOIN folio_agreements.custom_property_integer ON custom_property_integer.id = custom_property.id
+    LEFT JOIN folio_agreements.custom_property_text ON custom_property_text.id = custom_property.id
+```
+There are more connections for custom properties.
 
 1.4\. Agreements and Licenses
 --------------------
