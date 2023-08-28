@@ -11,7 +11,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
         - [1.2.2\. Package content items](#122-package-content-items)
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
-    - [1.5\. Agreements and Refdata values](#15-agreements-and-refdata-values)
+    - [1.5\. Refdata values](#15-refdata-values)
 - [2\. Electronic Resources from inventory](#2-electronic-resources-from-inventory) 
     - [2.1\. ERM Inventory Costs Report](#21-erm-inventory-costs-report)
     - [2.2\. ERM Inventory Count Report](#22-erm-inventory-count-report)
@@ -110,7 +110,7 @@ FROM
 ```
 
 
-1.5\. Agreements and Refdata values
+1.5\. Refdata values
 --------------------
 Within agreements, values ​​can be stored in the settings. These values ​​can be used in certain fields when creating records. They behave like variables whose value can be freely determined. 
 
