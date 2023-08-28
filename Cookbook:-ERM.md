@@ -46,11 +46,13 @@ FROM
 ```
 In the Orders module, a link can be create to invoices.
 
+
 1.1.1\. Agreements Cost Cluster
 --------------------
 This report is to provide a dataset of invoice lines to summarize costs by agreements. Filters were designed to customize this queries on local needs.
 You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
+
 
 1.2\. Internal Knowledge Base
 --------------------
@@ -58,15 +60,18 @@ A knowledge base is an extensive database maintained by a knowledge base supplie
 Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
 [Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
 
+
 1.2.1\. Agreements Count Cluster
 --------------------
 This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
+
 1.2.2\. Package content items
 --------------------
 The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
 You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
+
 
 1.3\. Custom Properties
 --------------------
@@ -87,6 +92,7 @@ FROM
 ```
 There are more connections for custom properties.
 
+
 1.4\. Agreements and Licenses
 --------------------
 There is a FOLIO app Licenses. You have the option to link agreements to records in the app licenses.
@@ -100,32 +106,49 @@ FROM
     LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
 ```
 
+
 2\. Electronic Resources from inventory
 --------------------
+Electronic resources can be managed through licensed contracts in Agreements. But there are also electronic resources that are managed via the FOLIO App Inventory. An example of this would be an e-book that was purchased. In order to create queries for these kind of resources, separately from the agreements, the Reporting SIG offers 2 reports.
+
 
 2.1\. ERM Inventory Costs Report 
 --------------------
+This report is to provide a dataset of invoice lines to summarize certain costs on the predefined filter for electronic resorces in the inventory. Filters were designed to customize this queries on local needs. Furthermore costs on invoice line level are exemplary divided by instance subjects and formats. Take in account that this might duplicate invoice lines and needed to be adjusted if summing up totals.
+
+The costs relies on the amounts out of the transactions table in system currency. This data will only appear if an invoice status is 'Approved' or 'Paid'. The preset on the invoice status filter therefore is 'Paid'.
+
+You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `erm_inventory_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
+The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
+
 
 2.2\. ERM Inventory Count Report 
 --------------------
 
+
 3\. Open Access
 --------------------
+
 
 3.1\. Publication requests
 --------------------
 
+
 3.2\. Charges
 --------------------
+
 
 3.3\. Works
 --------------------
 
+
 3.4\. Party
 --------------------
 
+
 3.5\. Checklists
 --------------------
+
 
 4\. eUsage
 --------------------
@@ -136,17 +159,21 @@ The app provides automatic harvesting of COUNTER standard usage reports via SUSH
 
 The COUNTER reports are available in the FOLIO database as JSON objects. The JSON objects are very nested and very large. For this reason, the Reporting SIG created some reports that transform the data into a relational format grouped by the type of COUNTER report. Please note: You can also create reports inside the FOLIO app.
 
+
 4.1\. COUNTER Platform Master Report
 --------------------
 In review process.
+
 
 4.2\. COUNTER Database Master Report
 --------------------
 In review process.
 
+
 4.3\. COUNTER Title Master Report
 --------------------
 In review process.
+
 
 4.4\. COUNTER Item Master Report
 --------------------
