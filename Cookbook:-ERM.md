@@ -89,6 +89,16 @@ There are more connections for custom properties.
 
 1.4\. Agreements and Licenses
 --------------------
+There is a FOLIO app Licenses. You have the option to link agreements to records in the app licenses.
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
+    LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
+```
 
 2\. Electronic Resources from inventory
 --------------------
