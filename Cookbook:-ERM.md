@@ -224,7 +224,7 @@ FROM
 --------------------
 A "work" can have several "title instances". 
 
-| Work | title instance |
+| work | title instance |
 |---|---|
 | A | A |
 | A | B |
