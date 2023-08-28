@@ -25,10 +25,12 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [3.5\. Checklists](#35-checklists)
     - [3.6\. Refdata values](#36-refdata-values)
 - [4\. eUsage](#4-eusage)
-    - [4.1\. COUNTER Platform Master Report](#41-counter-platform-master-report)
-    - [4.2\. COUNTER Database Master Report](#42-counter-database-master-report)
-    - [4.3\. COUNTER Title Master Report](#43-counter-title-master-report)
-    - [4.4\. COUNTER Item Master Report](#44-counter-item-master-report)
+    - [4.1\. Why there are no derived tables for the COUNTER reports?](#41-why-there-are-no-derived-tables-for-the-counter-reports)
+    - [4.2\. COUNTER Master Reports](#42-counter-master-reports)
+        - [4.2.1\. COUNTER Platform Master Report](#421-counter-platform-master-report)
+        - [4.2.2\. COUNTER Database Master Report](#422-counter-database-master-report)
+        - [4.2.3\. COUNTER Title Master Report](#423-counter-title-master-report)
+        - [4.2.4\. COUNTER Item Master Report](#424-counter-item-master-report)
 
 1\. Agreements
 --------------------
@@ -313,21 +315,28 @@ The app provides automatic harvesting of COUNTER standard usage reports via SUSH
 The COUNTER reports are available in the FOLIO database as JSON objects. The JSON objects are very nested and very large. For this reason, the Reporting SIG created some reports that transform the data into a relational format grouped by the type of COUNTER report. Please note: You can also create reports inside the FOLIO app.
 
 
-4.1\. COUNTER Platform Master Report
+4.1\. Why there are no derived tables for the COUNTER reports?
+--------------------
+
+
+4.2\. COUNTER Master Reports
+--------------------
+
+4.2.1\. COUNTER Platform Master Report
 --------------------
 In review process.
 
 
-4.2\. COUNTER Database Master Report
+4.2.2\. COUNTER Database Master Report
 --------------------
 In review process.
 
 
-4.3\. COUNTER Title Master Report
+4.2.3\. COUNTER Title Master Report
 --------------------
 In review process.
 
 
-4.4\. COUNTER Item Master Report
+4.2.4\. COUNTER Item Master Report
 --------------------
 In review process.
