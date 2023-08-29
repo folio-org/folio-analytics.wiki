@@ -15,6 +15,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 - [2\. Licenses](#2-licenses)
     - [2.1\. Licenses and Agreements](#21-licenses-and-agreements)
     - [2.2\. Custom Properties](#22-custom-properties)
+    - [2.3\. Refdata values](#23-refdata-values)
 - [3\. Electronic Resources from inventory](#3-electronic-resources-from-inventory) 
     - [3.1\. ERM Inventory Costs Report](#31-erm-inventory-costs-report)
     - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
@@ -155,6 +156,9 @@ FROM
 The Licenses app allows you to create and manage your library’s licenses. The licenses you create here can link to agreements in the Agreements app.
 [Source: [https://docs.folio.org/docs/erm/licenses/](https://docs.folio.org/docs/erm/licenses/)]
 
+[[top](#erm-reporting)]
+
+
 2.1\. Licenses and Agreements
 --------------------
 As described in Chapter [1.4](#14-agreements-and-licenses), an Agreement can refer to a Record in Licenses. Several licenses can be linked to one agreement. For this reason, it is good practice to LEFT JOIN the licenses.
@@ -168,6 +172,9 @@ FROM
     LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
     LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
 ```
+
+[[top](#erm-reporting)]
+
 
 2.2\. Custom Properties
 --------------------
@@ -185,6 +192,25 @@ FROM
     LEFT JOIN folio_licenses.custom_property_definition ON custom_property_definition.pd_id = custom_property.definition_id
 ```
 
+[[top](#erm-reporting)]
+
+
+2.3\. Refdata values
+--------------------
+Within Licenses, values ​​can be stored in the settings. These values ​​can be used in certain fields when creating records. They behave like variables whose value can be freely determined. 
+
+When reporting the data records for licenses, these values ​​can be integrated via a separate table. Foreign keys from the license record to the table with the values ​​are used as connections. Since there are several values ​​to be connected, the table with the values ​​must be connected multiple times.
+
+Example:
+```
+SELECT 
+    *
+FROM 
+    folio_licenses.license
+    LEFT JOIN folio_licenses.refdata_value AS lic_status ON lic_status.rdv_id = license.lic_status_rdv_fk
+    LEFT JOIN folio_licenses.refdata_value AS lic_type ON lic_type.rdv_id = license.lic_type_rdv_fk
+    LEFT JOIN folio_licenses.refdata_value AS lic_end_date_semantics ON lic_end_date_semantics.rdv_id = license.lic_end_date_semantics_fk
+```
 
 [[top](#erm-reporting)]
 
