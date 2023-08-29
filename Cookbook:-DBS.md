@@ -9,7 +9,10 @@ The German library statistics (DBS) follows the uniform definitions of the inter
 In this cookbook, we would like to explain the different statistical points for academic libraries and how they can be queried.
 
 ## Table of Contents
-- [1\. General information](#1-general-information)
+<details>
+  <summary>DBS 1 - 10 | General information</summary>
+
+  - [1\. General information](#1-general-information)
     - [DBS 1 - Library locations](#dbs-1---library-locations)
 	- [DBS 2 - Students](#dbs-2---students)
 	- [DBS 3 - Scientific staff](#dbs-3---scientific-staff)
@@ -24,22 +27,123 @@ In this cookbook, we would like to explain the different statistical points for 
 	- [DBS 8 - Percentage of closed stacks](#dbs-8---percentage-of-closed-stacks)
 	- [DBS 9 - Exhibitions in the reporting year](#dbs-9---exhibitions-in-the-reporting-year)
 	- [DBS 10 - Other cultural events](#dbs-10---other-cultural-events)
+
+</details>
+<details>
+  <summary>DBS 11 - 17 | Building, facility</summary>
+
 - [2\. Building, facility](#2-building-facility)
+
+</details>
+
+<details>
+  <summary>DBS 18 - 34 | Books, dissertations, magazines and newspapers</summary>
+
 - [3\. Books, dissertations, magazines and newspapers](#3-books-dissertations-magazines-and-newspapers)
+
+</details>
+
+<details>
+  <summary>DBS 18 - 58 | Other printed works</summary>
+
 - [4\. Other printed works](#4-other-printed-works)
+
+</details>
+
+<details>
+  <summary>DBS 62 - 77 | Other non-electronic materials</summary>
+
 - [5\. Other non-electronic materials](#5-other-non-electronic-materials)
+
+</details>
+
+<details>
+  <summary>DBS 78 - 98 | Manuscripts and autographs</summary>
+
 - [6\. Manuscripts and autographs](#6-manuscripts-and-autographs)
+
+</details>
+
+<details>
+  <summary>DBS 102 | Estates</summary>
+
 - [7\. Estates](#7-estates)
+
+</details>
+
+<details>
+  <summary>DBS 110 - 121 | Digital Library Holdings</summary>
+
 - [8\. Digital Library Holdings](#8-digital-library-holdings)
-- [9\. Journals and newspapers in non-electronic form](#9-journals-and-newspapers-in-non-electronic-form)
+
+</details>
+
+<details>
+  <summary>DBS 122 - 130 | Journals and newspapers in non-electronic form</summary>
+
+- [9\. Journals and newspapers in non-electronic form](#9-journals-and-newspapers-in-non-electronic-form)#
+
+</details>
+
+<details>
+  <summary>DBS 131 - 138 | Journals and newspapers in electronic form</summary>
+
 - [10\. Journals and newspapers in electronic form](#10-journals-and-newspapers-in-electronic-form)
+
+</details>
+
+<details>
+  <summary>DBS 141 - 148 | Receiving</summary>
+
 - [11\. Receiving](#11-receiving)
+
+</details>
+
+<details>
+  <summary>DBS 149 - 166 | Expenses, financing</summary>
+
 - [12\. Expenses, financing](#11-expenses-financing)
+
+</details>
+
+<details>
+  <summary>DBS 167 - 184 | Offers and Use of Services</summary>
+
 - [13\. Offers and Use of Services](#13-offers-and-use-of-services)
+
+</details>
+
+<details>
+  <summary>DBS 184 - 208 | Interlibrary loan, document delivery</summary>
+
 - [14\. Interlibrary loan, document delivery](#14-interlibrary-loan-document-delivery)
+
+</details>
+
+<details>
+  <summary>DBS 210 - 214 | Formal and subject indexing</summary>
+
 - [15\. Formal and subject indexing](#15-formal-and-subject-indexing)
+
+</details>
+
+<details>
+  <summary>DBS 215 - 223 | Personnel, education and training</summary>
+
 - [16\. Personnel, education and training](#16-personnel-education-and-training)
+
+</details>
+
+<details>
+  <summary>DBS 224 - 234 | Other libraries in the library system</summary>
+
 - [17\. Other libraries in the library system](#17-other-libraries-in-the-library-system)
+
+</details>
+
+<details>
+  <summary>DBS 235 - 409 | Subject Statistics</summary>
+
 - [18\. Subject Statistics](#18-subject-statistics)
     - [18.1\. Subject Statistics: General](#181-subject-statistics-general)
 	- [18.2\. Subject Statistics: Philosophy](#182-subject-statistics-philosophy)
@@ -76,6 +180,8 @@ In this cookbook, we would like to explain the different statistical points for 
 	- [18.33\. Subject Statistics: Linguistics and literature of other languages](#1833-subject-statistics-linguistics-and-literature-of-other-languages)
 	- [18.34\. Subject Statistics: Archaeology, history, including social and economic history](#1834-subject-statistics-archaeology-history-including-social-and-economic-history)
 	- [18.35\. Subject Statistics: Geography, local and regional studies, travel, atlases, folk and ethnology](#1835-subject-statistics-geography-local-and-regional-studies-travel-atlases-folk-and-ethnology)
+
+</details>
 
 
 
