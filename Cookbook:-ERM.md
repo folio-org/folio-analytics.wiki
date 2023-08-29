@@ -12,6 +12,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
     - [1.5\. Refdata values](#15-refdata-values)
+    - [1.6\. Organizations](#16-organizations)
 - [2\. Licenses](#2-licenses)
     - [2.1\. Licenses and Agreements](#21-licenses-and-agreements)
     - [2.2\. Custom Properties](#22-custom-properties)
@@ -152,9 +153,28 @@ FROM
 [[top](#erm-reporting)]
 
 
+1.6\. Organizations
+--------------------
+Organizations are any institution with which your library interacts. For example, you may want to add a vendor or consortium associated with the agreement. Multiple organizations can be added to a record, but the organizations must first be created in the Organizations app. [Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
+
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.subscription_agreement_org ON subscription_agreement_org.sao_owner_fk = subscription_agreement.sa_id
+    LEFT JOIN folio_agreements.org ON org.org_id = subscription_agreement_org.sao_org_fk
+    LEFT JOIN folio_agreements.subscription_agreement_org_role ON subscription_agreement_org_role.saor_owner_fk = subscription_agreement_org.sao_id
+    LEFT JOIN folio_agreements.refdata_value ON refdata_value.rdv_id = subscription_agreement_org_role.saor_role_fk
+```
+
+[[top](#erm-reporting)]
+
+
 2\. Licenses
 --------------------
-The Licenses app allows you to create and manage your library’s licenses. The licenses you create here can link to agreements in the Agreements app.
+The Licenses app allows you to create and manage your library’s licenses. The licenses you create here can link to agreements in the Agreements app. A license explains what you can do with the content your library can access. The license is the contract or Terms of Use.
 [Source: [https://docs.folio.org/docs/erm/licenses/](https://docs.folio.org/docs/erm/licenses/)]
 
 [[top](#erm-reporting)]
