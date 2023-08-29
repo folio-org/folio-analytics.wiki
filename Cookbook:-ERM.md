@@ -16,6 +16,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [2.1\. Licenses and Agreements](#21-licenses-and-agreements)
     - [2.2\. Custom Properties](#22-custom-properties)
     - [2.3\. Refdata values](#23-refdata-values)
+    - [2.4\. Organizations](#24-organizations)
 - [3\. Electronic Resources from inventory](#3-electronic-resources-from-inventory) 
     - [3.1\. ERM Inventory Costs Report](#31-erm-inventory-costs-report)
     - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
@@ -210,6 +211,24 @@ FROM
     LEFT JOIN folio_licenses.refdata_value AS lic_status ON lic_status.rdv_id = license.lic_status_rdv_fk
     LEFT JOIN folio_licenses.refdata_value AS lic_type ON lic_type.rdv_id = license.lic_type_rdv_fk
     LEFT JOIN folio_licenses.refdata_value AS lic_end_date_semantics ON lic_end_date_semantics.rdv_id = license.lic_end_date_semantics_fk
+```
+
+[[top](#erm-reporting)]
+
+2.4\. Organizations
+--------------------
+Any institution with which your library interacts (this may or may not be an institution from which you purchase materials). The organizations associated with licenses are generally the licensors or a consortium. [Source: [https://docs.folio.org/docs/erm/licenses/](https://docs.folio.org/docs/erm/licenses/)]
+
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_licenses.license
+    LEFT JOIN folio_licenses.license_org ON license_org.sao_owner_fk = license.lic_id
+    LEFT JOIN folio_licenses.org ON org.org_id = license_org.sao_org_fk
+    LEFT JOIN folio_licenses.license_org_role ON license_org_role.lior_owner_fk = license_org.sao_id
+    LEFT JOIN folio_licenses.refdata_value ON refdata_value.rdv_id = license_org_role.lior_role_fk
 ```
 
 [[top](#erm-reporting)]
