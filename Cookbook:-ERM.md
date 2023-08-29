@@ -169,6 +169,8 @@ FROM
     LEFT JOIN folio_agreements.refdata_value ON refdata_value.rdv_id = subscription_agreement_org_role.saor_role_fk
 ```
 
+There is a Foreign Key in the table `folio_agreements.org` to the app Organizations.
+
 [[top](#erm-reporting)]
 
 
@@ -253,6 +255,8 @@ FROM
     LEFT JOIN folio_licenses.license_org_role ON license_org_role.lior_owner_fk = license_org.sao_id
     LEFT JOIN folio_licenses.refdata_value ON refdata_value.rdv_id = license_org_role.lior_role_fk
 ```
+
+There is a Foreign Key in the table `folio_licenses.org` to the app Organizations.
 
 [[top](#erm-reporting)]
 
