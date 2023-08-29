@@ -184,7 +184,7 @@ To query the linked custom properties you have to know, that each license has a 
 Example:
 ```
 SELECT 
-    *
+    ...
 FROM 
     folio_licenses.license
     LEFT JOIN folio_licenses.custom_property_container ON custom_property_container.id = license.custom_properties_id 
@@ -204,7 +204,7 @@ When reporting the data records for licenses, these values ​​can be integrat
 Example:
 ```
 SELECT 
-    *
+    ...
 FROM 
     folio_licenses.license
     LEFT JOIN folio_licenses.refdata_value AS lic_status ON lic_status.rdv_id = license.lic_status_rdv_fk
