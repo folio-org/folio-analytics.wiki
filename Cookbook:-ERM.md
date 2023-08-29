@@ -191,6 +191,9 @@ FROM
     LEFT JOIN folio_licenses.custom_property_container ON custom_property_container.id = license.custom_properties_id 
     LEFT JOIN folio_licenses.custom_property ON custom_property.parent_id = custom_property_container.id 
     LEFT JOIN folio_licenses.custom_property_definition ON custom_property_definition.pd_id = custom_property.definition_id
+    LEFT JOIN folio_licenses.custom_property_text ON custom_property_text.id = custom_property.id
+    LEFT JOIN folio_licenses.custom_property_integer ON custom_property_integer.id = custom_property.id
+    LEFT JOIN folio_licenses.custom_property_decimal ON custom_property_decimal.id = custom_property.id
 ```
 
 [[top](#erm-reporting)]
