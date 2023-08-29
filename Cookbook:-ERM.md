@@ -47,7 +47,7 @@ An agreement can be linked via an agreement line (entitlement) to an purchase or
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.entitlement ON entitlement.ent_owner_fk = subscription_agreement.sa_id
@@ -101,7 +101,7 @@ To query the linked custom properties you have to know, that each agreement has 
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.custom_property_container ON custom_property_container.id = subscription_agreement.custom_properties_id
@@ -122,7 +122,7 @@ There is a FOLIO app Licenses. You have the option to link agreements to records
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
@@ -141,7 +141,7 @@ When reporting the data records for agreements, these values ​​can be integr
 Example:
 ```
 SELECT
-    ...
+    *
 FROM
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.refdata_value AS sa_renewal_priority ON sa_renewal_priority.rdv_id = subscription_agreement.sa_renewal_priority
@@ -160,7 +160,7 @@ Organizations are any institution with which your library interacts. For example
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.subscription_agreement_org ON subscription_agreement_org.sao_owner_fk = subscription_agreement.sa_id
@@ -189,7 +189,7 @@ As described in Chapter [1.4](#14-agreements-and-licenses), an Agreement can ref
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_agreements.subscription_agreement
     LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
@@ -207,7 +207,7 @@ To query the linked custom properties you have to know, that each license has a 
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_licenses.license
     LEFT JOIN folio_licenses.custom_property_container ON custom_property_container.id = license.custom_properties_id 
@@ -230,7 +230,7 @@ When reporting the data records for licenses, these values ​​can be integrat
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_licenses.license
     LEFT JOIN folio_licenses.refdata_value AS lic_status ON lic_status.rdv_id = license.lic_status_rdv_fk
@@ -247,7 +247,7 @@ Any institution with which your library interacts (this may or may not be an ins
 Example:
 ```
 SELECT 
-    ...
+    *
 FROM 
     folio_licenses.license
     LEFT JOIN folio_licenses.license_org ON license_org.sao_owner_fk = license.lic_id
@@ -304,7 +304,7 @@ The publication requests are the start point for the reporting in this area. The
 Example:
 ```
 SELECT
-    ...
+    *
 FROM 
     folio_oa.publication_request
     LEFT JOIN folio_oa.refdata_value AS pr_status ON pr_status.rdv_id = publication_request.pr_request_status
@@ -348,7 +348,7 @@ It appears that some data is duplicated in the "publication_request" and "works"
 Here is an example to quering the data for the works:
 ```
 SELECT
-    ...
+    *
 FROM
     folio_oa.work
     LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
@@ -380,7 +380,7 @@ The link between the tables "work" and "title_instance" has to be an left join. 
 Example:
 ```
 SELECT
-    ...
+    *
 FROM
     folio_oa.work
     LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
@@ -396,7 +396,7 @@ The link between the tables "title_instance" and "identifier" has to be an left 
 Example:
 ```
 SELECT
-    ...
+    *
 FROM
     folio_oa.title_instance
     LEFT JOIN folio_oa.identifier_occurrence ON identifier_occurrence.io_ti_fk = title_instance.ti_id
@@ -420,7 +420,7 @@ Checklists can be used to keep an eye on the processing steps of a publication r
 Example:
 ```
 SELECT
-    ...
+    *
 FROM 
     folio_oa.publication_request
     LEFT JOIN folio_oa.checklist_item ON checklist_item.cli_parent_fk = publication_request.pr_id
@@ -441,7 +441,7 @@ When reporting the data records, these values ​​can be integrated via a sepa
 Example:
 ```
 SELECT
-    ...
+    *
 FROM
     folio_oa.publication_request
     LEFT JOIN folio_oa.refdata_value AS pr_status ON pr_status.rdv_id = publication_request.pr_request_status
