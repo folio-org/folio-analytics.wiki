@@ -51,7 +51,7 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 62 - 77 | Other non-electronic materials</summary>
+  <summary>DBS 62 - 74 | Other non-electronic materials</summary>
 
 - [5\. Other non-electronic materials](#5-other-non-electronic-materials)
 
@@ -114,7 +114,7 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 184 - 208 | Interlibrary loan, document delivery</summary>
+  <summary>DBS 185 - 208 | Interlibrary loan, document delivery</summary>
 
 - [14\. Interlibrary loan, document delivery](#14-interlibrary-loan-document-delivery)
 
