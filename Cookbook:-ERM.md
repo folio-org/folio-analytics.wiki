@@ -31,6 +31,9 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 --------------------
 In the Agreements app you can create and manage your agreements.
 
+[[top](#erm-reporting)]
+
+
 1.1\. Agreements and orders 
 --------------------
 An agreement can be linked via an agreement line (entitlement) to an purchase order line to manage their costs.
@@ -47,12 +50,16 @@ FROM
 ```
 In the Orders module, a link can be create to invoices.
 
+[[top](#erm-reporting)]
+
 
 1.1.1\. Agreements Cost Cluster
 --------------------
 This report is to provide a dataset of invoice lines to summarize costs by agreements. Filters were designed to customize this queries on local needs.
 You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
+
+[[top](#erm-reporting)]
 
 
 1.2\. Internal Knowledge Base
@@ -61,17 +68,23 @@ A knowledge base is an extensive database maintained by a knowledge base supplie
 Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
 [Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
 
+[[top](#erm-reporting)]
+
 
 1.2.1\. Agreements Count Cluster
 --------------------
 This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
+[[top](#erm-reporting)]
+
 
 1.2.2\. Package content items
 --------------------
 The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
 You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
+
+[[top](#erm-reporting)]
 
 
 1.3\. Custom Properties
@@ -93,6 +106,8 @@ FROM
 ```
 There are more connections for custom properties.
 
+[[top](#erm-reporting)]
+
 
 1.4\. Agreements and Licenses
 --------------------
@@ -107,6 +122,8 @@ FROM
     LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
     LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
 ```
+
+[[top](#erm-reporting)]
 
 
 1.5\. Refdata values
@@ -127,10 +144,14 @@ FROM
     LEFT JOIN folio_agreements.refdata_value AS sa_reason_for_closure ON sa_reason_for_closure.rdv_id = subscription_agreement.sa_reason_for_closure
 ```
 
+[[top](#erm-reporting)]
+
 
 2\. Electronic Resources from inventory
 --------------------
 Electronic resources can be managed through licensed contracts in Agreements. But there are also electronic resources that are managed via the FOLIO App Inventory. An example of this would be an e-book that was purchased. In order to create queries for these kind of resources, separately from the agreements, the Reporting SIG offers 2 reports.
+
+[[top](#erm-reporting)]
 
 
 2.1\. ERM Inventory Costs Report 
@@ -142,6 +163,8 @@ The costs relies on the amounts out of the transactions table in system currency
 You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `erm_inventory_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
+[[top](#erm-reporting)]
+
 
 2.2\. ERM Inventory Count Report 
 --------------------
@@ -150,9 +173,14 @@ The aim is to provide title counts for electronic resources cataloged in the Inv
 You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `erm_inventory_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
 
+[[top](#erm-reporting)]
+
+
 3\. Open Access
 --------------------
 The FOLIO App Open Access offers the possibility to manage publication requests that should published or has been published as Open Access. Additional data on a publication request can be recorded within the app, e.g. costs, contact persons or journals.
+
+[[top](#erm-reporting)]
 
 
 3.1\. Publication requests
@@ -184,9 +212,13 @@ ORDER BY
     publication_request.pr_request_number
 ```
 
+[[top](#erm-reporting)]
+
 
 3.2\. Charges
 --------------------
+
+[[top](#erm-reporting)]
 
 
 3.3\. Works
@@ -217,6 +249,9 @@ FROM
     LEFT JOIN folio_oa.refdata_value AS io_status ON io_status.rdv_id = identifier_occurrence.io_status_fk
 ```
 
+[[top](#erm-reporting)]
+
+
 3.3.2\. Works and title instances
 --------------------
 A "work" can have several "title instances". 
@@ -237,6 +272,8 @@ FROM
     LEFT JOIN folio_oa.title_instance ON title_instance.ti_work_fk = work.w_id
 ```
 
+[[top](#erm-reporting)]
+
 
 3.3.2\. Title instances and identifiers
 --------------------
@@ -253,9 +290,13 @@ FROM
     LEFT JOIN folio_oa.identifier_namespace ON identifier_namespace.idns_id = identifier.id_ns_fk
 ```
 
+[[top](#erm-reporting)]
+
 
 3.4\. Party
 --------------------
+
+[[top](#erm-reporting)]
 
 
 3.5\. Checklists
@@ -273,6 +314,8 @@ FROM
     LEFT JOIN folio_oa.refdata_value AS cli_outcome ON cli_outcome.rdv_id = checklist_item.cli_outcome_fk
     LEFT JOIN folio_oa.refdata_value AS cli_status ON cli_status.rdv_id = checklist_item.cli_status_fk
 ```
+
+[[top](#erm-reporting)]
 
 
 3.6\. Refdata values
@@ -300,6 +343,9 @@ FROM
     LEFT JOIN folio_oa.refdata_value AS rp_role_corresponding_author ON rp_role_corresponding_author.rdv_id = pr_corresponding_author.rp_role
 ```
 
+[[top](#erm-reporting)]
+
+
 4\. eUsage
 --------------------
 The eUsage app allows you to manage usage data reports for electronic resources.
@@ -309,6 +355,9 @@ The app provides automatic harvesting of COUNTER standard usage reports via SUSH
 
 The COUNTER reports are available in the FOLIO database as JSON objects. The JSON objects are very nested and very large. For this reason, the Reporting SIG created some reports that transform the data into a relational format grouped by the type of COUNTER report. Please note: You can also create reports inside the FOLIO app.
 
+[[top](#erm-reporting)]
+
+
 4.1\. COUNTER Master Reports
 --------------------
 TBD
@@ -317,3 +366,5 @@ TBD
 **Why there are no derived tables for the COUNTER reports?**
 
 Derived tables can be used to simplify complex issues or improve query performance. Derived tables are similar to materialized views. These tables are updated at certain intervals. In the case of COUNTER reports, the creation of such a derived table takes a lot of time. That would slow down the database enormously. In order not to impair performance, there are no derived tables for the COUNTER reports.
+
+[[top](#erm-reporting)]
