@@ -13,6 +13,8 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
     - [1.5\. Refdata values](#15-refdata-values)
 - [2\. Licenses](#2-licenses)
+    - [2.1\. Licenses and Agreements](#21-licenses-and-agreements)
+    - [2.2\. Custom Properties](#22-custom-properties)
 - [3\. Electronic Resources from inventory](#3-electronic-resources-from-inventory) 
     - [3.1\. ERM Inventory Costs Report](#31-erm-inventory-costs-report)
     - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
@@ -150,6 +152,39 @@ FROM
 
 2\. Licenses
 --------------------
+The Licenses app allows you to create and manage your library’s licenses. The licenses you create here can link to agreements in the Agreements app.
+[Source: [https://docs.folio.org/docs/erm/licenses/](https://docs.folio.org/docs/erm/licenses/)]
+
+2.1\. Licenses and Agreements
+--------------------
+As described in Chapter [1.4](#14-agreements-and-licenses), an Agreement can refer to a Record in Licenses. Several licenses can be linked to one agreement. For this reason, it is good practice to LEFT JOIN the licenses.
+
+Example:
+```
+SELECT 
+    ...
+FROM 
+    folio_agreements.subscription_agreement
+    LEFT JOIN folio_agreements.remote_license_link ON remote_license_link.rll_owner = subscription_agreement.sa_id
+    LEFT JOIN folio_licenses.license ON license.lic_id = remote_license_link.rol_remote_id
+```
+
+2.2\. Custom Properties
+--------------------
+You can create cutom properties for a license, that means the properties can be defined by the user and linked inside a record for a license.
+To query the linked custom properties you have to know, that each license has a ID `custom_properties_id`. This ID is linked to a container. A container can linked to several properties.
+
+Example:
+```
+SELECT 
+    *
+FROM 
+    folio_licenses.license
+    LEFT JOIN folio_licenses.custom_property_container ON custom_property_container.id = license.custom_properties_id 
+    LEFT JOIN folio_licenses.custom_property ON custom_property.parent_id = custom_property_container.id 
+    LEFT JOIN folio_licenses.custom_property_definition ON custom_property_definition.pd_id = custom_property.definition_id
+```
+
 
 [[top](#erm-reporting)]
 
