@@ -12,20 +12,21 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
     - [1.5\. Refdata values](#15-refdata-values)
-- [2\. Electronic Resources from inventory](#2-electronic-resources-from-inventory) 
-    - [2.1\. ERM Inventory Costs Report](#21-erm-inventory-costs-report)
-    - [2.2\. ERM Inventory Count Report](#22-erm-inventory-count-report)
-- [3\. Open Access](#3-open-access)
-    - [3.1\. Publication requests](#31-publication-requests)
-    - [3.2\. Charges](#32-charges)
-    - [3.3\. Works](#33-works)
-        - [3.3.1\. Works and publication requests](#331-works-and-publication-requests)
-        - [3.3.2\. Works and title instances](#332-works-and-title-instances)
-    - [3.4\. Party](#34-party)
-    - [3.5\. Checklists](#35-checklists)
-    - [3.6\. Refdata values](#36-refdata-values)
-- [4\. eUsage](#4-eusage)
-    - [4.1\. COUNTER Master Reports](#41-counter-master-reports)
+- [2\. Licenses](#2-licenses)
+- [3\. Electronic Resources from inventory](#3-electronic-resources-from-inventory) 
+    - [3.1\. ERM Inventory Costs Report](#31-erm-inventory-costs-report)
+    - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
+- [4\. Open Access](#4-open-access)
+    - [4.1\. Publication requests](#41-publication-requests)
+    - [4.2\. Charges](#42-charges)
+    - [4.3\. Works](#43-works)
+        - [4.3.1\. Works and publication requests](#431-works-and-publication-requests)
+        - [4.3.2\. Works and title instances](#432-works-and-title-instances)
+    - [4.4\. Party](#44-party)
+    - [4.5\. Checklists](#45-checklists)
+    - [4.6\. Refdata values](#46-refdata-values)
+- [5\. eUsage](#5-eusage)
+    - [5.1\. COUNTER Master Reports](#51-counter-master-reports)
 
 1\. Agreements
 --------------------
@@ -147,14 +148,20 @@ FROM
 [[top](#erm-reporting)]
 
 
-2\. Electronic Resources from inventory
+2\. Licenses
+--------------------
+
+[[top](#erm-reporting)]
+
+
+3\. Electronic Resources from inventory
 --------------------
 Electronic resources can be managed through licensed contracts in Agreements. But there are also electronic resources that are managed via the FOLIO App Inventory. An example of this would be an e-book that was purchased. In order to create queries for these kind of resources, separately from the agreements, the Reporting SIG offers 2 reports.
 
 [[top](#erm-reporting)]
 
 
-2.1\. ERM Inventory Costs Report 
+3.1\. ERM Inventory Costs Report 
 --------------------
 This report is to provide a dataset of invoice lines to summarize certain costs on the predefined filter for electronic resorces in the inventory. Filters were designed to customize this queries on local needs. Furthermore costs on invoice line level are exemplary divided by instance subjects and formats. Take in account that this might duplicate invoice lines and needed to be adjusted if summing up totals.
 
@@ -166,7 +173,7 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 [[top](#erm-reporting)]
 
 
-2.2\. ERM Inventory Count Report 
+3.2\. ERM Inventory Count Report 
 --------------------
 The aim is to provide title counts for electronic resources cataloged in the Inventory, by various filters.
 
@@ -176,14 +183,14 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 [[top](#erm-reporting)]
 
 
-3\. Open Access
+4\. Open Access
 --------------------
 The FOLIO App Open Access offers the possibility to manage publication requests that should published or has been published as Open Access. Additional data on a publication request can be recorded within the app, e.g. costs, contact persons or journals.
 
 [[top](#erm-reporting)]
 
 
-3.1\. Publication requests
+4.1\. Publication requests
 --------------------
 The publication requests are the start point for the reporting in this area. The most data in the FOLIO App Open Access need the informations from the publication request record. There are also scenarios where you can use the other data separately. However, these data records only really make sense together with the management of the publication requests for Open Access.
 
@@ -215,16 +222,16 @@ ORDER BY
 [[top](#erm-reporting)]
 
 
-3.2\. Charges
+4.2\. Charges
 --------------------
 
 [[top](#erm-reporting)]
 
 
-3.3\. Works
+4.3\. Works
 --------------------
 
-3.3.1\. Works and publication requests
+4.3.1\. Works and publication requests
 --------------------
 It appears that some data is duplicated in the "publication_request" and "works". However, that is not entirely true. What is the difference?
 
@@ -252,7 +259,7 @@ FROM
 [[top](#erm-reporting)]
 
 
-3.3.2\. Works and title instances
+4.3.2\. Works and title instances
 --------------------
 A "work" can have several "title instances". 
 
@@ -275,7 +282,7 @@ FROM
 [[top](#erm-reporting)]
 
 
-3.3.2\. Title instances and identifiers
+4.3.2\. Title instances and identifiers
 --------------------
 The link between the tables "title_instance" and "identifier" has to be an left join. There is no direct connection in the ER diagram, but you can use the FK "io_identifier_fk" in the table "identifier_occurrence" to link to table "identifier" with the attribute "id_id ".
 
@@ -293,13 +300,13 @@ FROM
 [[top](#erm-reporting)]
 
 
-3.4\. Party
+4.4\. Party
 --------------------
 
 [[top](#erm-reporting)]
 
 
-3.5\. Checklists
+4.5\. Checklists
 --------------------
 Checklists can be used to keep an eye on the processing steps of a publication request. The data for the checklists are available in various tables. You can join these data and link to the publication request. Then you have the checklist items for a publication request.
 
@@ -318,7 +325,7 @@ FROM
 [[top](#erm-reporting)]
 
 
-3.6\. Refdata values
+4.6\. Refdata values
 --------------------
 Within Open Access, values ​​can be stored in the settings. These values ​​can be used in certain fields when creating records. They behave like variables whose value can be freely determined. 
 
@@ -346,7 +353,7 @@ FROM
 [[top](#erm-reporting)]
 
 
-4\. eUsage
+5\. eUsage
 --------------------
 The eUsage app allows you to manage usage data reports for electronic resources.
 
@@ -358,7 +365,7 @@ The COUNTER reports are available in the FOLIO database as JSON objects. The JSO
 [[top](#erm-reporting)]
 
 
-4.1\. COUNTER Master Reports
+5.1\. COUNTER Master Reports
 --------------------
 TBD
 
