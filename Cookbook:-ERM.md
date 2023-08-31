@@ -472,7 +472,7 @@ SELECT
 FROM
     folio_oa.publication_request
     LEFT JOIN folio_oa.publication_request_agreement ON publication_request_agreement.rol_id = publication_request.pr_agreement_reference
-    LEFT JOIN folio_agreements.subscription_agreement ON subscription_agreement.sa_id = pr_agreement_reference.rol_remote_id
+    LEFT JOIN folio_agreements.subscription_agreement ON subscription_agreement.sa_id = publication_request_agreement.rol_remote_id
 ```
 
 [[top](#erm-reporting)]
