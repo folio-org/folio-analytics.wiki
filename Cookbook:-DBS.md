@@ -144,42 +144,42 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 235 - 409 | Subject Statistics</summary>
 
-- [18\. Subject Statistics](#18-subject-statistics)
-    - [18.1\. Subject Statistics: General](#181-subject-statistics-general)
-	- [18.2\. Subject Statistics: Philosophy](#182-subject-statistics-philosophy)
-	- [18.3\. Subject Statistics: Psychology](#183-subject-statistics-psychology)
-	- [18.4\. Subject Statistics: Religion and theology](#184-subject-statistics-religion-and-theology)
-	- [18.5\. Subject Statistics: Upbringing, education, teaching](#185-subject-statistics-upbringing-education-teaching)
-	- [18.6\. Subject Statistics: Sociology, society, statistics](#186-subject-statistics-sociology-society-statistics)
-	- [18.7\. Subject Statistics: Politics, public administration, military](#187-subject-statistics-politics-public-administration-military)
-	- [18.8\. Subject Statistics: Economy, work, tourism industry](#188-subject-statistics-economy-work-tourism-industry)
-	- [18.9\. Subject Statistics: Law](#189-subject-statistics-law)
-	- [18.10\. Subject Statistics: Nature, natural science in general](#1810-subject-statistics-nature-natural-science-in-general)
-	- [18.11\. Subject Statistics: Mathematics](#1811-subject-statistics-mathematics)
-	- [18.12\. Subject Statistics: Informatics, cybernetics](#1812-subject-statistics-informatics-cybernetics)
-	- [18.13\. Subject Statistics: Physics, astronomy](#1813-subject-statistics-physics-astronomy)
-	- [18.14\. Subject Statistics: Chemistry](#1814-subject-statistics-chemistry)
-	- [18.15\. Subject Statistics: Earth Sciences, Mining](#1815-subject-statistics-earth-sciences-mining)
-	- [18.16\. Subject Statistics: Biology](#1816-subject-statistics-biology)
-	- [18.17\. Subject Statistics: Medicine, veterinary medicine](#1817-subject-statistics-medicine-veterinary-medicine)
-	- [18.18\. Subject Statistics: Technology, basics](#1818-subject-statistics-technology-basics)
-	- [18.19\. Subject Statistics: Mechanical engineering including materials science, production engineering, transport technology, microtechnology, process engineering](#1819-subject-statistics-mechanical-engineering-including-materials-science-production-engineering-transport-technology-microtechnology-process-engineering)
-    - [18.20\. Subject Statistics: Electrical engineering including electronics, communication technology, energy technology](#1820-subject-statistics-electrical-engineering-including-electronics-communication-technology-energy-technology)
-	- [18.21\. Subject Statistics: Civil engineering, mining engineering](#1821-subject-statistics-civil-engineering-mining-engineering)
-	- [18.22\. Subject Statistics: Agricultural and forestry science, household and nutritional science, food technology](#1822-subject-statistics-agricultural-and-forestry-science-household-and-nutritional-science-food-technology)
-	- [18.23\. Subject Statistics: Environmental protection, spatial planning, landscape design](#1823-subject-statistics-environmental-protection-spatial-planning-landscape-design)
-	- [18.24\. Subject Statistics: Architecture, fine arts, photography](#1824-subject-statistics-architecture-fine-arts-photography)
-	- [18.25\. Subject Statistics: Music, theater, dance, film](#1825-subject-statistics-music-theater-dance-film)
-	- [18.26\. Subject Statistics: Sport](#1826-subject-statistics-sport)
-	- [18.27\. Subject Statistics: General and comparative linguistics and literature](#1827-subject-statistics-general-and-comparative-linguistics-and-literature)
-	- [18.28\. Subject Statistics: English language and literature](#1828-subject-statistics-english-language-and-literature)
-	- [18.29\. Subject Statistics: German Linguistics and Literature](#1829-subject-statistics-german-linguistics-and-literature)
-	- [18.30\. Subject Statistics: Romance Linguistics and Literature](#1830-subject-statistics-romance-linguistics-and-literature)
-	- [18.31\. Subject Statistics: Classical Linguistics and Literature](#1831-subject-statistics-classical-linguistics-and-literature)
-	- [18.32\. Subject Statistics: Slavic and Baltic Linguistics and Literature](#1832-subject-statistics-slavic-and-baltic-linguistics-and-literature)
-	- [18.33\. Subject Statistics: Linguistics and literature of other languages](#1833-subject-statistics-linguistics-and-literature-of-other-languages)
-	- [18.34\. Subject Statistics: Archaeology, history, including social and economic history](#1834-subject-statistics-archaeology-history-including-social-and-economic-history)
-	- [18.35\. Subject Statistics: Geography, local and regional studies, travel, atlases, folk and ethnology](#1835-subject-statistics-geography-local-and-regional-studies-travel-atlases-folk-and-ethnology)
+- [DBS 235 - 409 | Subject Statistics](#dbs-235---409--subject-statistics)
+    - [19.1\. General](#191-general)
+    - [19.2\. Philosophy](#192-philosophy)
+    - [19.3\. Psychology](#193-psychology)
+    - [19.4\. Religion and theology](#194-religion-and-theology)
+    - [19.5\. Upbringing, education, teaching](#195-upbringing-education-teaching)
+    - [19.6\. Sociology, society, statistics](#196-sociology-society-statistics)
+    - [19.7\. Politics, public administration, military](#197-politics-public-administration-military)
+    - [19.8\. Economy, work, tourism industry](#198-economy-work-tourism-industry)
+    - [19.9\. Law](#199-law)
+    - [19.10\. Nature, natural science in general](#1910-nature-natural-science-in-general)
+    - [19.11\. Mathematics](#1911-mathematics)
+    - [19.12\. Informatics, cybernetics](#1912-informatics-cybernetics)
+    - [19.13\. Physics, astronomy](#1913-physics-astronomy)
+    - [19.14\. Chemistry](#1914-chemistry)
+    - [19.15\. Earth Sciences, Mining](#1915-earth-sciences-mining)
+    - [19.16\. Biology](#1916-biology)
+    - [19.17\. Medicine, veterinary medicine](#1917-medicine-veterinary-medicine)
+    - [19.18\. Technology, basics](#1918-technology-basics)
+    - [19.19\. Mechanical engineering including materials science, production engineering, transport technology, microtechnology, process engineering](#1919-mechanical-engineering-including-materials-science-production-engineering-transport-technology-microtechnology-process-engineering)
+    - [19.20\. Electrical engineering including electronics, communication technology, energy technology](#1920-electrical-engineering-including-electronics-communication-technology-energy-technology)
+    - [19.21\. Civil engineering, mining engineering](#1921-civil-engineering-mining-engineering)
+    - [19.22\. Agricultural and forestry science, household and nutritional science, food technology](#1922-agricultural-and-forestry-science-household-and-nutritional-science-food-technology)
+    - [19.23\. Environmental protection, spatial planning, landscape design](#1923-environmental-protection-spatial-planning-landscape-design)
+    - [19.24\. Architecture, fine arts, photography](#1924-architecture-fine-arts-photography)
+    - [19.25\. Music, theater, dance, film](#1925-music-theater-dance-film)
+    - [19.26\. Sport](#1926-sport)
+    - [19.27\. General and comparative linguistics and literature](#1927-general-and-comparative-linguistics-and-literature)
+    - [19.28\. English language and literature](#1928-english-language-and-literature)
+    - [19.29\. German Linguistics and Literature](#1929-german-linguistics-and-literature)
+    - [19.30\. Romance Linguistics and Literature](#1930-romance-linguistics-and-literature)
+    - [19.31\. Classical Linguistics and Literature](#1931-classical-linguistics-and-literature)
+    - [19.32\. Slavic and Baltic Linguistics and Literature](#1932-slavic-and-baltic-linguistics-and-literature)
+    - [19.33\. Linguistics and literature of other languages](#1933-linguistics-and-literature-of-other-languages)
+    - [19.34\. Archaeology, history, including social and economic history](#1934-archaeology-history-including-social-and-economic-history)
+    - [19.35\. Geography, local and regional studies, travel, atlases, folk and ethnology](#1935-geography-local-and-regional-studies-travel-atlases-folk-and-ethnology)
 
 </details>
 
@@ -370,7 +370,7 @@ DBS 224 - 234 | Other libraries in the library system
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18\. Subject Statistics
+DBS 235 - 409 | Subject Statistics
 --------------------
 
 
@@ -380,206 +380,211 @@ DBS 224 - 234 | Other libraries in the library system
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.1\. Subject Statistics: General
+19.1\. General
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-
-18.2\. Subject Statistics: Philosophy
+19.2\. Philosophy
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.3\. Subject Statistics: Psychology
+19.3\. Psychology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.4\. Subject Statistics: Religion and theology
+19.4\. Religion and theology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.5\. Subject Statistics: Upbringing, education, teaching
+19.5\. Upbringing, education, teaching
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.6\. Subject Statistics: Sociology, society, statistics
+19.6\. Sociology, society, statistics
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.7\. Subject Statistics: Politics, public administration, military
+19.7\. Politics, public administration, military
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.8\. Subject Statistics: Economy, work, tourism industry
+19.8\. Economy, work, tourism industry
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.9\. Subject Statistics: Law
+19.9\. Law
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.10\. Subject Statistics: Nature, natural science in general
+19.10\. Nature, natural science in general
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.11\. Subject Statistics: Mathematics
+19.11\. Mathematics
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.12\. Subject Statistics: Informatics, cybernetics
+19.12\. Informatics, cybernetics
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.13\. Subject Statistics: Physics, astronomy
+19.13\. Physics, astronomy
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.14\. Subject Statistics: Chemistry
+19.14\. Chemistry
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.15\. Subject Statistics: Earth Sciences, Mining
+19.15\. Earth Sciences, Mining
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.16\. Subject Statistics: Biology
+19.16\. Biology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.17\. Subject Statistics: Medicine, veterinary medicine
+19.17\. Medicine, veterinary medicine
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.18\. Subject Statistics: Technology, basics
+19.18\. Technology, basics
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.19\. Subject Statistics: Mechanical engineering including materials science, production engineering, transport technology, microtechnology, process engineering
+19.19\. Mechanical engineering including materials science, production engineering, transport technology, microtechnology, process engineering
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.20\. Subject Statistics: Electrical engineering including electronics, communication technology, energy technology
+19.20\. Electrical engineering including electronics, communication technology, energy technology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.21\. Subject Statistics: Civil engineering, mining engineering
+19.21\. Civil engineering, mining engineering
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.22\. Subject Statistics: Agricultural and forestry science, household and nutritional science, food technology
+19.22\. Agricultural and forestry science, household and nutritional science, food technology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.23\. Subject Statistics: Environmental protection, spatial planning, landscape design
+19.23\. Environmental protection, spatial planning, landscape design
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.24\. Subject Statistics: Architecture, fine arts, photography
+19.24\. Architecture, fine arts, photography
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.26\. Subject Statistics: Sport
+19.25\. Music, theater, dance, film
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.27\. Subject Statistics: General and comparative linguistics and literature
+19.26\. Sport
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.28\. Subject Statistics: English language and literature
+19.27\. General and comparative linguistics and literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.29\. Subject Statistics: German Linguistics and Literature
+19.28\. English language and literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.30\. Subject Statistics: Romance Linguistics and Literature
+19.29\. German Linguistics and Literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.31\. Subject Statistics: Classical Linguistics and Literature
+19.30\. Romance Linguistics and Literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.32\. Subject Statistics: Slavic and Baltic Linguistics and Literature
+19.31\. Classical Linguistics and Literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.33\. Subject Statistics: Linguistics and literature of other languages
+19.32\. Slavic and Baltic Linguistics and Literature
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.34\. Subject Statistics: Archaeology, history, including social and economic history
+19.33\. Linguistics and literature of other languages
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-18.35\. Subject Statistics: Geography, local and regional studies, travel, atlases, folk and ethnology
+19.34\. Archaeology, history, including social and economic history
+--------------------
+
+[[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
+
+
+19.35\. Geography, local and regional studies, travel, atlases, folk and ethnology
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
