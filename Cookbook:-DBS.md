@@ -374,12 +374,6 @@ DBS 235 - 409 | Subject Statistics
 --------------------
 
 
-18.1\. Subject Statistics: General
---------------------
-
-[[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
-
-
 19.1\. General
 --------------------
 
