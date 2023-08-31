@@ -12,7 +12,7 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 1 - 10 | General information</summary>
 
-  - [1\. General information](#1-general-information)
+  - [DBS 1 - 10 | General information](#dbs-1---10--general-information)
     - [DBS 1 - Library locations](#dbs-1---library-locations)
 	- [DBS 2 - Students](#dbs-2---students)
 	- [DBS 3 - Scientific staff](#dbs-3---scientific-staff)
@@ -32,112 +32,112 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 11 - 17 | Building, facility</summary>
 
-- [2\. Building, facility](#2-building-facility)
+- [DBS 11 - 17 | Building, facility](#dbs-11---17--building-facility)
 
 </details>
 
 <details>
   <summary>DBS 18 - 34 | Books, dissertations, magazines and newspapers</summary>
 
-- [3\. Books, dissertations, magazines and newspapers](#3-books-dissertations-magazines-and-newspapers)
+- [DBS 18 - 34 | Books, dissertations, magazines and newspapers](#dbs-18---34--books-dissertations-magazines-and-newspapers)
 
 </details>
 
 <details>
-  <summary>DBS 18 - 58 | Other printed works</summary>
+  <summary>DBS 38 - 58 | Other printed works</summary>
 
-- [4\. Other printed works](#4-other-printed-works)
+- [DBS 38 - 58 | Other printed works](#dbs-38---58--other-printed-works)
 
 </details>
 
 <details>
   <summary>DBS 62 - 74 | Other non-electronic materials</summary>
 
-- [5\. Other non-electronic materials](#5-other-non-electronic-materials)
+- [DBS 62 - 74 | Other non-electronic materials](#dbs-62---74--other-non-electronic-materials)
 
 </details>
 
 <details>
   <summary>DBS 78 - 98 | Manuscripts and autographs</summary>
 
-- [6\. Manuscripts and autographs](#6-manuscripts-and-autographs)
+- [DBS 78 - 98 | Manuscripts and autographs](#dbs-78---98--manuscripts-and-autographs)
 
 </details>
 
 <details>
-  <summary>DBS 102 | Estates</summary>
+  <summary>DBS 102 | Literary remains</summary>
 
-- [7\. Estates](#7-estates)
+- [DBS 102 | Literary remains](#dbs-102--literary-remains)
 
 </details>
 
 <details>
   <summary>DBS 110 - 121 | Digital Library Holdings</summary>
 
-- [8\. Digital Library Holdings](#8-digital-library-holdings)
+- [DBS 110 - 121 | Digital Library Holdings](#dbs-110---121--digital-library-holdings)
 
 </details>
 
 <details>
   <summary>DBS 122 - 130 | Journals and newspapers in non-electronic form</summary>
 
-- [9\. Journals and newspapers in non-electronic form](#9-journals-and-newspapers-in-non-electronic-form)#
+- [DBS 122 - 130 | Journals and newspapers in non-electronic form](#dbs-122---130--journals-and-newspapers-in-non-electronic-form)#
 
 </details>
 
 <details>
   <summary>DBS 131 - 138 | Journals and newspapers in electronic form</summary>
 
-- [10\. Journals and newspapers in electronic form](#10-journals-and-newspapers-in-electronic-form)
+- [DBS 131 - 138 | Journals and newspapers in electronic form](#dbs-131---138--journals-and-newspapers-in-electronic-form)
 
 </details>
 
 <details>
   <summary>DBS 141 - 148 | Receiving</summary>
 
-- [11\. Receiving](#11-receiving)
+- [DBS 141 - 148 | Receiving](#dbs-141---148--receiving)
 
 </details>
 
 <details>
   <summary>DBS 149 - 166 | Expenses, financing</summary>
 
-- [12\. Expenses, financing](#11-expenses-financing)
+- [DBS 149 - 166 | Expenses, financing](#dbs-149---166--expenses-financing)
 
 </details>
 
 <details>
   <summary>DBS 167 - 184 | Offers and Use of Services</summary>
 
-- [13\. Offers and Use of Services](#13-offers-and-use-of-services)
+- [DBS 167 - 184 | Offers and Use of Services](#dbs-167---184--offers-and-use-of-services)
 
 </details>
 
 <details>
   <summary>DBS 185 - 208 | Interlibrary loan, document delivery</summary>
 
-- [14\. Interlibrary loan, document delivery](#14-interlibrary-loan-document-delivery)
+- [DBS 185 - 208 | Interlibrary loan, document delivery](#dbs-185---208--interlibrary-loan-document-delivery)
 
 </details>
 
 <details>
   <summary>DBS 210 - 214 | Formal and subject indexing</summary>
 
-- [15\. Formal and subject indexing](#15-formal-and-subject-indexing)
+- [DBS 210 - 214 | Formal and subject indexing](#dbs-210---214--formal-and-subject-indexing)
 
 </details>
 
 <details>
   <summary>DBS 215 - 223 | Personnel, education and training</summary>
 
-- [16\. Personnel, education and training](#16-personnel-education-and-training)
+- [DBS 215 - 223 | Personnel, education and training](#dbs-215---223--personnel-education-and-training)
 
 </details>
 
 <details>
   <summary>DBS 224 - 234 | Other libraries in the library system</summary>
 
-- [17\. Other libraries in the library system](#17-other-libraries-in-the-library-system)
+- [DBS 224 - 234 | Other libraries in the library system](#dbs-224---234--other-libraries-in-the-library-system)
 
 </details>
 
@@ -186,7 +186,7 @@ In this cookbook, we would like to explain the different statistical points for 
 
 
 
-1\. General information
+DBS 1 - 10 | General information
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
@@ -274,97 +274,97 @@ DBS 10 - Other cultural events
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-2\. Building, facility
+DBS 11 - 17 | Building, facility
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-3\. Books, dissertations, magazines and newspapers
+DBS 18 - 34 | Books, dissertations, magazines and newspapers
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-4\. Other printed works
+DBS 38 - 58 | Other printed works
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-5\. Other non-electronic materials
+DBS 62 - 74 | Other non-electronic materials
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-6\. Manuscripts and autographs
+DBS 78 - 98 | Manuscripts and autographs
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-7\. Estates
+DBS 102 | Literary remains
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-8\. Digital Library Holdings
+DBS 110 - 121 | Digital Library Holdings
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-9\. Journals and newspapers in non-electronic form
+DBS 122 - 130 | Journals and newspapers in non-electronic form
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-10\. Journals and newspapers in electronic form
+DBS 131 - 138 | Journals and newspapers in electronic form
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-11\. Receiving
+DBS 141 - 148 | Receiving
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-12\. Expenses, financing
+DBS 149 - 166 | Expenses, financing
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-13\. Offers and Use of Services
+DBS 167 - 184 | Offers and Use of Services
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-14\. Interlibrary loan, document delivery
+DBS 185 - 208 | Interlibrary loan, document delivery
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-15\. Formal and subject indexing
+DBS 210 - 214 | Formal and subject indexing
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-16\. Personnel, education and training
+DBS 215 - 223 | Personnel, education and training
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-17\. Other libraries in the library system
+DBS 224 - 234 | Other libraries in the library system
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
