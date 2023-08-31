@@ -492,8 +492,14 @@ The COUNTER reports are available in the FOLIO database as JSON objects. The JSO
 
 5.1\. COUNTER Master Reports
 --------------------
-TBD
+We offer 4 kind of COUNTER Master Reports in this repository.
 
+* COUNTER Platform Master Report
+* COUNTER Database Master Report
+* COUNTER Title Master Report
+* COUNTER Item Master Report
+
+These reports are based on the standards for COUNTER reports and contain additional information about the report files. You can find the reports in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `eusage_counter_reports`. Inside this directory you find subdirectories for each kind of COUNTER report. Each subdirectoriy contain an explanation to the report and a sql file with the sql statement.
 
 **Why there are no derived tables for the COUNTER reports?**
 
