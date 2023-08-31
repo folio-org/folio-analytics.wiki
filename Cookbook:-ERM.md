@@ -30,6 +30,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [4.4\. Party](#44-party)
     - [4.5\. Checklists](#45-checklists)
     - [4.6\. Refdata values](#46-refdata-values)
+    - [4.7\. Publication requests and Agreements](#47-publication-requests-and-agreements)
 - [5\. eUsage](#5-eusage)
     - [5.1\. COUNTER Master Reports](#51-counter-master-reports)
 
@@ -455,6 +456,23 @@ FROM
     LEFT JOIN folio_oa.refdata_value AS pr_closure_reason ON pr_closure_reason.rdv_id = publication_request.pr_closure_reason_fk
     LEFT JOIN folio_oa.request_party AS pr_corresponding_author ON pr_corresponding_author.rp_id = publication_request.pr_corresponding_author_fk
     LEFT JOIN folio_oa.refdata_value AS rp_role_corresponding_author ON rp_role_corresponding_author.rdv_id = pr_corresponding_author.rp_role
+```
+
+[[top](#erm-reporting)]
+
+
+4.7\. Publication requests and Agreements
+--------------------
+You can link a publication request to an agreement. In the database you have a connection from the publication requests to the agreemets via a third table "folio_oa.publication_request_agreement".
+
+Example:
+```
+SELECT
+    *
+FROM
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.publication_request_agreement ON publication_request_agreement.rol_id = publication_request.pr_agreement_reference
+    LEFT JOIN folio_agreements.subscription_agreement ON subscription_agreement.sa_id = pr_agreement_reference.rol_remote_id
 ```
 
 [[top](#erm-reporting)]
