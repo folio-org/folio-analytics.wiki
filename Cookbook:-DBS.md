@@ -149,7 +149,7 @@ In this cookbook, we would like to explain the different statistical points for 
     - [19.2\. Philosophy](#192-philosophy)
     - [19.3\. Psychology](#193-psychology)
     - [19.4\. Religion and theology](#194-religion-and-theology)
-    - [19.5\. Upbringing, education, teaching](#195-upbringing-education-teaching)
+    - [19.5\. Pedagogy, education, teaching](#195-pedagogy-education-teaching)
     - [19.6\. Sociology, society, statistics](#196-sociology-society-statistics)
     - [19.7\. Politics, public administration, military](#197-politics-public-administration-military)
     - [19.8\. Economy, work, tourism industry](#198-economy-work-tourism-industry)
@@ -398,7 +398,7 @@ DBS 235 - 409 | Subject Statistics
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-19.5\. Upbringing, education, teaching
+19.5\. Pedagogy, education, teaching
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
