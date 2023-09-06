@@ -23,6 +23,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
 - [4\. Open Access](#4-open-access)
     - [4.1\. Publication requests](#41-publication-requests)
+        - [4.1.1\. Publication requests and their statuses](#411-publication-requests-and-their-statuses)
     - [4.2\. Charges](#42-charges)
         - [4.2.1\. Charges and payer](#421-charges-and-payer)
     - [4.3\. Works](#43-works)
@@ -326,6 +327,23 @@ FROM
     LEFT JOIN folio_oa.party AS party_request_contact ON party_request_contact.p_id = pr_request_contact.rp_party_fk 
 ORDER BY 
     publication_request.pr_request_number
+```
+
+[[top](#erm-reporting)]
+
+
+4.1.1\. Publication requests and their statuses
+--------------------
+A publication request can have different statuses over time. You can find these statuses with their dates in the "publication_status" table.
+
+Example:
+```
+SELECT
+    *
+FROM
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.publication_status ON publication_status.ps_owner_fk = publication_request.pr_id
+    LEFT JOIN folio_oa.refdata_value AS publication_status_description ON publication_status_description.rdv_id = publication_status.ps_publication_status
 ```
 
 [[top](#erm-reporting)]
