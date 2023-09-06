@@ -24,6 +24,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 - [4\. Open Access](#4-open-access)
     - [4.1\. Publication requests](#41-publication-requests)
     - [4.2\. Charges](#42-charges)
+        - [4.2.1\. Charges and payer](#421-charges-and-payer)
     - [4.3\. Works](#43-works)
         - [4.3.1\. Works and publication requests](#431-works-and-publication-requests)
         - [4.3.2\. Works and title instances](#432-works-and-title-instances)
@@ -332,6 +333,23 @@ ORDER BY
 
 4.2\. Charges
 --------------------
+
+[[top](#erm-reporting)]
+
+
+4.2.1\. Charges and payer
+--------------------
+A charge can have different payers. For this reason payers have their own table in the database. The link between the tables "charge" and "payer" has to be an left join. There is no direct connection in the ER diagram, but you can use a FK in the table "payer" to link to table "charge".
+
+Example:
+```
+SELECT
+    *
+FROM
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.charge ON charge.ch_owner_fk = publication_request.pr_id    
+    LEFT JOIN folio_oa.payer ON payer.cpy_owner_fk = charge.ch_id
+```
 
 [[top](#erm-reporting)]
 
