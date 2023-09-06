@@ -400,6 +400,15 @@ FROM
     LEFT JOIN folio_oa.refdata_value AS io_status ON io_status.rdv_id = identifier_occurrence.io_status_fk
 ```
 
+Here is an example to link the publication request with the works:
+```
+SELECT
+    *
+FROM
+    folio_oa.publication_request
+    LEFT JOIN folio_oa.work ON work.w_id = publication_request.pr_work_fk
+```
+
 [[top](#erm-reporting)]
 
 
