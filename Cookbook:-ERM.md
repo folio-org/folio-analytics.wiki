@@ -334,7 +334,7 @@ ORDER BY
 
 4.1.1\. Publication requests and their statuses
 --------------------
-A publication request can have different statuses over time. You can find these statuses with their dates in the "publication_status" table.
+A publication request can have different processing statuses over time. You can find these processing statuses with their dates in the "publication_status" table.
 
 Example:
 ```
