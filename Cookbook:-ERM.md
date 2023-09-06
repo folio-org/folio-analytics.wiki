@@ -23,7 +23,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
     - [3.2\. ERM Inventory Count Report](#32-erm-inventory-count-report)
 - [4\. Open Access](#4-open-access)
     - [4.1\. Publication requests](#41-publication-requests)
-        - [4.1.1\. Publication requests and their statuses](#411-publication-requests-and-their-statuses)
+        - [4.1.1\. Publication requests and their processing statuses](#411-publication-requests-and-their-processing-statuses)
     - [4.2\. Charges](#42-charges)
         - [4.2.1\. Charges and payer](#421-charges-and-payer)
     - [4.3\. Works](#43-works)
@@ -332,7 +332,7 @@ ORDER BY
 [[top](#erm-reporting)]
 
 
-4.1.1\. Publication requests and their statuses
+4.1.1\. Publication requests and their processing statuses
 --------------------
 A publication request can have different processing statuses over time. You can find these processing statuses with their dates in the "publication_status" table.
 
