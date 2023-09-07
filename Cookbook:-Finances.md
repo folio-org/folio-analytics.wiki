@@ -1,4 +1,4 @@
-# Finance queries
+# Finances
 ## Table of Contents
 - [1\. General](#1-general)
     - [1.1\. What does the FOLIO App Finance do?](#11-what-does-the-folio-app-finance-do)
@@ -16,17 +16,29 @@
 --------------------
 FOLIO has an app called "Finance". Within the app, transactions are created that are assigned to a fiscal year, budget, ledger, fund and, if applicable, an expense class. In the various FOLIO apps, where financial data play a role, a UUID can be used to link to a specific transaction in the "Finance" module. 
 
+[[top](#finances)]
+
+
 1.2\. Currencies
 --------------------
 Foreign currencies can be entered in the apps in FOLIO. These are converted into the set system currency in the Finance app transactions. The exchange rate can be generated automatically or entered manually.
+
+[[top](#finances)]
+
 
 1.3\. Transactions
 --------------------
 The transactions from the FOLIO App Finance provide reliable data on the financial flows within FOLIO. You can also use the data from the different apps, but these may be inaccurate.
 
+[[top](#finances)]
+
+
 1.4\. Expense Classes
 --------------------
 A fiscal entity used to track transactions against a specific purpose or function within a Fund. Optional, tenant-defined, and can be assigned to one or more funds. Applied to order lines and invoice lines during fund distribution. Each fund can support multiple expense classes.
+
+[[top](#finances)]
+
 
 2\. Querying financial data from the FOLIO App Finance
 --------------------
@@ -46,6 +58,9 @@ FROM
     LEFT JOIN folio_finance.ledger    ON ledger.id = fund.ledgerid;
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
+
+[[top](#finances)]
+
 
 2.2\. Query "Transactions and their linked invoices"
 --------------------
@@ -69,3 +84,6 @@ WHERE
     );
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
+
+[[top](#finances)]
+
