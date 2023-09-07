@@ -7,5 +7,5 @@ Welcome to the wiki for folio-analytics!
 1. [MARC](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-MARC-queries)
 2. [ACQ](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-ACQ)
 3. [ERM](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-ERM)
-4. [Finance](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-Finance-queries)
+4. [Finance](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-Finances)
 5. [DBS](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-DBS#dbs---deutsche-bibliotheksstatistik-german-library-statistics)
