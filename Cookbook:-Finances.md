@@ -48,7 +48,7 @@ All queries shown here are for Metadb.
 In FOLIO there is the possibility to use a fund over several fiscal years. This is the case, for example, when a Fiscal Year Rollover (FYRO) is to carry over the encumbrances into the new year. Because a fund is linked to a UUID and it remains the same after FYRO, the tables must be linked in a specific way.
 ```
 SELECT
-...
+    *
 FROM
     folio_finance.fiscal_year
     LEFT JOIN folio_finance.budget    ON budget.fiscalyearid = fiscal_year.id
@@ -66,7 +66,7 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 A common use case is the viewing of transaction data and the associated invoices from the FOLIO App Invoices. The linking is realized via UUIDs that link between the apps.
 ```
 SELECT
-...
+    *
 FROM
     folio_finance.transaction AS ft
     LEFT JOIN folio_invoice.invoices AS ii            ON jsonb_extract_path_text(ft.jsonb, 'sourceInvoiceId')::uuid = ii.id
@@ -77,7 +77,7 @@ FROM
     LEFT JOIN folio_organizations.organizations AS oo ON jsonb_extract_path_text(ii.jsonb, 'vendorId')::uuid = oo.id
 WHERE 
     (
-        jsonb_extract_path_text(ft.jsonb, 'transactionType')    = 'Pending payment'
+           jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Pending payment'
         OR jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Payment'
         OR jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Credit'
     );
