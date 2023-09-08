@@ -58,7 +58,7 @@ FROM
     LEFT JOIN folio_finance.fund_type ON fund_type.id = fund.fundtypeid
     LEFT JOIN folio_finance.ledger    ON ledger.id = fund.ledgerid;
 ```
-Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
+Since this query occurs more frequently, the Reporting SIG has created a derived table for it. You can find the sql statement in the repository in the directory `sql_metadb/derived_tables/` in the file `finance_funds.sql`.
 
 [[top](#finances)]
 
@@ -86,7 +86,7 @@ WHERE
         OR jsonb_extract_path_text(ft.jsonb, 'transactionType') = 'Credit'
     );
 ```
-Since this query occurs more frequently, the Reporting SIG has created a derived table for it.
+Since this query occurs more frequently, the Reporting SIG has created a derived table for it. You can find the sql statement in the repository in the directory `sql_metadb/derived_tables/` in the file `finance_transaction_invoices.sql`.
 
 [[top](#finances)]
 
