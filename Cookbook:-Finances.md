@@ -46,6 +46,8 @@ All queries shown here are for Metadb.
 2.1\. Query "Funds by fiscal year"
 --------------------
 In FOLIO there is the possibility to use a fund over several fiscal years. This is the case, for example, when a Fiscal Year Rollover (FYRO) is to carry over the encumbrances into the new year. Because a fund is linked to a UUID and it remains the same after FYRO, the tables must be linked in a specific way.
+
+Example:
 ```
 SELECT
     *
@@ -63,7 +65,9 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 
 2.2\. Query "Transactions and their linked invoices"
 --------------------
-A common use case is the viewing of transaction data and the associated invoices from the FOLIO App Invoices. The linking is realized via UUIDs that link between the apps.
+A common use case is the viewing of transaction data and the associated invoices from the FOLIO app Invoices. A typical use case can be to see how amounts are recorded in system currency, if you used a foreign currency in the invoice. The linking is realized via UUIDs that link between the apps. 
+
+Example:
 ```
 SELECT
     *
