@@ -1,7 +1,7 @@
 # Finances
 ## Table of Contents
 - [1\. General](#1-general)
-    - [1.1\. What does the FOLIO App Finance do?](#11-what-does-the-folio-app-finance-do)
+    - [1.1\. What does the Finance app do?](#11-what-does-the-finance-app-do)
     - [1.2\. Transactions](#12-transactions)
     - [1.3\. Foreign Currencies](#13-foreign-currencies)
     - [1.4\. Expense Classes](#14-expense-classes)
@@ -12,7 +12,7 @@
 1\. General
 --------------------
 
-1.1\. What does the FOLIO App Finance do? 
+1.1\. What does the Finance app do?
 --------------------
 The Finance app allows you to create fund structures and manage money.
 
