@@ -6,8 +6,9 @@
     - [1.3\. Foreign Currencies](#13-foreign-currencies)
     - [1.4\. Expense Classes](#14-expense-classes)
 - [2\. Querying financial data from the FOLIO App Finance](#2-querying-financial-data-from-the-folio-app-finance)
-    - [2.1\. Query "Funds by fiscal year"](#21-query-funds-by-fiscal-year)
-    - [2.2\. Query "Transactions and their linked invoices"](#22-query-transactions-and-their-linked-invoices)
+    - [2.1\. Querying funds by fiscal year](#21-querying-funds-by-fiscal-year)
+    - [2.2\. Querying transactions and their linked invoices](#22-querying-transactions-and-their-linked-invoices)
+    - [2.3\. Querying transactions and their linked purchase orders](#23-querying-transactions-and-their-linked-purchase-orders)
 
 1\. General
 --------------------
@@ -43,7 +44,7 @@ A fiscal entity used to track transactions against a specific purpose or functio
 --------------------
 All queries shown here are for Metadb.
 
-2.1\. Query "Funds by fiscal year"
+2.1\. Querying funds by fiscal year
 --------------------
 In FOLIO there is the possibility to use a fund over several fiscal years. This is the case, for example, when a Fiscal Year Rollover (FYRO) is to carry over the encumbrances into the new year. Because a fund is linked to a UUID and it remains the same after FYRO, the tables must be linked in a specific way.
 
@@ -63,7 +64,7 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 [[top](#finances)]
 
 
-2.2\. Query "Transactions and their linked invoices"
+2.2\. Querying transactions and their linked invoices
 --------------------
 A common use case is the viewing of transaction data and the associated invoices from the FOLIO app Invoices. A typical use case can be to see how amounts are recorded in system currency, if you used a foreign currency in the invoice. The linking is realized via UUIDs that link between the apps. 
 
@@ -91,3 +92,24 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 
 [[top](#finances)]
 
+
+2.3\. Querying transactions and their linked purchase orders
+--------------------
+Sometimes you want to see in the transactions which encumbrances were recorded in system currency for an order.
+
+Example:
+```
+SELECT
+    *
+FROM
+    folio_finance.transaction
+    LEFT JOIN folio_orders.po_line              ON po_line.id          = jsonb_extract_path_text(transaction.jsonb, 'encumbrance', 'sourcePoLineId')::uuid 
+    LEFT JOIN folio_orders.purchase_order       ON purchase_order.id   = jsonb_extract_path_text(transaction.jsonb, 'encumbrance', 'sourcePurchaseOrderId')::uuid 
+    LEFT JOIN folio_finance.fund AS from_fund   ON from_fund.id        = transaction.fromfundid
+    LEFT JOIN folio_finance.budget              ON budget.fundid       = transaction.fromfundid
+                                               AND budget.fiscalyearid = transaction.fiscalyearid 
+    LEFT JOIN folio_organizations.organizations ON organizations.id    = jsonb_extract_path_text(purchase_order.jsonb, 'vendor')::uuid
+WHERE
+    jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Encumbrance';
+```
+Since this query occurs more frequently, the Reporting SIG has created a derived table for it. You can find the sql statement in the repository in the directory `sql_metadb/derived_tables/` in the file `finance_transaction_purchase_order.sql`.
