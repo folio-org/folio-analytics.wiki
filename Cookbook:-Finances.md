@@ -2,8 +2,8 @@
 ## Table of Contents
 - [1\. General](#1-general)
     - [1.1\. What does the FOLIO App Finance do?](#11-what-does-the-folio-app-finance-do)
-    - [1.2\. Currencies](#12-currencies)
-    - [1.3\. Transactions](#13-transactions)
+    - [1.2\. Transactions](#12-transactions)
+    - [1.3\. Foreign Currencies](#13-currencies)
     - [1.4\. Expense Classes](#14-expense-classes)
 - [2\. Querying financial data from the FOLIO App Finance](#2-querying-financial-data-from-the-folio-app-finance)
     - [2.1\. Query "Funds by fiscal year"](#21-query-funds-by-fiscal-year)
@@ -14,21 +14,20 @@
 
 1.1\. What does the FOLIO App Finance do? 
 --------------------
-FOLIO has an app called "Finance". Within the app, transactions are created that are assigned to a fiscal year, budget, ledger, fund and, if applicable, an expense class. In the various FOLIO apps, where financial data play a role, a UUID can be used to link to a specific transaction in the "Finance" module. 
+The Finance app allows you to create fund structures and manage money.
+
+[[top](#finances)]
+
+1.2\. Transactions
+--------------------
+The transactions from the Finance app provide reliable data on the financial flows within FOLIO. You can also use the data from the different apps, but these may be inaccurate. Within the app, transactions are created that are assigned to a fiscal year, budget, ledger, fund and, if applicable, an expense class. In the various FOLIO apps, where financial data play a role, a UUID can be used to link to a specific transaction in the Finance app. 
 
 [[top](#finances)]
 
 
-1.2\. Currencies
+1.3\. Foreign Currencies
 --------------------
 Foreign currencies can be entered in the apps in FOLIO. These are converted into the set system currency in the Finance app transactions. The exchange rate can be generated automatically or entered manually.
-
-[[top](#finances)]
-
-
-1.3\. Transactions
---------------------
-The transactions from the FOLIO App Finance provide reliable data on the financial flows within FOLIO. You can also use the data from the different apps, but these may be inaccurate.
 
 [[top](#finances)]
 
