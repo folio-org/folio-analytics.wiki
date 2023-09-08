@@ -68,7 +68,7 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 --------------------
 A common use case is the viewing of transaction data and the associated invoices from the FOLIO app Invoices. A typical use case can be to see how amounts are recorded in system currency, if you used a foreign currency in the invoice. The linking is realized via UUIDs that link between the apps. 
 
-Example:
+Example 1:
 ```
 SELECT
     *
@@ -89,6 +89,25 @@ WHERE
     );
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it. You can find the sql statement in the repository in the directory `sql_metadb/derived_tables/` in the file `finance_transaction_invoices.sql`.
+
+Example 2:
+```
+SELECT 
+    invoice_id,
+    invoice_line_id,
+    invoice_vendor_name,
+    invoice_date,
+    invoice_line_total,
+    invoice_currency,
+    invoice_exchange_rate,
+    transaction_amount,
+    transaction_currency,
+    transaction_from_budget_name,
+    transaction_from_fund_name
+FROM 
+    folio_derived.finance_transaction_invoices
+```
+In this example you can see that you only have to use the prepared sql statement from `finance_transaction_invoices.sql`. Here we selected only some attributes from this derived table.
 
 [[top](#finances)]
 
