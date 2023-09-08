@@ -113,3 +113,6 @@ WHERE
     jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Encumbrance';
 ```
 Since this query occurs more frequently, the Reporting SIG has created a derived table for it. You can find the sql statement in the repository in the directory `sql_metadb/derived_tables/` in the file `finance_transaction_purchase_order.sql`.
+
+[[top](#finances)]
+
