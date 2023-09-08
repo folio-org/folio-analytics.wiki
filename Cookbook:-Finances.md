@@ -3,7 +3,7 @@
 - [1\. General](#1-general)
     - [1.1\. What does the FOLIO App Finance do?](#11-what-does-the-folio-app-finance-do)
     - [1.2\. Transactions](#12-transactions)
-    - [1.3\. Foreign Currencies](#13-currencies)
+    - [1.3\. Foreign Currencies](#13-foreign-currencies)
     - [1.4\. Expense Classes](#14-expense-classes)
 - [2\. Querying financial data from the FOLIO App Finance](#2-querying-financial-data-from-the-folio-app-finance)
     - [2.1\. Query "Funds by fiscal year"](#21-query-funds-by-fiscal-year)
