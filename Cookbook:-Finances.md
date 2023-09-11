@@ -156,7 +156,7 @@ FROM
 
 Metadb offers so-called transformed tables that represent the content of JSON objects relationally. The same query with transformed tables would look like this. However, the result is a relational representation.
 
-Example with extracted tables:
+Example with transformed tables:
 ```
 SELECT 
     *
@@ -172,5 +172,18 @@ Please ensure that you select the attributes sensibly, otherwise a cross product
 
 3.2\. purchase order and Invoice
 --------------------
+There is a table in the schema orders with the name `order_invoice_relationship`. In this table you can find the direct connection between a order and an invoice.
+
+JSON object Example:
+```
+{
+  "id": "963a6c4f-7244-4ee5-b33f-e0f54e38c7bc",
+  "invoiceId": "ee709d6b-af8a-4b8a-8293-295f8fbffb94",
+  "purchaseOrderId": "74fac919-fa47-4146-ad92-039a4945b56a"
+}
+```
+
+You can use these UUIDs for the connection. However, you should know that the individual connections between the order line and invoice line will be lost.
+
 
 [[top](#finances)]
