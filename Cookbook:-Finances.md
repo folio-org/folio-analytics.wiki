@@ -174,7 +174,7 @@ Please ensure that you select the attributes sensibly, otherwise a cross product
 --------------------
 There is a table in the schema orders with the name `order_invoice_relationship`. In this table you can find the direct connection between a order and an invoice.
 
-JSON object Example:
+Example JSON object:
 ```
 {
   "id": "963a6c4f-7244-4ee5-b33f-e0f54e38c7bc",
