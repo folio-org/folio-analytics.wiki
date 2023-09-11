@@ -183,6 +183,14 @@ JSON object Example:
 }
 ```
 
+Example:
+```
+SELECT
+    * 
+FROM 
+    folio_orders.order_invoice_relationship__t
+```
+
 You can use these UUIDs for the connection. However, you should know that the individual connections between the order line and invoice line will be lost.
 
 
