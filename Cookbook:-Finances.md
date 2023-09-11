@@ -10,8 +10,8 @@
     - [2.2\. Querying transactions and their linked invoices](#22-querying-transactions-and-their-linked-invoices)
     - [2.3\. Querying transactions and their linked purchase orders](#23-querying-transactions-and-their-linked-purchase-orders)
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
-    - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-Invoice-line)
-    - [3.2\. Purchase order and invoice](#32-purchase-order-and-Invoice)
+    - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-invoice-line)
+    - [3.2\. Purchase order and invoice](#32-purchase-order-and-invoice)
 
 1\. General
 --------------------
