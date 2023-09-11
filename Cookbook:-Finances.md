@@ -143,6 +143,29 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 --------------------
 3.1\. purchase order line and Invoice line
 --------------------
+There is a connection between an order line and an invoice line via a UUID.
+
+Example:
+```
+SELECT 
+    *
+FROM 
+    folio_invoice.invoice_lines
+    LEFT JOIN folio_orders.po_line ON po_line.id = jsonb_extract_path_text(invoice_lines.jsonb, 'poLineId')::UUID 
+```
+
+Metadb offers so-called transformed tables that represent the content of JSON objects relationally. The same query with transformed tables would look like this. However, the result is a relational representation.
+
+Example with extracted tables:
+```
+SELECT 
+    *
+FROM 
+    folio_invoice.invoice_lines__t
+    LEFT JOIN folio_orders.po_line__t ON po_line__t.id = invoice_lines__t.po_line_id 
+```
+Please ensure that you select the attributes sensibly, otherwise a cross product could occur.
+
 
 [[top](#finances)]
 
