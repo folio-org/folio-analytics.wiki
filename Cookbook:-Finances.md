@@ -10,8 +10,8 @@
     - [2.2\. Querying transactions and their linked invoices](#22-querying-transactions-and-their-linked-invoices)
     - [2.3\. Querying transactions and their linked purchase orders](#23-querying-transactions-and-their-linked-purchase-orders)
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
-    - [3.1\. purchase order line and Invoice line](#31-purchase-order-line-and-Invoice-line)
-    - [3.2\. purchase order and Invoice](#32-purchase-order-and-Invoice)
+    - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-Invoice-line)
+    - [3.2\. Purchase order and invoice](#32-purchase-order-and-Invoice)
 
 1\. General
 --------------------
@@ -141,7 +141,7 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 
 3\. Relations between purchase order and invoice
 --------------------
-3.1\. purchase order line and Invoice line
+3.1\. Purchase order line and invoice line
 --------------------
 There is a connection between an order line and an invoice line via a UUID.
 
@@ -170,7 +170,7 @@ Please ensure that you select the attributes sensibly, otherwise a cross product
 [[top](#finances)]
 
 
-3.2\. purchase order and Invoice
+3.2\. Purchase order and invoice
 --------------------
 There is a table in the schema orders with the name `order_invoice_relationship`. In this table you can find the direct connection between a order and an invoice.
 
