@@ -9,6 +9,9 @@
     - [2.1\. Querying funds by fiscal year](#21-querying-funds-by-fiscal-year)
     - [2.2\. Querying transactions and their linked invoices](#22-querying-transactions-and-their-linked-invoices)
     - [2.3\. Querying transactions and their linked purchase orders](#23-querying-transactions-and-their-linked-purchase-orders)
+- [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
+    - [3.1\. purchase order line and Invoice line](#31-purchase-order-line-and-Invoice-line)
+    - [3.2\. purchase order and Invoice](#32-purchase-order-and-Invoice)
 
 1\. General
 --------------------
@@ -135,3 +138,16 @@ Since this query occurs more frequently, the Reporting SIG has created a derived
 
 [[top](#finances)]
 
+
+3\. Relations between purchase order and invoice
+--------------------
+3.1\. purchase order line and Invoice line
+--------------------
+
+[[top](#finances)]
+
+
+3.2\. purchase order and Invoice
+--------------------
+
+[[top](#finances)]
