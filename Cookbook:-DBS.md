@@ -4,7 +4,7 @@
 
 The German Library Statistics (DBS) contains all important data on public and academic libraries. It documents the work of libraries on a national level.
 
-The German library statistics (DBS) follows the uniform definitions of the international library statistics (ISO standard 2789). They enable a comparison of performance based on statistical data in the areas of equipment, inventory, loans, expenses, finance and personnel.
+The German library statistics (DBS) follows the uniform definitions of the international library statistics (ISO standard 2789). They enable a comparison of performance based on statistical data in the areas of equipment, inventory, loans, expenses, finance and staff.
 
 In this cookbook, we would like to explain the different statistical points for academic libraries and how they can be queried.
 
