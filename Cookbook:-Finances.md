@@ -212,8 +212,6 @@ There are 3 common use cases where you can link to:
 * "Ship to" addresses are stored in the settings from FOLIO
 * "Bill to" addresses are stored in the settings from FOLIO
 
-For the query you have to link the organization again for each role via join.
-
 Example:
 ```
 SELECT 
