@@ -233,5 +233,23 @@ FROM
 
 4.2\. Invoices and organizations
 --------------------
+In Invoices you can link to organizations depending on their role for the invoice.
+
+There are 3 common use cases where you can link to:
+* Vendor
+* Bill to
+
+For the query you have to link the organization again for each role via join.
+
+Example:
+```
+SELECT 
+    *
+FROM 
+    folio_invoice.invoices__t
+    LEFT JOIN folio_invoice.invoices ON invoices.id = invoices__t.id
+    LEFT JOIN folio_organizations.organizations__t AS org_vendor ON org_vendor.id = invoices__t.vendor_id
+    LEFT JOIN folio_organizations.organizations__t AS org_bill_to ON org_bill_to.id = jsonb_extract_path_text(invoices.jsonb, 'billTo') :: UUID 
+```
 
 [[top](#finances)]
