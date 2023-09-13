@@ -12,6 +12,9 @@
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
     - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-invoice-line)
     - [3.2\. Purchase order and invoice](#32-purchase-order-and-invoice)
+- [4\. Organizations](#4-organizations)
+    - [4.1\. Purchase orders and organizations](#41-purchase-orders-and-organizations)
+    - [4.2\. Invoices and organizations](#42-invoices-and-organizations)
 
 1\. General
 --------------------
@@ -195,3 +198,18 @@ You can use these UUIDs for the connection. However, you should know that the in
 
 
 [[top](#finances)]
+
+
+4\. Organizations
+--------------------
+
+4.1\. Purchase orders and organizations
+--------------------
+
+[[top](#acq-reporting)]
+
+
+4.2\. Invoices and organizations
+--------------------
+
+[[top](#acq-reporting)]
