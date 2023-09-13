@@ -206,10 +206,10 @@ You can use these UUIDs for the connection. However, you should know that the in
 4.1\. Purchase orders and organizations
 --------------------
 
-[[top](#acq-reporting)]
+[[top](#finances)]
 
 
 4.2\. Invoices and organizations
 --------------------
 
-[[top](#acq-reporting)]
+[[top](#finances)]
