@@ -205,6 +205,28 @@ You can use these UUIDs for the connection. However, you should know that the in
 
 4.1\. Purchase orders and organizations
 --------------------
+In Orders you can link to organizations depending on their role for the order.
+
+There are 3 common use cases where you can link to:
+* Vendor
+* Ship to
+* Bill to
+
+For the query you have to link the organization again for each role via join.
+
+Example:
+```
+SELECT 
+    purchase_order__t.id AS po_id,
+    org_vendor.name AS vendor,
+    org_ship_to.name AS ship_to,
+    org_bill_to.name AS bill_to
+FROM 
+    folio_orders.purchase_order__t
+    LEFT JOIN folio_organizations.organizations__t AS org_vendor ON org_vendor.id = purchase_order__t.vendor
+    LEFT JOIN folio_organizations.organizations__t AS org_ship_to ON org_ship_to.id = purchase_order__t.ship_to
+    LEFT JOIN folio_organizations.organizations__t AS org_bill_to ON org_bill_to.id = purchase_order__t.bill_to
+```
 
 [[top](#finances)]
 
