@@ -12,32 +12,30 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 1 - 10 | General information</summary>
 
-- [DBS 1 - 10 | General information](#dbs-1---10--general-information)
-    - [DBS 1 - Library locations](#dbs-1---library-locations)
-    - [DBS 2 - Students](#dbs-2---students)
-    - [DBS 3 - Scientific staff](#dbs-3---scientific-staff)
-    - [DBS 4 - Borrower](#dbs-4---borrower)
-    - [DBS 5 - Registrations](#dbs-5---registrations)
-        - [DBS 5.1 - Registered users](#dbs-51---registered-users)
-        - [DBS 5.2 - Registered users: including students](#dbs-52---registered-users-including-students)
-        - [DBS 5.3 - Registered users: including scientific staff](#dbs-53---registered-users-including-scientific-staff)
-        - [DBS 5.4 - Registered users: including external](#dbs-54---registered-users-including-external)
-    - [DBS 6 - Opening days per year](#dbs-6---opening-days-per-year)
-    - [DBS 7 - Opening hours during the week \(regular opening hours\)](#dbs-7---opening-hours-during-the-week-regular-opening-hours)
-    - [DBS 8 - Percentage of closed stacks](#dbs-8---percentage-of-closed-stacks)
-    - [DBS 9 - Exhibitions in the reporting year](#dbs-9---exhibitions-in-the-reporting-year)
-    - [DBS 10 - Other cultural events](#dbs-10---other-cultural-events)
+- [DBS 1 - Library locations](#dbs-1---library-locations)
+- [DBS 2 - Students](#dbs-2---students)
+- [DBS 3 - Scientific staff](#dbs-3---scientific-staff)
+- [DBS 4 - Borrower](#dbs-4---borrower)
+- [DBS 5 - Registrations](#dbs-5---registrations)
+    - [DBS 5.1 - Registered users](#dbs-51---registered-users)
+    - [DBS 5.2 - Registered users: including students](#dbs-52---registered-users-including-students)
+    - [DBS 5.3 - Registered users: including scientific staff](#dbs-53---registered-users-including-scientific-staff)
+    - [DBS 5.4 - Registered users: including external](#dbs-54---registered-users-including-external)
+- [DBS 6 - Opening days per year](#dbs-6---opening-days-per-year)
+- [DBS 7 - Opening hours during the week \(regular opening hours\)](#dbs-7---opening-hours-during-the-week-regular-opening-hours)
+- [DBS 8 - Percentage of closed stacks](#dbs-8---percentage-of-closed-stacks)
+- [DBS 9 - Exhibitions in the reporting year](#dbs-9---exhibitions-in-the-reporting-year)
+- [DBS 10 - Other cultural events](#dbs-10---other-cultural-events)
 
 </details>
 <details>
   <summary>DBS 11 - 17 | Building, facility</summary>
 
-- [DBS 11 - 17 | Building, facility](#dbs-11---17--building-facility)
-    - [DBS 11 - Main usable area of ​​the library (qm)](#dbs-11---main-usable-area-of-​​the-library-qm)
-    - [DBS 12 - Main usable area, including: public areas (qm)](#dbs-12---main-usable-area-including-public-areas-qm)
-    - [DBS 13 - Main usable area, including: stack (qm)](#dbs-13---main-usable-area-including-stack-qm)
-    - [DBS 14 - Workplaces](#dbs-14---workplaces)
-    - [DBS 15 - Workplaces, including: computer workplaces](#dbs-15---workplaces-including-computer-workplaces)
+- [DBS 11 - Main usable area of ​​the library (qm)](#dbs-11---main-usable-area-of-​​the-library-qm)
+- [DBS 12 - Main usable area, including: public areas (qm)](#dbs-12---main-usable-area-including-public-areas-qm)
+- [DBS 13 - Main usable area, including: stack (qm)](#dbs-13---main-usable-area-including-stack-qm)
+- [DBS 14 - Workplaces](#dbs-14---workplaces)
+- [DBS 15 - Workplaces, including: computer workplaces](#dbs-15---workplaces-including-computer-workplaces)
   
 
 </details>
