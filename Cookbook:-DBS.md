@@ -43,7 +43,7 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 18 - 34 | Books, dissertations, magazines and newspapers</summary>
 
-- [DBS 18 - 34 | Books, dissertations, magazines and newspapers](#dbs-18---34--books-dissertations-magazines-and-newspapers)
+- [DBS 18 - Books (including dissertations), journals and newspapers counting by bookbinding unit, total - inventory](#dbs-18---books-including-dissertations-journals-and-newspapers-counting-by-bookbinding-unit-total---inventory)
 
 </details>
 
