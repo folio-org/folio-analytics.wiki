@@ -47,6 +47,7 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 19 - Books (including dissertations), journals and newspapers counting by bookbinding unit, total - receiving](#dbs-19---books-including-dissertations-journals-and-newspapers-counting-by-bookbinding-unit-total---receiving)
 - [DBS 20 - Books (including dissertations), journals and newspapers counting by bookbinding unit, total - withdrawal](#dbs-20---books-including-dissertations-journals-and-newspapers-counting-by-bookbinding-unit-total---withdrawal)
 - [DBS 21 - Books (including dissertations), journals and newspapers, total - expenses](#dbs-21---books-including-dissertations-journals-and-newspapers-total---expenses)
+- [DBS 30 - Books in inventory: Incunabula](#dbs-30---books-in-inventory-incunabula)
 
 </details>
 
@@ -289,6 +290,10 @@ DBS 11 - 17 | Building, facility
 
 DBS 18 - 34 | Books, dissertations, magazines and newspapers
 --------------------
+
+DBS 30 - Books in inventory: Incunabula
+--------------------
+Incunabula (incunable, lat.) are printed matters (not manuscripts) printed in Europe before the year 1501, printed with movable types.
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
