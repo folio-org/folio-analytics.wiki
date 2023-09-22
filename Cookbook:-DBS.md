@@ -18,9 +18,9 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 4 - Borrower](#dbs-4---borrower)
 - [DBS 5 - Registrations](#dbs-5---registrations)
     - [DBS 5.1 - Registered users](#dbs-51---registered-users)
-    - [DBS 5.2 - Registered users: including students](#dbs-52---registered-users-including-students)
-    - [DBS 5.3 - Registered users: including scientific staff](#dbs-53---registered-users-including-scientific-staff)
-    - [DBS 5.4 - Registered users: including external](#dbs-54---registered-users-including-external)
+    - [DBS 5.2 - Registered users: students](#dbs-52---registered-users-students)
+    - [DBS 5.3 - Registered users: scientific staff](#dbs-53---registered-users-scientific-staff)
+    - [DBS 5.4 - Registered users: external](#dbs-54---registered-users-external)
 - [DBS 6 - Opening days per year](#dbs-6---opening-days-per-year)
 - [DBS 7 - Opening hours during the week \(regular opening hours\)](#dbs-7---opening-hours-during-the-week-regular-opening-hours)
 - [DBS 8 - Percentage of closed stacks](#dbs-8---percentage-of-closed-stacks)
@@ -231,19 +231,19 @@ DBS 5.1 - Registered users
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-DBS 5.2 - Registered users: including students
+DBS 5.2 - Registered users: students
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-DBS 5.3 - Registered users: including scientific staff
+DBS 5.3 - Registered users: scientific staff
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
 
 
-DBS 5.4 - Registered users: including external
+DBS 5.4 - Registered users: external
 --------------------
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
