@@ -48,6 +48,7 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 20 - Books (including dissertations), journals and newspapers counting by bookbinding unit, total - withdrawal](#dbs-20---books-including-dissertations-journals-and-newspapers-counting-by-bookbinding-unit-total---withdrawal)
 - [DBS 21 - Books (including dissertations), journals and newspapers, total - expenses](#dbs-21---books-including-dissertations-journals-and-newspapers-total---expenses)
 - [DBS 30 - Books in inventory: Incunabula](#dbs-30---books-in-inventory-incunabula)
+- [DBS 34 - Books in inventory: Book rarity](#dbs-34---books-in-inventory-book-rarity)
 
 </details>
 
