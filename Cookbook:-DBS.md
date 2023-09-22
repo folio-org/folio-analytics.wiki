@@ -34,8 +34,8 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 11 - Total useful floor area (TUFA) of ​​the library (qm)](#dbs-11---total-useful-floor-area-tufa-of-​​the-library-qm)
 - [DBS 12 - Total useful floor area (TUFA): public areas (qm)](#dbs-12---total-useful-floor-area-tufa-public-areas-qm)
 - [DBS 13 - Total useful floor area (TUFA): stack (qm)](#dbs-13---total-useful-floor-area-tufa-stack-qm)
-- [DBS 14 - Workplaces](#dbs-14---workplaces)
-- [DBS 15 - Workplaces: computer workplaces](#dbs-15---workplaces-computer-workplaces)
+- [DBS 14 - User workplaces](#dbs-14---user-workplaces)
+- [DBS 15 - User workplaces: computer workplaces](#dbs-15---user-workplaces-computer-workplaces)
   
 
 </details>
