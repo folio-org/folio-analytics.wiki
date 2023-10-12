@@ -4,11 +4,12 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 
 ## Table of Contents
 - [1\. Agreements](#1-agreements)
-    - [1.1\. Agreements and orders](#11-agreements-and-orders)
-        - [1.1.1\. Agreements Cost Cluster](#111-agreements-cost-cluster)
-    - [1.2\. Internal Knowledge Base](#12-internal-knowledge-base)
-        - [1.2.1\. Agreements Count Cluster](#121-agreements-count-cluster)
-        - [1.2.2\. Package content items](#122-package-content-items)
+    - [1.1\. Linking Agreements with resources](#11-linking-agreements-with-resources)
+        - [1.1.2\. Internal Knowledge Base](#112-internal-knowledge-base)
+            - [1.1.2.1\. Agreements Count Cluster](#1121-agreements-count-cluster)
+            - [1.1.2.2\. Package content items](#1122-package-content-items)
+    - [1.2\. Agreements and orders](#11-agreements-and-orders)
+        - [1.2.1\. Agreements Cost Cluster](#111-agreements-cost-cluster)
     - [1.3\. Custom Properties](#13-custom-properties)
     - [1.4\. Agreements and Licenses](#14-agreements-and-licenses)
     - [1.5\. Refdata values](#15-refdata-values)
@@ -38,12 +39,57 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 
 1\. Agreements
 --------------------
-In the Agreements app you can create and manage your agreements.
+A Folio Agreement represents an agreement between the library and a supplier to:
+* Give access to a set of resources
+* Under a specific license
+* For a period of time. Although there is some flexibility in how an institution chooses to represent agreements and group together their resources within an agreement.
+
+[[top](#erm-reporting)]
+
+1.1\. Linking Agreements with resources
+--------------------
+Resources are linked to agreements via an "agreement line" which can either represent a single title (serial or monograph) or a group of resources that come together (a package). There are three types of agreement lines. Each type using the integration with the [Global Open Knowledgebase (GOKb)](https://gokb.org/) to populate Agreements internal knowledge base and using Internal agreement lines to link these resources into Agreements.
+
+* **Internal:** Internal agreement lines point to resources described within the Agreement's local knowledge base which, in turn, is populated with resource records from external sources 
+* **External:** External agreement lines point to resources described elsewhere - currently this means a link to the eHoldings application, although the design of these means that they could point to other remote sources
+* **Detached:** Detached agreement lines don't link to a resource record but just have a free text description field which can be used to describe the resource. These can be used independently of any resource metadata you have access to
+
+At the moment there are 3 or 4 ways (as far as we know) that libraries are linking agreements with resources:
+1. Populating the Agreements internal knowledge base using manual package upload from KBART files and using Internal agreement lines to link these resources into Agreements 
+2. Using eHoldings with EBSCO HLM / EKB and using External agreement lines to link these resources into Agreements
+3. Using Detached agreement lines to enter a text description of a resource
+
+Some of these may be used in combination. Particularly option 4 can be combined with any of the other options, and options 1 & 2 are sometimes used together.
 
 [[top](#erm-reporting)]
 
 
-1.1\. Agreements and orders 
+1.1.2\. Internal Knowledge Base
+--------------------
+A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
+Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
+[Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
+
+[[top](#erm-reporting)]
+
+
+1.1.2.1\. Agreements Count Cluster
+--------------------
+This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
+The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
+
+[[top](#erm-reporting)]
+
+
+1.1.2.2\. Package content items
+--------------------
+The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
+You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
+
+[[top](#erm-reporting)]
+
+
+1.2\. Agreements and orders 
 --------------------
 An agreement can be linked via an agreement line (entitlement) to an purchase order line to manage their costs.
 
@@ -62,36 +108,11 @@ In the Orders module, a link can be create to invoices.
 [[top](#erm-reporting)]
 
 
-1.1.1\. Agreements Cost Cluster
+1.2.1\. Agreements Cost Cluster
 --------------------
 This report is to provide a dataset of invoice lines to summarize costs by agreements. Filters were designed to customize this queries on local needs.
 You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_cost`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
-
-[[top](#erm-reporting)]
-
-
-1.2\. Internal Knowledge Base
---------------------
-A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
-Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
-[Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
-
-[[top](#erm-reporting)]
-
-
-1.2.1\. Agreements Count Cluster
---------------------
-This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
-The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
-
-[[top](#erm-reporting)]
-
-
-1.2.2\. Package content items
---------------------
-The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
-You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
 
 [[top](#erm-reporting)]
 
