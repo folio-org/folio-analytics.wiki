@@ -67,7 +67,7 @@ Some of these may be used in combination. Particularly option 4 can be combined 
 1.1.2\. Internal Knowledge Base
 --------------------
 A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
-Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. In this cookbook we only explain queries for the internal knowledge base.
+Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. 
 [Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
 
 [[top](#erm-reporting)]
