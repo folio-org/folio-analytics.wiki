@@ -103,7 +103,7 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 110 - 121 | Digital Library Holdings</summary>
 
-- [DBS 110 - Digital Library Holdings, total (without electronic journals and newspapers)](#dbs-110---digital-library-holdings-total-without-electronic-journals-and-newspapers)
+- [DBS 110 - Digital Library Holdings, total - inventory (without electronic journals and newspapers)](#dbs-110---digital-library-holdings-total---inventory-without-electronic-journals-and-newspapers)
 - [DBS 111 - Digital Library Holdings, total - withdrawal](#dbs-111---digital-library-holdings-total---withdrawal)
 - [DBS 113 - Digital Library Holdings, total - expenses](#dbs-113---digital-library-holdings-total---expenses)
 - [DBS 113.1 - Digital Library Holdings: Inventory of commercially distributed e-books (related to number 110)](#dbs-1131---digital-library-holdings-inventory-of-commercially-distributed-ebooks-related-to-number-110)
