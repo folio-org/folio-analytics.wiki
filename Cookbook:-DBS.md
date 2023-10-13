@@ -187,6 +187,12 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 178.3 - Accepted dissertations from the own college: online dissertation](#dbs-1783---accepted-dissertations-from-the-own-college-online-dissertation)
 - [DBS 178.4 - Open Access publications (green and gold) that are hosted on own repositories (Receiving in the reporting year)](#dbs-1784---open-access-publications-green-and-gold-that-are-hosted-on-own-repositories-receiving-in-the-reporting-year)
 - [DBS 179 - Number of searches in the OPAC and the discovery system](#dbs-179---number-of-searches-in-the-OPAC-and-the-discovery-system)
+- [DBS 180 - Number of searches in databases and platforms](#dbs-180---number-of-searches-in-databases-and-platforms)
+- [DBS 181 - Total number of accesses to journals titles](#dbs-181---total-number-of-accesses-to-journals-titles)
+- [DBS 183 - Total number of full text views of articles in journals](#dbs-183---total-number-of-full-text-views-of-articles-in-journals)
+- [DBS 184 - Total number of full text views of individual documents](#dbs-184---total-number-of-full-text-views-of-individual-documents)
+- [DBS 184.1 - Total number of full text views of individual documents: Full text view of commercial distributed e-books](#dbs-1841---total-number-of-full-text-views-of-individual-documents-full-text-view-of-commercial-distributed-ebooks)
+- [DBS 184.2 - Total number of full text views of individual documents: Full text view of e-books from institutional repositories](#dbs-1841---total-number-of-full-text-views-of-individual-documents-full-text-view-of-ebooks-from-institutional-repositories)
 
 
 </details>
