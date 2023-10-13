@@ -152,10 +152,13 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 149 - 166 | Expenses, financing</summary>
 
-- [DBS 149 - acquisition, total](#dbs-149-acquisition-total)
-- [DBS 150 - acquisition: Purchase (related to number 149)](#dbs-149-acquisition-purchase-related-to-number-149)
-- [DBS 151 - acquisition: Purchase, Expenses for digital/electronic media (related to number 150)](#dbs-149-acquisition-purchase-for-digitalelectronic-media-related-to-number-150)
-- [DBS 151.1 - acquisition: Purchase, Expenses for Open Access publications (related to number 149)](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications-related-to-number-149)
+- [DBS 149 - Acquisition, total](#dbs-149-acquisition-total)
+- [DBS 150 - Acquisition: Purchase (related to number 149)](#dbs-149-acquisition-purchase-related-to-number-149)
+- [DBS 151 - Acquisition: Purchase, Expenses for digital/electronic media (related to number 150)](#dbs-149-acquisition-purchase-for-digitalelectronic-media-related-to-number-150)
+- [DBS 151.1 - Acquisition: Purchase, Expenses for Open Access publications (related to number 149)](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications-related-to-number-149)
+- [DBS 152 - Acquisition: Compensation for "Pflichtexemplar" (related to number 149)](#dbs-152---acquisition-compensation-for-pflichtexemplar-related-to-number-149)
+- [DBS 152.1 - Acquisition: Compensation for digital/electronic "Pflichtexemplar" (related to number 152)](#dbs-152---acquisition-compensation-for-digital-electronic-pflichtexemplar-related-to-number-152)
+- [DBS 153 - Acquisition: book cover](#dbs-153---acquisition-book-cover)
 
 </details>
 
