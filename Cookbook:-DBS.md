@@ -163,6 +163,10 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 157 - Other material expenses: Expenses for inventory preservation measures](#dbs-157---other-material-expenses-expenses-for-inventory-preservation-measures)
 - [DBS 159 - Cost for staff](#dbs-159---cost-for-staff)
 - [DBS 162 - Total of expenses](#dbs-162---total-of-expenses)
+- [DBS 163 - Financing from the financier](#dbs-163---financing-from-the-financier)
+- [DBS 164 - Financing with third-party funds](#dbs-164---financing-with-thirdparty-funds)
+- [DBS 165 - Self-generated funds](#dbs-165---selfgenerated-funds)
+- [DBS 166 - Total of funds](#dbs-166---total-of-funds)
 
 </details>
 
