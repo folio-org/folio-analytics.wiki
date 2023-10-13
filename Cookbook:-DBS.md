@@ -158,7 +158,11 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 151.1 - Acquisition: Purchase, Expenses for Open Access publications (related to number 149)](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications-related-to-number-149)
 - [DBS 152 - Acquisition: Compensation for "Pflichtexemplar" (related to number 149)](#dbs-152---acquisition-compensation-for-pflichtexemplar-related-to-number-149)
 - [DBS 152.1 - Acquisition: Compensation for digital/electronic "Pflichtexemplar" (related to number 152)](#dbs-152---acquisition-compensation-for-digital-electronic-pflichtexemplar-related-to-number-152)
-- [DBS 153 - Acquisition: book cover](#dbs-153---acquisition-book-cover)
+- [DBS 153 - Acquisition: Book cover](#dbs-153---acquisition-book-cover)
+- [DBS 154 - Other material expenses, total](#dbs-154---other-material-expenses-total)
+- [DBS 157 - Other material expenses: Expenses for inventory preservation measures](#dbs-157---other-material-expenses-expenses-for-inventory-preservation-measures)
+- [DBS 159 - Cost for staff](#dbs-159---cost-for-staff)
+- [DBS 162 - Total of expenses](#dbs-162---total-of-expenses)
 
 </details>
 
