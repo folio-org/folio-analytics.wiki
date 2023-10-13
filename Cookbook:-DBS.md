@@ -55,7 +55,15 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 38 - 58 | Other printed works</summary>
 
-- [DBS 38 - 58 | Other printed works](#dbs-38---58--other-printed-works)
+- [DBS 38 - Other printed works, total - inventory](#dbs-38---other-printed-works-total---inventory)
+- [DBS 39 - Other printed works, total - receiving](#dbs-39---other-printed-works-total---receiving)
+- [DBS 40 - Other printed works, total - withdrawal](#dbs-40---other-printed-works-total---withdrawal)
+- [DBS 41 - Other printed works, total - expenses](#dbs-41---other-printed-works-total---expenses)
+- [DBS 42 - Other printed works: Maps and plans by sheets - inventory](#dbs-42---other-printed-works-maps-and-plans-by-sheets---inventory)
+- [DBS 46 - Other printed works: Music notes by physical units - inventory](#dbs-46---other-printed-works-music-notes-by-physical-units---inventory)
+- [DBS 50 - Other printed works: Single-sheet materials - inventory](#dbs-50---other-printed-works-single-sheet-materials---inventory)
+- [DBS 54 - Other printed works: Patents by physical units - inventory](#dbs-54---other-printed-works-patents-by-physical-units---inventory)
+- [DBS 58 - Other printed works: Norms by physical units - inventory](#dbs-58---other-printed-works-norms-by-physical-units---inventory)
 
 </details>
 
