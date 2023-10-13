@@ -118,7 +118,9 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 122 - 130 | Journals and newspapers in non-electronic form</summary>
 
-- [DBS 122 - 130 | Journals and newspapers in non-electronic form](#dbs-122---130--journals-and-newspapers-in-non-electronic-form)#
+- [DBS 122 - Count of subscriptions in the reporting year of continuously holded non-electronic journals and newspapers](#dbs-122---count-of-subscriptions-in-the-reporting-year-of-continuously-holded-nonelectronic-journals-and-newspapers)
+- [DBS 123 - Expenses of continuously holded non-electronic journals and newspapers](#dbs-122---expenses-of-continuously-holded-nonelectronic-journals-and-newspapers)
+- [DBS 130 - Count of subscriptions in the reporting year of non-electronic paid journals and newspapers that are unsubscribed](#dbs-130---count-of-subscriptions-in-the-reporting-year-of-nonelectronic-paid-journals-and-newspapers-that-are-unsubscribed)
 
 </details>
 
