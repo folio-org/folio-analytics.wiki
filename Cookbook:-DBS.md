@@ -153,9 +153,9 @@ In this cookbook, we would like to explain the different statistical points for 
   <summary>DBS 149 - 166 | Expenses, financing</summary>
 
 - [DBS 149 - acquisition, total](#dbs-149-acquisition-total)
-- [DBS 150 - acquisition: Purchase](#dbs-149-acquisition-purchase)
-- [DBS 151 - acquisition: Purchase, Expenses for digital/electronic media](#dbs-149-acquisition-purchase-for-digitalelectronic-media)
-- [DBS 151.1 - acquisition: Purchase, Expenses for Open Access publications](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications)
+- [DBS 150 - acquisition: Purchase (related to number 149)](#dbs-149-acquisition-purchase-related-to-number-149)
+- [DBS 151 - acquisition: Purchase, Expenses for digital/electronic media (related to number 150)](#dbs-149-acquisition-purchase-for-digitalelectronic-media-related-to-number-150)
+- [DBS 151.1 - acquisition: Purchase, Expenses for Open Access publications (related to number 149)](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications-related-to-number-149)
 
 </details>
 
