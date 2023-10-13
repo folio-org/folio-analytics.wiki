@@ -83,14 +83,20 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 78 - 98 | Manuscripts and autographs</summary>
 
-- [DBS 78 - 98 | Manuscripts and autographs](#dbs-78---98--manuscripts-and-autographs)
+- [DBS 78 - Manuscripts and autographs, manuscript fragments and certificates, total - inventory](#dbs-78---manuscripts-and-autographs-manuscript-fragments-and-certificates-total---inventory)
+- [DBS 79 - Manuscripts and autographs, total - receiving](#dbs-79---manuscripts-and-autographs-total---receiving)
+- [DBS 80 - Manuscripts and autographs, total - withdrawal](#dbs-80---manuscripts-and-autographs-total---withdrawal)
+- [DBS 81 - Manuscripts and autographs, total - expenses](#dbs-81---manuscripts-and-autographs-total---expenses)
+- [DBS 82 - Manuscripts: Textual manuscripts and manuscript fragments - inventory](#dbs-82---manuscripts-textual-manuscripts-and-manuscript-fragments---inventory)
+- [DBS 90 - Manuscripts: Musical manuscripts and manuscript fragments - inventory](#dbs-90---manuscripts-musical-manuscripts-and-manuscript-fragments---inventory)
+- [DBS 98 - Manuscripts and autographs: Autographs - inventory](#dbs-98---manuscripts-and-autographs-autographs)
 
 </details>
 
 <details>
   <summary>DBS 102 | Literary remains</summary>
 
-- [DBS 102 | Literary remains](#dbs-102--literary-remains)
+- [DBS 102 - Literary remains](#dbs-102--literary-remains)
 
 </details>
 
