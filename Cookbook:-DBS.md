@@ -103,7 +103,15 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 110 - 121 | Digital Library Holdings</summary>
 
-- [DBS 110 - 121 | Digital Library Holdings](#dbs-110---121--digital-library-holdings)
+- [DBS 110 - Digital Library Holdings, total (without electronic Journals and newspapers)](#dbs-110---digital-library-holdings-total-without-electronic-journals-and-newspapers)
+- [DBS 111 - Digital Library Holdings, total - withdrawal](#dbs-111---digital-library-holdings-total---withdrawal)
+- [DBS 113 - Digital Library Holdings, total - expenses](#dbs-113---digital-library-holdings-total---expenses)
+- [DBS 113.1 - Digital Library Holdings: Inventory of commercially distributed e-books (related to number 110)](#dbs-1131---digital-library-holdings-inventory-of-commercially-distributed-ebooks-related-to-number-110)
+- [DBS 113.4 - Digital Library Holdings: Expenses of commercially distributed e-books (related to number 113)](#dbs-1134---digital-library-holdings-expenses-of-commercially-distributed-ebooks-related-to-number-113)
+- [DBS 113.5 - Digital Library Holdings: Digitized works that are self-hosted (inventory by volume)](#dbs-1134---digital-library-holdings-digitized-works-that-are-selfhosted-inventory-by-volume)
+- [DBS 114 - Digital Library Holdings: AV materials - inventory (related to number 110)](#dbs-114---digital-library-holdings-av-materials---inventory-related-to-number-110)
+- [DBS 118 - Digital Library Holdings: Databases and platforms - inventory (related to number 110)](#dbs-114---digital-library-holdings-databases-and-platforms---inventory-related-to-number-110)
+- [DBS 121 - Digital Library Holdings: Expenses for databases (related to number 110)](#dbs-114---digital-library-holdings-expenses-for-databases-related-to-number-110)
 
 </details>
 
