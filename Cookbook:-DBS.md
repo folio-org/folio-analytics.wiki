@@ -182,6 +182,11 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 176.1 - Number of virtual visitors (visits)](#dbs-176---number-of-virtual-visitors-visits)
 - [DBS 177 - Courses for user (hours)](#dbs-177---courses-for-user-hours)
 - [DBS 178 - Number of participants in courses for user](#dbs-178---number-of-participants-in-courses-for-user)
+- [DBS 178.1 - Views of e-learning courses of the library](#dbs-1781---views-of-elearning-courses-of-the-library)
+- [DBS 178.2 - Accepted dissertations from the own college](#dbs-1782---accepted-dissertations-from-the-own-college)
+- [DBS 178.3 - Accepted dissertations from the own college: online dissertation](#dbs-1783---accepted-dissertations-from-the-own-college-online-dissertation)
+- [DBS 178.4 - Open Access publications (green and gold) that are hosted on own repositories (Receiving in the reporting year)](#dbs-1784---open-access-publications-green-and-gold-that-are-hosted-on-own-repositories-receiving-in-the-reporting-year)
+- [DBS 179 - Number of searches in the OPAC and the discovery system](#dbs-179---number-of-searches-in-the-OPAC-and-the-discovery-system)
 
 
 </details>
