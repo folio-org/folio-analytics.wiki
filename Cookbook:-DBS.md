@@ -137,9 +137,15 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 141 - 148 | Receiving</summary>
+  <summary>DBS 141 - 148 | Receiving (Accession)</summary>
 
-- [DBS 141 - 148 | Receiving](#dbs-141---148--receiving)
+- [DBS 141 - Receiving of conventional media: purchase, exchange, gifts](#dbs-141---receiving-of-conventional-media-purchase-exchange-gifts)
+- [DBS 142 - Receiving of digital media: purchase/license, exchange, gifts](#dbs-142---receiving-of-digital-media-purchaselicense-exchange-gifts)
+- [DBS 143 - Receiving of conventional media: "Pflichtexemplar"](#dbs-143---receiving-of-conventional-media-pflichtexemplar)
+- [DBS 144 - Receiving of digital media: "Pflichtexemplar"](#dbs-143---receiving-of-digital-media-pflichtexemplar)
+- [DBS 146 - Receiving of non-paid digital media](#dbs-146---receiving-of-nonpaid-digital-media)
+- [DBS 147 - Receiving of conventional media, total](#dbs-147---receiving-of-conventional-media-total)
+- [DBS 148 - Receiving of digital media, total](#dbs-148---receiving-of-digital-media-total)
 
 </details>
 
