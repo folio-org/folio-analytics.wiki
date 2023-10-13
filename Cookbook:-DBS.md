@@ -127,7 +127,12 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 131 - 138 | Journals and newspapers in electronic form</summary>
 
-- [DBS 131 - 138 | Journals and newspapers in electronic form](#dbs-131---138--journals-and-newspapers-in-electronic-form)
+- [DBS 131 - Count of titles in the reporting year of licensed and digitized electronic journals and newspapers](#dbs-131---count-of-titles-in-the-reporting-year-of-licensed-and-digitized-electronic-journals-and-newspapers)
+- [DBS 132 - Count of titles in the reporting year of licensed electronic journals and newspapers (related to number 131): Count of titles in the reporting year of licensed paid electronic journals and newspapers](#dbs-132---count-of-titles-in-the-reporting-year-of-licensed-electronic-journals-and-newspapers-related-to-number-131-count-of-titles-in-the-reporting-year-of-licensed-paid-electronic-journals-and-newspapers)
+- [DBS 133 - Count of titles in the reporting year of licensed electronic journals and newspapers (related to number 131): Count of titles in the reporting year of continuously holded paid electronic journals and newspapers](#dbs-133---count-of-titles-in-the-reporting-year-of-licensed-electronic-journals-and-newspapers-related-to-number-131-count-of-titles-in-the-reporting-year-of-continuously-holded-paid-electronic-journals-and-newspapers)
+- [DBS 134 - Expenses of continuously holded electronic journals and newspapers in the reporting year](#dbs-134---expenses-of-continuously-holded-electronic-journals-and-newspapers-in-the-reporting-year)
+- [DBS 135 - Further expenses for electronic journals and newspapers](#dbs-135---further-expenses-for-electronic-journals-and-newspapers)
+- [DBS 138 - Count of titles in the reporting year continuously holded electronic journals and newspapers: new licensed paid electronic journals and newspapers](#dbs-138---count-of-titles-in-the-reporting-year-continuously-holded-electronic-journals-and-newspapers-new-licensed-paid-electronic-journals-and-newspapers)
 
 </details>
 
