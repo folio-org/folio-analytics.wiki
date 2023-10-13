@@ -192,9 +192,9 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 215 - 223 | Personnel, education and training</summary>
+  <summary>DBS 215 - 223 | Staff, education and training</summary>
 
-- [DBS 215 - 223 | Personnel, education and training](#dbs-215---223--personnel-education-and-training)
+- [DBS 215 - 223 | Staff, education and training](#dbs-215---223--personnel-education-and-training)
 
 </details>
 
