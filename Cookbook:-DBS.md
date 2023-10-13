@@ -70,7 +70,13 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 62 - 74 | Other non-electronic materials</summary>
 
-- [DBS 62 - 74 | Other non-electronic materials](#dbs-62---74--other-non-electronic-materials)
+- [DBS 62 - Other non-electronic materials, total - inventory](#dbs-62---other-non-electronic-materials-total---inventory)
+- [DBS 63 - Other non-electronic materials, total - receiving](#dbs-63---other-non-electronic-materials-total---receiving)
+- [DBS 64 - Other non-electronic materials, total - withdrawal](#dbs-64---other-non-electronic-materials-total---withdrawal)
+- [DBS 65 - Other non-electronic materials, total - expenses](#dbs-65---other-non-electronic-materials-total---expenses)
+- [DBS 66 - Other non-electronic materials: AV materials - inventory](#dbs-66---other-non-electronic-materials-av-materials---inventory)
+- [DBS 70 - Other non-electronic materials: Micromaterials according to individual pieces - inventory](#dbs-70---other-non-electronic-materials-micromaterials-according-to-individual-pieces---inventory)
+- [DBS 74 - Other non-electronic materials: Further materials by physical units - inventory](#dbs-74---other-non-electronic-materials-further-materials-by-physical-units---inventory)
 
 </details>
 
