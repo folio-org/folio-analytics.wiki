@@ -173,7 +173,16 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 167 - 184 | Offers and Use of Services</summary>
 
-- [DBS 167 - 184 | Offers and Use of Services](#dbs-167---184--offers-and-use-of-services)
+- [DBS 167 - Loans by physical units, total](#dbs-167---loans-by-physical-units-total)
+- [DBS 170 - Loans: Renewals from user](#dbs-170---loans-renewals-from-user)
+- [DBS 172 - Holds](#dbs---holds)
+- [DBS 174 - Usage of items from the reference collection](#dbs-174---usage-of-items-from-the-reference-collection)
+- [DBS 175 - Inquiries to the information desk](#dbs-175---inquiries-to-the-information-desk)
+- [DBS 176 - Number of visitors to the library](#dbs-176---number-of-visitors-to-the-library)
+- [DBS 176.1 - Number of virtual visitors (visits)](#dbs-176---number-of-virtual-visitors-visits)
+- [DBS 177 - Courses for user (hours)](#dbs-177---courses-for-user-hours)
+- [DBS 178 - Number of participants in courses for user](#dbs-178---number-of-participants-in-courses-for-user)
+
 
 </details>
 
