@@ -152,7 +152,10 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 149 - 166 | Expenses, financing</summary>
 
-- [DBS 149 - 166 | Expenses, financing](#dbs-149---166--expenses-financing)
+- [DBS 149 - acquisition, total](#dbs-149-acquisition-total)
+- [DBS 150 - acquisition: Purchase](#dbs-149-acquisition-purchase)
+- [DBS 151 - acquisition: Purchase, Expenses for digital/electronic media](#dbs-149-acquisition-purchase-for-digitalelectronic-media)
+- [DBS 151.1 - acquisition: Purchase, Expenses for Open Access publications](#dbs-1511-acquisition-purchase-expenses-for-open-access-publications)
 
 </details>
 
