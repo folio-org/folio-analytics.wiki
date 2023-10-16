@@ -215,6 +215,16 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 192 - Passive ILL: Positively completed orders](#dbs-192---passive-ill-positively-completed-orders)
 - [DBS 195 - Active ILL: Positively completed orders: Direct delivery service](#dbs-195---active-ill-positively-completed-orders-direct-delivery-service)
 - [DBS 195.1 - Active ILL: Positively completed orders: Direct delivery service, Campus delivery service](#dbs-1951---active-ill-positively-completed-orders-direct-delivery-service-campus-delivery-service)
+- [DBS 196 - Passive ILL: Positively completed orders: Direct delivery service](#dbs-196---passive-ill-positively-completed-orders-direct-delivery-service)
+- [DBS 197 - Active ILL: Total orders completed through hard copied](#dbs-197---active-ill-total-orders-completed-through-hard-copied)
+- [DBS 198 - Passive ILL: Total orders completed through hard copied](#dbs-198---passive-ill-total-orders-completed-through-hard-copied)
+- [DBS 201 - Active ILL: Total orders completed through hard copied: Direct delivery service](#dbs-201---active-ill-total-orders-completed-through-hard-copied-direct-delivery-service)
+- [DBS 201.1 - Active ILL: Total orders completed through hard copied: Direct delivery service, Campus delivery service](#dbs-2011---active-ill-total-orders-completed-through-hard-copied-direct-delivery-service-campus-delivery-service)
+- [DBS 202 - Passive ILL: Total orders completed through hard copied: Direct delivery service](#dbs-202---passive-ill-total-orders-completed-through-hard-copied-direct-delivery-service)
+- [DBS 203 - Active ILL: Total orders completed by electronic transmission](#dbs-203---active-ill-total-orders-completed-by-electronic-transmission)
+- [DBS 204 - Passive ILL: Total orders completed by electronic transmission](#dbs-203---passive-ill-total-orders-completed-by-electronic-transmission)
+- [DBS 207 - Active ILL: Total orders completed by electronic transmission: Direct delivery service](#dbs-203---active-ill-total-orders-completed-by-electronic-transmission-direct-delivery-service)
+- [DBS 208 - Passive ILL: Total orders completed by electronic transmission: Direct delivery service](#dbs-203---passive-ill-total-orders-completed-by-electronic-transmission-direct-delivery-service)
 
 </details>
 
