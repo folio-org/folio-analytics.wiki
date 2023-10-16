@@ -255,9 +255,13 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 224 - 234 | Other libraries in the library system</summary>
+  <summary>DBS 224 - 234 | Further libraries in the library system</summary>
 
-- [DBS 224 - 234 | Other libraries in the library system](#dbs-224---234--other-libraries-in-the-library-system)
+- [DBS 224 - Number of all libraries from the college](#dbs-224---number-of-all-libraries-from-the-college)
+- [DBS 225 - Number of all libraries from the college: Libraries with an inventory of over 100,000 items](#dbs-225---number-of-all-libraries-from-the-college-libraries-with-an-inventory-of-over-100000-items)
+- [DBS 226 - Number of all libraries from the college: Libraries with an inventory of 50,001 to 100,000 items](#dbs-226---number-of-all-libraries-from-the-college-libraries-with-an-inventory-of-50001-to-100000-items)
+- [DBS 227 - Number of all libraries from the college: Libraries with an inventory of 10,001 to 50,000 items](#dbs-227---number-of-all-libraries-from-the-college-libraries-with-an-inventory-of-10001-to-50000-items)
+- [DBS 228 - Number of all libraries from the college: Libraries with an inventory of to 10,000 items](#dbs-225---number-of-all-libraries-from-the-college-libraries-with-an-inventory-of-to-10000-items)
 
 </details>
 
