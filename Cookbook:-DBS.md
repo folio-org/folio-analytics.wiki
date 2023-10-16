@@ -247,6 +247,10 @@ In this cookbook, we would like to explain the different statistical points for 
 - [DBS 216 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Ordinary level and intermediate level civil servants](#dbs-216---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-ordinary-level-and-intermediate-level-civil-servants)
 - [DBS 217 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Higher intermediate level civil servants](#dbs-217---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-higher-intermediate-level-civil-servants)
 - [DBS 218 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Higher level civil servants](#dbs-218---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-higher-level-civil-servants)
+- [DBS 219 - Number of staff positions according to "VZÄ", financed with third-party funds (excluding student assistants)](#dbs-219---number-of-staff-positions-according-to-vzä-financed-with-thirdparty-funds-excluding-student-assistants)
+- [DBS 221 - Number of student assistants (Financing does not matter)](#dbs-221---number-of-student-assistants-financing-does-not-matter)
+- [DBS 222 - Person-month from the apprentices and interns](#dbs-222---personmonth-from-the-apprentices-and-interns)
+- [DBS 223 - Number of training days for all employees](#dbs-223---number-of-training-days-for-all-employees)
 
 </details>
 
