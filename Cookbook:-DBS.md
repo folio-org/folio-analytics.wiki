@@ -243,7 +243,10 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 215 - 223 | Staff, education and training</summary>
 
-- [DBS 215 - 223 | Staff, education and training](#dbs-215---223--personnel-education-and-training)
+- [DBS 215 - Number of library staff positions according to "VZÄ" and financed from the institution's financier (excluding student assistants)](#dbs-215---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-excluding-student-assistants)
+- [DBS 216 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Ordinary level and intermediate level civil servants](#dbs-216---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-ordinary-level-and-intermediate-level-civil-servants)
+- [DBS 217 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Higher intermediate level civil servants](#dbs-217---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-higher-intermediate-level-civil-servants)
+- [DBS 218 - Number of library staff positions according to "VZÄ" and financed from the institution's financier: Higher level civil servants](#dbs-218---number-of-library-staff-positions-according-to-vzä-and-financed-from-the-institutions-financier-higher-level-civil-servants)
 
 </details>
 
