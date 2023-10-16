@@ -230,9 +230,13 @@ In this cookbook, we would like to explain the different statistical points for 
 </details>
 
 <details>
-  <summary>DBS 210 - 214 | Formal and subject indexing</summary>
+  <summary>DBS 210 - 214 | Descriptive and subject cataloging</summary>
 
-- [DBS 210 - 214 | Formal and subject indexing](#dbs-210---214--formal-and-subject-indexing)
+- [DBS 210 - Descriptive cataloging: Number of newly recorded titles](#dbs-210---descriptive-cataloging-number-of-newly-recorded-titles)
+- [DBS 211 - Descriptive cataloging: Number of newly recorded titles, own created records](#dbs-210---descriptive-cataloging-number-of-newly-recorded-titles-own-created-records)
+- [DBS 212 - Descriptive cataloging: Number of retroconversions](#dbs-212-descriptive-cataloging-number-of-retroconversions)
+- [DBS 213 - Subject cataloging: Verbally indexed titles](#dbs-213-subject-cataloging-verbally-indexed-titles)
+- [DBS 214 - Subject cataloging: Classified indexed titles](#dbs-214-subject-cataloging-classified-indexed-titles)
 
 </details>
 
