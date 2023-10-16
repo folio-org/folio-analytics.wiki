@@ -200,7 +200,21 @@ In this cookbook, we would like to explain the different statistical points for 
 <details>
   <summary>DBS 185 - 208 | Interlibrary loan, document delivery</summary>
 
-- [DBS 185 - 208 | Interlibrary loan, document delivery](#dbs-185---208--interlibrary-loan-document-delivery)
+**Types of orders**
+| Type of order (German) | Explanation (German) | Type of order (English) | Explanation (English) |
+|---|---|---|---|
+| Gebende Fernleihe (aktive Fernleihe, AFL) | Bücher aus der eigenen Bibliothek an fremde Bibliotheken ausleihen | Interlibrary loan (active interlibrary loan, AFL) | Borrow books from your own library to other libraries |
+| Nehmende Fernleihe (passive Fernleihe, PFL) | Bücher aus fremden Bibliotheken für die eigenen Benutzer bestellen und ausleihen | Interlibrary loan (passive interlibrary loan, PFL) | Order and borrow books from other libraries for your own users |
+
+- [DBS 185 - Active ILL: Total number of orders](#dbs-185---active-ill-total-number-of-orders)
+- [DBS 186 - Passive ILL: Total number of orders](#dbs-186---passive-ill-total-number-of-orders)
+- [DBS 189 - Active ILL: Received orders: Direct delivery service](#dbs-189---active-ill-received-orders-direct-delivery-service)
+- [DBS 189.1 - Active ILL: Received orders: Direct delivery service, Campus delivery service](#dbs-1891---active-ill-received-orders-direct-delivery-service-campus-delivery-service)
+- [DBS 190 - Passive ILL: Shipped orders: Direct delivery service](#dbs-190---passive-ill-shipped-orders-direct-delivery-service)
+- [DBS 191 - Active ILL: Positively completed orders](#dbs-191---active-ill-positively-completed-orders)
+- [DBS 192 - Passive ILL: Positively completed orders](#dbs-192---passive-ill-positively-completed-orders)
+- [DBS 195 - Active ILL: Positively completed orders: Direct delivery service](#dbs-195---active-ill-positively-completed-orders-direct-delivery-service)
+- [DBS 195.1 - Active ILL: Positively completed orders: Direct delivery service, Campus delivery service](#dbs-1951---active-ill-positively-completed-orders-direct-delivery-service-campus-delivery-service)
 
 </details>
 
