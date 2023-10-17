@@ -204,7 +204,7 @@ In this cookbook, we would like to explain the different statistical points for 
 | Type of order (German) | Explanation (German) | Type of order (English) | Explanation (English) |
 |---|---|---|---|
 | Gebende Fernleihe (aktive Fernleihe, AFL) | Bücher aus der eigenen Bibliothek an fremde Bibliotheken ausleihen | Interlibrary loan (active interlibrary loan, AFL) | Borrow books from your own library to other libraries |
-| Nehmende Fernleihe (passive Fernleihe, PFL) | Bücher aus fremden Bibliotheken für die eigenen Benutzer bestellen und ausleihen | Interlibrary loan (passive interlibrary loan, PFL) | Order and borrow books from other libraries for your own users |
+| Nehmende Fernleihe (passive Fernleihe, PFL) | Bücher aus fremden Bibliotheken für die eigenen Benutzer:innen bestellen und ausleihen | Interlibrary loan (passive interlibrary loan, PFL) | Order and borrow books from other libraries for your own users |
 
 **DBS statistics**
 - [DBS 185 - Active ILL: Total number of orders](#dbs-185---active-ill-total-number-of-orders)
