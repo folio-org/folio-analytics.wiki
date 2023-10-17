@@ -48,16 +48,17 @@ A Folio Agreement represents an agreement between the library and a supplier to:
 
 1.1\. Linking Agreements with resources
 --------------------
-Resources are linked to agreements via an "agreement line" which can either represent a single title (serial or monograph) or a group of resources that come together (a package). There are three types of agreement lines. Each type using the integration with the [Global Open Knowledgebase (GOKb)](https://gokb.org/) to populate Agreements internal knowledge base and using Internal agreement lines to link these resources into Agreements.
+Resources are linked to agreements via an "agreement line" which can either represent a single title (serial or monograph) or a group of resources that come together (a package). There are three types of agreement line, each type allowing a different mechanism for describing the resource covered by that agreement line:
 
 * **Internal:** Internal agreement lines point to resources described within the Agreement's local knowledge base which, in turn, is populated with resource records from external sources 
 * **External:** External agreement lines point to resources described elsewhere - currently this means a link to the eHoldings application, although the design of these means that they could point to other remote sources
 * **Detached:** Detached agreement lines don't link to a resource record but just have a free text description field which can be used to describe the resource. These can be used independently of any resource metadata you have access to
 
-At the moment there are 3 or 4 ways (as far as we know) that libraries are linking agreements with resources:
-1. Populating the Agreements internal knowledge base using manual package upload from KBART files and using Internal agreement lines to link these resources into Agreements 
-2. Using eHoldings with EBSCO HLM / EKB and using External agreement lines to link these resources into Agreements
-3. Using Detached agreement lines to enter a text description of a resource
+At the moment there are 4 ways (as far as we know) that libraries are linking agreements with resources:
+1. Using the integration with the [Global Open Knowledgebase (GOKb)](https://gokb.org/) to populate Agreements internal knowledge base and using Internal agreement lines to link these resources into Agreements
+2. Populating the Agreements internal knowledge base using manual package upload from KBART files and using Internal agreement lines to link these resources into Agreements 
+3. Using eHoldings with EBSCO HLM / EKB and using External agreement lines to link these resources into Agreements
+4. Using Detached agreement lines to enter a text description of a resource
 
 Some of these may be used in combination. Particularly option 4 can be combined with any of the other options, and options 1 & 2 are sometimes used together.
 
