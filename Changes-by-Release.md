@@ -5,7 +5,7 @@
     - [1.6.0](#160)
     - [1.5.0](#150)
 
-1.7.0
+1.7.0 (Poppy)
 --------------------
 * Documentation Change - CHANGES.md removed
 * Documentation Change - PORTING.md removed
@@ -20,7 +20,7 @@
 * Add sample script for loading LDP derived tables
 * Fix po_lines columns in ldp_add_column.conf
 
-1.6.0
+1.6.0 (Orchid) 
 --------------------
 * __Breaking changes:__ created_location is renamed to bill_to,
   po_wf_status renamed to po_workflow_status,
@@ -85,7 +85,7 @@
 
 * Ported derived table users_addresses from LDP1.
 
-1.5.0
+1.5.0 (Nolana)
 --------------------
 * Additional columns added for po_lines_locations:
   pol_location_name and pol_location source to accomodate data structure change with adding holding_id field for po lines,
