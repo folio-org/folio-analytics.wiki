@@ -11,7 +11,7 @@
 * Documentation Change - PORTING.md removed
 * Documentation Change - CONTRIBUTING.md updated
 
-## LDP
+LDP
 * LDP1 table removed: invoice_transactions
 * Fix po_lines columns in ldp_add_column.conf
 * Add sample script for loading LDP derived tables
