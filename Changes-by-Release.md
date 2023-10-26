@@ -11,14 +11,21 @@
 * Documentation Change - PORTING.md removed
 * Documentation Change - CONTRIBUTING.md updated
 
-* Only works as of Orchid: Report query to unpack subject lists [Example only]
-* Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
+LDP
 * LDP1 table removed: invoice_transactions
+* Fix po_lines columns in ldp_add_column.conf
+* Add sample script for loading LDP derived tables
+
+Metadb 
+* Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
 * Metadb table removed: finance_po_inv_transactions
 * Remove extra join from Metadb derived table instance_subjects, instance_notes, instance_series
+* Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number_ext to finance_transactions_purchase_orders derived table for Metadb
+
+Other
 * Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
-* Add sample script for loading LDP derived tables
-* Fix po_lines columns in ldp_add_column.conf
+* Only works as of Orchid: Report query to unpack subject lists [Example only]
+
 
 1.6.0 (Orchid) 
 --------------------
