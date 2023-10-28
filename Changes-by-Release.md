@@ -15,6 +15,7 @@ LDP
 * LDP1 table removed: invoice_transactions
 * Fix po_lines columns in ldp_add_column.conf
 * Add sample script for loading LDP derived tables
+* Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number to finance_transactions_purchase_orders derived table for LDP
 
 Metadb 
 * Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
