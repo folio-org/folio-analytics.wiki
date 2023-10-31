@@ -23,6 +23,8 @@ Metadb
 * Remove extra join from Metadb derived table instance_subjects, instance_notes, instance_series
 * Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number_ext to finance_transactions_purchase_orders derived table for Metadb
 * Updated filename for "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
+* Created new table "po_notes" to extract additional fields for purchase order notes
+* Added expense class information to derived table "finance_invoice_transactions"
 
 Other
 * Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
