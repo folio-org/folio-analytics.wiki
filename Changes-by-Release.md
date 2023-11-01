@@ -33,8 +33,8 @@
         * instance_series
         * instance_subjects
     * Added comments to derived tables
-        * invoice_lines_fund_distributions
         * invoice_lines_adjustments
+        * invoice_lines_fund_distributions
         * po_lines_tags    
     * Added expense class information to derived tables
         * finance_invoice_transactions
