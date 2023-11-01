@@ -24,7 +24,8 @@
         * openaccess_checklists
         * openaccess_publication_request
         * po_notes (to extract additional fields for purchase order notes)
-    * Updated filenames
+    * Updated filenames / attributes
+        * instance_ext - In the derived table, the attributes have been renamed 1:1 to those of the LDP version.
         * "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
     * Removed derived tables 
         * finance_po_inv_transactions
