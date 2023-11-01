@@ -36,8 +36,8 @@
         * invoice_lines_adjustments
         * po_lines_tags    
     * Added expense class information to derived tables
-        * finance_transactions_purchase_orders 
         * finance_invoice_transactions
+        * finance_transactions_purchase_orders 
 * Reports
     * Added eUsage COUNTER Master Reports 
         * IR - COUNTER Item Master Report
