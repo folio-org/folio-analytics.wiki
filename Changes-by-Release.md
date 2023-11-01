@@ -19,7 +19,7 @@ LDP
 
 Metadb 
 * Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
-* Metadb table removed: finance_po_inv_transactions
+* Metadb derived table removed: finance_po_inv_transactions
 * Remove extra join from Metadb derived table instance_subjects, instance_notes, instance_series
 * Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number_ext to finance_transactions_purchase_orders derived table for Metadb
 * Updated filename for "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
