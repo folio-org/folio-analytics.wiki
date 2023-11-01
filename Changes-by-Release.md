@@ -25,7 +25,14 @@ Metadb
 * Updated filename for "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
 * Created new table "po_notes" to extract additional fields for purchase order notes
 * Added expense class information to derived table "finance_invoice_transactions"
-* Added eUsage COUNTER Master Reports IR, TR, DR, PR
+* Added eUsage COUNTER Master Reports 
+    * IR - COUNTER Item Master Report
+    * TR - COUNTER Titel Master Report
+    * DR - COUNTER Database Master Report
+    * PR - COUNTER Platform Master Report
+* Added Open Access derived tables 
+    * openaccess_publication_request
+    * openaccess_checklists
 
 Other
 * Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
