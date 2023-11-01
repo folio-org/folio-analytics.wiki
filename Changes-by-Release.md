@@ -21,8 +21,8 @@
 **Metadb** 
 * Derived tables
     * New derived tables
-        * openaccess_publication_request
         * openaccess_checklists
+        * openaccess_publication_request
         * po_notes (to extract additional fields for purchase order notes)
     * Updated filenames
         * "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
