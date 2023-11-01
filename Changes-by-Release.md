@@ -41,10 +41,10 @@
         * finance_transactions_purchase_orders 
 * Reports
     * Added eUsage COUNTER Master Reports 
-        * IR - COUNTER Item Master Report
-        * TR - COUNTER Title Master Report
         * DR - COUNTER Database Master Report
-        * PR - COUNTER Platform Master Report  
+        * IR - COUNTER Item Master Report
+        * PR - COUNTER Platform Master Report
+        * TR - COUNTER Title Master Report
     * Ported Rpt ERM-Inventory Costs Cluster to Metadb
 
 **Other**
