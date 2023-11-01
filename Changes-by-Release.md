@@ -1,9 +1,9 @@
 # Changes by release
 ## Table of Contents
-  
-    - [1.7.0](#170)
-    - [1.6.0](#160)
-    - [1.5.0](#150)
+
+- [1.7.0 Poppy](#170-poppy)
+- [1.6.0 Orchid](#160-orchid)
+- [1.5.0 Nolana](#150-nolana)
 
 1.7.0 (Poppy)
 --------------------
