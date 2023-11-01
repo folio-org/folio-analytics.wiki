@@ -30,7 +30,7 @@
     * Removed derived tables 
         * finance_po_inv_transactions
     * New features for existing derived tables
-        * Remove extra join from Metadb derived tables        
+        * Removed extra JOINS from Metadb derived tables        
             * instance_notes
             * instance_series
             * instance_subjects
