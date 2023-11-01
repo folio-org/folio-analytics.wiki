@@ -16,6 +16,7 @@
 * Fix po_lines columns in ldp_add_column.conf
 * Add sample script for loading LDP derived tables
 * Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number to finance_transactions_purchase_orders derived table for LDP
+* Added derived table po_lines_fund_distribution
 
 **Metadb** 
 * Derived tables
