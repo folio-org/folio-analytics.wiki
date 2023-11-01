@@ -31,6 +31,8 @@ Other
 * Only works as of Orchid: Report query to unpack subject lists [Example only]
 
 
+[[top](#changes-by-release)]
+
 1.6.0 (Orchid) 
 --------------------
 * __Breaking changes:__ created_location is renamed to bill_to,
@@ -96,6 +98,9 @@ Other
 
 * Ported derived table users_addresses from LDP1.
 
+
+[[top](#changes-by-release)]
+
 1.5.0 (Nolana)
 --------------------
 * Additional columns added for po_lines_locations:
@@ -154,3 +159,5 @@ Other
 
 * Removed duplicate column `holdings_record_id` from derived table
   `items_holdings_instances`.
+
+[[top](#changes-by-release)]
