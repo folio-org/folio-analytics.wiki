@@ -11,31 +11,41 @@
 * Documentation Change - PORTING.md removed
 * Documentation Change - CONTRIBUTING.md updated
 
-LDP
+**LDP**
 * LDP1 table removed: invoice_transactions
 * Fix po_lines columns in ldp_add_column.conf
 * Add sample script for loading LDP derived tables
 * Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number to finance_transactions_purchase_orders derived table for LDP
 
-Metadb 
-* Added comments to Metadb tables: po_lines_tags, invoice_lines_adjustments, invoice_lines_fund_distributions
-* Metadb derived table removed: finance_po_inv_transactions
-* Remove extra join from Metadb derived table instance_subjects, instance_notes, instance_series
-* Added expense class information to derived tables
-    * finance_transactions_purchase_orders 
-    * finance_invoice_transactions
-* Updated filename for "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
-* Created new table "po_notes" to extract additional fields for purchase order notes
-* Added eUsage COUNTER Master Reports 
-    * IR - COUNTER Item Master Report
-    * TR - COUNTER Titel Master Report
-    * DR - COUNTER Database Master Report
-    * PR - COUNTER Platform Master Report
-* Added Open Access derived tables 
-    * openaccess_publication_request
-    * openaccess_checklists
+**Metadb** 
+* Derived tables
+    * New derived tables
+        * openaccess_publication_request
+        * openaccess_checklists
+        * po_notes (to extract additional fields for purchase order notes)
+    * Updated filenames
+        * "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
+    * Removed derived tables 
+        * finance_po_inv_transactions
+    * Remove extra join from Metadb derived tables        
+        * instance_notes
+        * instance_series
+        * instance_subjects
+    * Added comments to derived tables
+        * invoice_lines_fund_distributions
+        * invoice_lines_adjustments
+        * po_lines_tags    
+    * Added expense class information to derived tables
+        * finance_transactions_purchase_orders 
+        * finance_invoice_transactions
+* Reports
+    * Added eUsage COUNTER Master Reports 
+        * IR - COUNTER Item Master Report
+        * TR - COUNTER Titel Master Report
+        * DR - COUNTER Database Master Report
+        * PR - COUNTER Platform Master Report  
 
-Other
+**Other**
 * Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
 * Only works as of Orchid: Report query to unpack subject lists [Example only]
 
