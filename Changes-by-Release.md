@@ -45,6 +45,7 @@
         * TR - COUNTER Title Master Report
         * DR - COUNTER Database Master Report
         * PR - COUNTER Platform Master Report  
+    * Ported Rpt ERM-Inventory Costs Cluster to Metadb
 
 **Other**
 * Breaking change: Updated column names in po_line_fund_distribution_transactions (changing letter case)
