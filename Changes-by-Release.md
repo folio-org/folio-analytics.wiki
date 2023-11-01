@@ -41,7 +41,7 @@
 * Reports
     * Added eUsage COUNTER Master Reports 
         * IR - COUNTER Item Master Report
-        * TR - COUNTER Titel Master Report
+        * TR - COUNTER Title Master Report
         * DR - COUNTER Database Master Report
         * PR - COUNTER Platform Master Report  
 
