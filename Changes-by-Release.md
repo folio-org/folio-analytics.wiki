@@ -50,6 +50,7 @@
     * Ported Rpt ERM-Inventory Costs Cluster to Metadb
 
 **Reporting app**
+
 It is now possible to create reports for the FOLIO Reporting app.
 * New report
     * [Count loans and renewals](https://github.com/folio-org/folio-analytics/tree/main/reports/count_loans_and_renewals#count-loans-and-renewals)
