@@ -28,17 +28,18 @@
         * "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
     * Removed derived tables 
         * finance_po_inv_transactions
-    * Remove extra join from Metadb derived tables        
-        * instance_notes
-        * instance_series
-        * instance_subjects
-    * Added comments to derived tables
-        * invoice_lines_adjustments
-        * invoice_lines_fund_distributions
-        * po_lines_tags    
-    * Added expense class information to derived tables
-        * finance_invoice_transactions
-        * finance_transactions_purchase_orders 
+    * New features for existing derived tables
+        * Remove extra join from Metadb derived tables        
+            * instance_notes
+            * instance_series
+            * instance_subjects
+        * Added comments to derived tables
+            * invoice_lines_adjustments
+            * invoice_lines_fund_distributions
+            * po_lines_tags    
+        * Added expense class information to derived tables
+            * finance_invoice_transactions
+            * finance_transactions_purchase_orders 
 * Reports
     * Added eUsage COUNTER Master Reports 
         * DR - COUNTER Database Master Report
