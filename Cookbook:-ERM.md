@@ -5,7 +5,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 ## Table of Contents
 - [1\. Agreements](#1-agreements)
     - [1.1\. Linking Agreements with resources](#11-linking-agreements-with-resources)
-        - [1.1.2\. Querying data from resources](#112-querying-data-from-resources
+        - [1.1.2\. Querying data from resources](#112-querying-data-from-resources)
             - [1.1.2.1\. Internal Knowledge Base](#1112-internal-knowledge-base)
             - [1.1.2.1.1\. Agreements Count Cluster](#11211-agreements-count-cluster)
             - [1.1.2.1.2\. Package content items](#11212-package-content-items)
