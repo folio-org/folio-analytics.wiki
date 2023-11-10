@@ -68,6 +68,9 @@ At the moment there are 4 ways (as far as we know) that libraries are linking ag
 
 Some of these may be used in combination. Particularly option 4 can be combined with any of the other options, and options 1 & 2 are sometimes used together.
 
+[[top](#erm-reporting)]
+
+
 1.1.2\. Querying data from resources
 --------------------
 Each agreement line (entitlement) can have a type property stored in `ent_type`.
