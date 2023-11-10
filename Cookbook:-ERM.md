@@ -5,9 +5,10 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
 ## Table of Contents
 - [1\. Agreements](#1-agreements)
     - [1.1\. Linking Agreements with resources](#11-linking-agreements-with-resources)
-        - [1.1.2\. Internal Knowledge Base](#112-internal-knowledge-base)
-            - [1.1.2.1\. Agreements Count Cluster](#1121-agreements-count-cluster)
-            - [1.1.2.2\. Package content items](#1122-package-content-items)
+        - [1.1.2\. Querying data from resources](#112-querying-data-from-resources
+            - [1.1.2.1\. Internal Knowledge Base](#1112-internal-knowledge-base)
+            - [1.1.2.1.1\. Agreements Count Cluster](#11211-agreements-count-cluster)
+            - [1.1.2.1.2\. Package content items](#11212-package-content-items)
         - [1.1.3\. External Knowledge Base](#113-external-knowledge-base)
     - [1.2\. Agreements and orders](#12-agreements-and-orders)
         - [1.2.1\. Agreements Cost Cluster](#121-agreements-cost-cluster)
@@ -67,7 +68,7 @@ At the moment there are 4 ways (as far as we know) that libraries are linking ag
 
 Some of these may be used in combination. Particularly option 4 can be combined with any of the other options, and options 1 & 2 are sometimes used together.
 
-1.2\. Querying data from resources
+1.1.2\. Querying data from resources
 --------------------
 Each agreement line (entitlement) can have a type property stored in `ent_type`.
 * `NULL` = The default value is for ent_type is NULL. This means the agreement line points at a resource in the Agreements local KB or even though the type isn't explicitly set.
@@ -79,7 +80,7 @@ Each agreement line (entitlement) can have a type property stored in `ent_type`.
 [[top](#erm-reporting)]
 
 
-1.1.2\. Internal Knowledge Base
+1.1.2.1\. Internal Knowledge Base
 --------------------
 Please note: The `ent_type` has to be `NULL`.
 
@@ -89,7 +90,7 @@ The link between an agreement line (entitlement) and their linked resources can 
 [[top](#erm-reporting)]
 
 
-1.1.2.1\. Agreements Count Cluster
+1.1.2.1.1\. Agreements Count Cluster
 --------------------
 This report counts of e-resources by agreement. You can find the report in the repository under the section for `report_queries` in the category `erm`. The name of the directory is `agreement_count`. Inside this directory you find an explanation to the report and a sql file with the sql statement.
 The report uses sql statements prepared by the community. Make sure these "derived tables" exist in your database.
@@ -97,7 +98,7 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 [[top](#erm-reporting)]
 
 
-1.1.2.2\. Package content items
+1.1.2.1.2\. Package content items
 --------------------
 The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
 You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
