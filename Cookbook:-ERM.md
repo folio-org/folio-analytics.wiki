@@ -8,6 +8,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
         - [1.1.2\. Internal Knowledge Base](#112-internal-knowledge-base)
             - [1.1.2.1\. Agreements Count Cluster](#1121-agreements-count-cluster)
             - [1.1.2.2\. Package content items](#1122-package-content-items)
+        - [1.1.3\. External Knowledge Base](#113-external-knowledge-base)
     - [1.2\. Agreements and orders](#12-agreements-and-orders)
         - [1.2.1\. Agreements Cost Cluster](#121-agreements-cost-cluster)
     - [1.3\. Custom Properties](#13-custom-properties)
@@ -48,6 +49,10 @@ A Folio Agreement represents an agreement between the library and a supplier to:
 
 1.1\. Linking Agreements with resources
 --------------------
+A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
+Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. 
+[Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
+
 Resources are linked to agreements via an "agreement line" which can either represent a single title (serial or monograph) or a group of resources that come together (a package). There are three types of agreement line, each type allowing a different mechanism for describing the resource covered by that agreement line:
 
 * **Internal:** Internal agreement lines point to resources described within the Agreement's local knowledge base which, in turn, is populated with resource records from external sources 
@@ -62,14 +67,24 @@ At the moment there are 4 ways (as far as we know) that libraries are linking ag
 
 Some of these may be used in combination. Particularly option 4 can be combined with any of the other options, and options 1 & 2 are sometimes used together.
 
+1.2\. Querying data from resources
+--------------------
+Each agreement line (entitlement) can have a type property stored in `ent_type`.
+* `NULL` = The default value is for ent_type is NULL. This means the agreement line points at a resource in the Agreements local KB or even though the type isn't explicitly set.
+* `detached` = This means the agreement line does not have a linked resource.
+* `external` = This means that the agreement line is linked to a resource described in an external system / knowledge base.
+
+
+
 [[top](#erm-reporting)]
 
 
 1.1.2\. Internal Knowledge Base
 --------------------
-A knowledge base is an extensive database maintained by a knowledge base supplier that contains information about electronic resources such as title lists and coverage dates etc. Knowledge bases typically organize the resources provided by a content provider into collections or databases that reflect specific content provider offerings, for example packages of e-journals, e-books, or other materials.
-Libraries utilizing FOLIO can employ an external knowledge base or use FOLIO’s internal knowledge base. 
-[Source: [https://docs.folio.org/docs/erm/agreements/](https://docs.folio.org/docs/erm/agreements/)]
+Please note: The `ent_type` has to be `NULL`.
+
+The link between an agreement line (entitlement) and their linked resources can be etablished via the resource UUID that is stored in `ent_resource_fk`. It is a UUID for an ERM-Resource in the local KB.
+
 
 [[top](#erm-reporting)]
 
@@ -86,6 +101,33 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 --------------------
 The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
 You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
+
+[[top](#erm-reporting)]
+
+
+1.1.3\. External Knowledge Base
+--------------------
+Please note: The `ent_type` has to be `external`.
+
+The link between an agreement line (entitlement) and their linked resources can be etablished via IDs. You can find these IDs in the attributes `ent_authority` and `ent_reference`. To know how to lookup the resource you need to check ent_authority and ent_reference to get what is essentially a service and ID combintation.
+
+* `ent_authority` The value tells you where the `ent_reference` is a valid ID, and should contain the description of the resource. Currently two authorities are supported (both for eHoldings):
+    * `EKB-PACKAGE`
+    * `EKB-TITLE`
+* `ent_reference` The ent_reference is the EKB (EBSCO Knowledgebase) identifier in both cases, but it differentiate because it allows you to manipulate the data slightly more easily. EKB IDs are between 1 and 3 numbers joined with a hyphen. The first number identifies the provider of the resource, the second the package and the third the title. Schema: `provider`-`package`-`title`. 
+So in terms of what is stored:
+    * `EKB-PACKAGE` IDs consist of two numbers joined by a hyphen. E.g. `19-1054` -> PsycBOOKS (EBSCO). The 19 tells us it's provided by EBSCO
+    * `EKB-TITLE` IDs consist of three numbers joined by a hyphen. E.g. `19-1054-14702850` -> 125 years of the American Psychological Association, a book in the PsycBOOKS (EBSCO) package
+
+You can link agreement lines and records from the external KB `eHoldings` via the `ent_reference` IDs. To do this you have to call the API from EBSCO.
+
+Example:
+```
+<okapi URL>/eholdings/packages/19-1054 (for ent_authority == EKB-PACKAGE)
+<okapi URL>/eholdings/resources/19-1054-14702850  (for ent_authority == EKB-TITLE)
+```
+
+
 
 [[top](#erm-reporting)]
 
