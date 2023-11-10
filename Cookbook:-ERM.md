@@ -122,11 +122,12 @@ So in terms of what is stored:
 You can link agreement lines and records from the external KB `eHoldings` via the `ent_reference` IDs. To do this you have to call the API from EBSCO.
 
 Examples:
-for ent_authority == EKB-PACKAGE
+
+`ent_authority` == `EKB-PACKAGE`
 ```
 <okapi URL>/eholdings/packages/19-1054
 ```
-for ent_authority == EKB-TITLE
+`ent_authority` == `EKB-TITLE`
 ```
 <okapi URL>/eholdings/resources/19-1054-14702850
 ```
