@@ -150,7 +150,6 @@ There is no link to a resource record but just the `ent_description` field which
 * `ent_description` is a piece of text describing what the entitlement represents.
 
 Since the entitlement can still be linked to a purchase order line then it could still be valid to report on `detached` entitlements using either the description, or information from the linked purchase order line (and inventory if the purchase order line is linked to an inventory instance)
-```
 
 
 [[top](#erm-reporting)]
