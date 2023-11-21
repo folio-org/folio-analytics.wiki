@@ -103,7 +103,7 @@ The report uses sql statements prepared by the community. Make sure these "deriv
 
 1.1.2.1.2\. Package content items
 --------------------
-The communtiy created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
+The community created a sql statement to get a list of package content items that either are linked directly to an entitlement or have a package linked that is linked to an entitlement.
 You can find this sql statement in the repository under the section for `derived_tables`. The name of the sql file is `agreements_package_content_item.sql`. Please note: This is a sql statement to create a "derived table". If you would like only to query the data, you have to copy only the section of the selection statement.
 
 [[top](#erm-reporting)]
@@ -136,6 +136,20 @@ Examples:
 <okapi URL>/eholdings/resources/19-1054-14702850
 ```
 
+
+
+[[top](#erm-reporting)]
+
+1.1.3\. Detached 
+--------------------
+Please note: The `ent_type` has to be `detached`.
+
+There is no link to a resource record but just the `ent_description` field which must be present for any entitlements with `ent_type` == `detached`
+
+* `ent_description` is a piece of text describing what the entitlement represents.
+
+Since the entitlement can still be linked to a purchase order line then it could still be valid to report on `detached` entitlements using either the description, or information from the linked purchase order line (and inventory if the purchase order line is linked to an inventory instance)
+```
 
 
 [[top](#erm-reporting)]
