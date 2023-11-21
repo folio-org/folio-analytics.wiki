@@ -10,6 +10,7 @@ ERM reporting includes all reports relating to electronic media. In this cookboo
                 - [1.1.2.1.1\. Agreements Count Cluster](#11211-agreements-count-cluster)
                 - [1.1.2.1.2\. Package content items](#11212-package-content-items)
             - [1.1.3\. External Knowledge Base](#113-external-knowledge-base)
+            - [1.1.4\. Detached](#114-detached)
     - [1.2\. Agreements and orders](#12-agreements-and-orders)
         - [1.2.1\. Agreements Cost Cluster](#121-agreements-cost-cluster)
     - [1.3\. Custom Properties](#13-custom-properties)
@@ -140,7 +141,7 @@ Examples:
 
 [[top](#erm-reporting)]
 
-1.1.3\. Detached 
+1.1.4\. Detached 
 --------------------
 Please note: The `ent_type` has to be `detached`.
 
