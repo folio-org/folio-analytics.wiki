@@ -124,8 +124,10 @@ So in terms of what is stored:
     * `EKB-PACKAGE` IDs consist of two numbers joined by a hyphen. E.g. `19-1054` -> PsycBOOKS (EBSCO). The 19 tells us it's provided by EBSCO
     * `EKB-TITLE` IDs consist of three numbers joined by a hyphen. E.g. `19-1054-14702850` -> 125 years of the American Psychological Association, a book in the PsycBOOKS (EBSCO) package
 
-You can link agreement lines and records from the external KB `eHoldings` via the `ent_reference` IDs. To do this you have to call the API from EBSCO.
+You can link agreement lines and records from the external KB `eHoldings` via the `ent_reference` IDs. To do this you have to call the API from EBSCO. There are 2 APIs you can call (see below).
 
+API of the FOLIO app `eHoldings`
+--------------------
 Examples:
 
 `ent_authority` == `EKB-PACKAGE`
@@ -137,6 +139,9 @@ Examples:
 <okapi URL>/eholdings/resources/19-1054-14702850
 ```
 
+`HoldingsIQ` API of EBSCO's Knowledge Base
+--------------------
+For performance reasons, you should use the HoldingsIQ API for larger queries. The description for this API can be found at: [https://developer.ebsco.com/knowledge-services/holdingsiq](https://developer.ebsco.com/knowledge-services/holdingsiq).
 
 
 [[top](#erm-reporting)]
