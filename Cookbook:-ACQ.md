@@ -39,7 +39,11 @@ You can link a purchase order line to an instance record via UUIDs.
 
 Example:
 ```
-example
+SELECT 
+    *
+FROM 
+    folio_orders.po_line__t
+    LEFT JOIN folio_inventory.instance__t ON instance__t.id = po_line__t.instance_id
 ```
 
 
