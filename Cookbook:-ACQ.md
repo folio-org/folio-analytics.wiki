@@ -55,7 +55,14 @@ You can link a purchase order line to a holding record via UUIDs.
 
 Example:
 ```
-example
+SELECT
+    po_line.id AS po_line_id,
+    jsonb_extract_path_text(holding_id.jsonb, 'holdingId') AS holding_id
+FROM 
+    folio_orders.po_line
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(po_line.jsonb, 'locations')) WITH ORDINALITY AS holding_id (jsonb)
+WHERE 
+    jsonb_extract_path_text(holding_id.jsonb, 'holdingId') IS NOT NULL 
 ```
 
 [[top](#acq-reporting)]
