@@ -35,17 +35,35 @@ Example:
 
 1.1\. Linking purchase order line to instance
 --------------------
+You can link a purchase order line to an instance record via UUIDs.
+
+Example:
+```
+example
+```
+
 
 [[top](#acq-reporting)]
 
 1.2\. Linking purchase order line to holdings
 --------------------
+You can link a purchase order line to a holding record via UUIDs.
 
+Example:
+```
+example
+```
 
 [[top](#acq-reporting)]
 
 1.3\. Linking purchase order line to items
 --------------------
+You can link a purchase order line to an item record via UUIDs.
+
+Example:
+```
+example
+```
 
 [[top](#acq-reporting)]
 
