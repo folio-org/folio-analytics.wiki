@@ -6,12 +6,29 @@ SQL statements concerning finances are in the [Cookbook Finances](https://github
 
 ## Table of Contents
 - [1\. Purchase orders and inventory](#1-purchase-orders-and-inventory)
+    - [1.1\. Linking purchase order line to instance](#11-linking-purchase-order-line-to-instance)
 - [2\. Purchase orders and receiving](#2-purchase-orders-and-receiving)
 
 
 
 1\. Purchase orders and inventory
 --------------------
+There are various UUIDs that you can use to link a purchase order (line) with a record in the inventory. It depends on what level you want to connect to the inventory. 
+
+**Hierarchy**
+There are 3 levels in the inventory: `instance`, `holdings` and `item`.
+
+| intance | holdings | item |
+| ------- | -------- | ---- |
+| intance A | holding A | item 1 |
+| intance A | holding A | item 2 |
+| intance A | holding B | item 1 |
+| intance A | holding B | item 2 |
+
+1.1\. Linking purchase order line to instance
+--------------------
+
+
 
 [[top](#acq-reporting)]
 
