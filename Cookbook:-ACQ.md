@@ -18,7 +18,10 @@ SQL statements concerning finances are in the [Cookbook Finances](https://github
 There are various UUIDs that you can use to link a purchase order (line) with a record in the inventory. It depends on what level you want to connect to the inventory. 
 
 **Hierarchy**
+
 There are 3 levels in the inventory: `instance`, `holdings` and `item`.
+
+Example:
 
 | intance | holdings | item |
 | ------- | -------- | ---- |
