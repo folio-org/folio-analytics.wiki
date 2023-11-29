@@ -73,7 +73,11 @@ You can link a purchase order line to an item record via UUIDs.
 
 Example:
 ```
-example
+SELECT
+    *
+FROM 
+    folio_orders.po_line__t
+    JOIN folio_inventory.item__t ON item__t.purchase_order_line_identifier = po_line__t.id
 ```
 
 [[top](#acq-reporting)]
