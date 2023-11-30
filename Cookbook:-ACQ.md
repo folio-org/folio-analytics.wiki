@@ -2,7 +2,7 @@
 
 In this cookbook, some connections and specific SQL statements should be explained for the ACQ area. 
 
-SQL statements concerning finances are in the [Cookbook Finances](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-Finances), e.g. orders-transactions-finances, invoices-transactions-finances and relations between orders-organization or invoice-organization.
+Please note: SQL statements concerning finances (for orders and invoices) and related organizations (vendors, bill address, ship to address etc.) are in the [Cookbook Finances](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-Finances).
 
 ## Table of Contents
 - [1\. Purchase orders and inventory](#1-purchase-orders-and-inventory)
@@ -30,6 +30,7 @@ Example:
 | intance A | holding B | item 1 |
 | intance A | holding B | item 2 |
 
+The Reporting SIG created a derived table `po_instance`. 
 
 [[top](#acq-reporting)]
 
@@ -84,5 +85,6 @@ FROM
 
 2\. Purchase orders and receiving
 --------------------
+
 
 [[top](#acq-reporting)]
