@@ -12,7 +12,7 @@
 * Documentation Change - CONTRIBUTING.md updated
 
 **LDP**
-* LDP1 table removed: invoice_transactions
+* LDP table removed: invoice_transactions
 * Fix po_lines columns in ldp_add_column.conf
 * Add sample script for loading LDP derived tables
 * Added transaction_expense_class_code, transaction_expense_class_name, and external_account_number to finance_transactions_purchase_orders derived table for LDP
@@ -23,7 +23,7 @@
     * New derived tables
         * openaccess_checklists
         * openaccess_publication_request
-        * po_notes (to extract additional fields for purchase order notes)
+        * item_circulation_notes
     * Updated filenames / attributes
         * instance_ext - In the derived table, the attributes have been renamed 1:1 to those of the LDP version.
         * "po_line_vendor_reference_number" to "po_lines_vendor_reference_numbers" to match equivalent LDP table name
@@ -77,7 +77,7 @@ It is now possible to create reports for the FOLIO Reporting app.
 
 * Added new metadb deived table: po_organization with expanded column names:
   organization_id, organization_name, organization_code, ogranization_descriprtion
-  from previously used org_id, org_code, org_name, org_description in LDP1.
+  from previously used org_id, org_code, org_name, org_description in LDP.
   Added new field "is_vendor" to indicate if organization is a vendor.
 
 * Due to a data structure change for series into 'array' that has changed how the data field "series" 
@@ -103,19 +103,19 @@ It is now possible to create reports for the FOLIO Reporting app.
 * Use `timestamptz` columns for data extracted from metadata
   `createdDate` fields.
 
-* Updated LDP1 derived table `locations_service_points` to add
+* Updated LDP derived table `locations_service_points` to add
   documentation and remove unnecessary quotation marks and tabs.  Also
   ported to Metadb.
   
 * Created report loans_and_renewals_counts_by_year.sql for metadb
 
-* A new derived table for LDP1 and Metadb to show financial data.
-    * `finance_funds_ext` for LDP1
+* A new derived table for LDP and Metadb to show financial data.
+    * `finance_funds_ext` for LDP
     * `finance_funds` for Metadb
 
-* Ported LDP1 derived table `requests_items` to Metadb
+* Ported LDP derived table `requests_items` to Metadb
 
-* Ported derived table `feesfines_accounts_actions` from LDP1.
+* Ported derived table `feesfines_accounts_actions` from LDP.
 
 * Added comments for public.po_order_invoice_relns
 
@@ -125,7 +125,7 @@ It is now possible to create reports for the FOLIO Reporting app.
 
 * Added comments to public.sql for public_po_lines table
 
-* Ported derived table users_addresses from LDP1.
+* Ported derived table users_addresses from LDP.
 
 
 [[top](#changes-by-release)]
@@ -136,16 +136,16 @@ It is now possible to create reports for the FOLIO Reporting app.
   pol_location_name and pol_location source to accomodate data structure change with adding holding_id field for po lines,
   Added comments to all columns for po_lines_locations.sql.
 
-* New derived table for LDP1, `instance_administrative_notes`,
+* New derived table for LDP, `instance_administrative_notes`,
   extracts administrative notes from instance records.
 
 * Columns `finance_funds.fund_type_id` and
   `finance_transactions.description` added to `ldp_add_columns.conf`.
 
-* LDP1 derived table `requests_items` updated to replace obsolete uses
+* LDP derived table `requests_items` updated to replace obsolete uses
   of `json_extract_path_text()`
 
-* Added encumbrance status to LDP1 derived table
+* Added encumbrance status to LDP derived table
   `finance_transaction_purchase_order`.
 
 * Added comments to derived tables: `agreements_custom_property`,
@@ -165,7 +165,7 @@ It is now possible to create reports for the FOLIO Reporting app.
 * Fixed error "Column reference `res_name` is ambiguous" in report
   `erm_agreement_package_content_item_list`.
 
-* Ported derived table `invoice_lines_adjustments` from LDP1.
+* Ported derived table `invoice_lines_adjustments` from LDP.
 
 * Updated report query `erm_agreement_cancellation_dates` with
   improvements and to support schema changes in the source data.
