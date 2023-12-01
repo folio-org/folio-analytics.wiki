@@ -1,11 +1,11 @@
 # Changes by release
 ## Table of Contents
 
-- [1.7.0 Poppy](#170-poppy)
-- [1.6.0 Orchid](#160-orchid)
-- [1.5.0 Nolana](#150-nolana)
+- [1.7.0 (Poppy/LDP)](#170-poppy)
+- [1.6.0 (Orchid/LDP)](#160-orchid)
+- [1.5.0 (Nolana/LDP)](#150-nolana)
 
-1.7.0 (Poppy)
+1.7.0 (Poppy/LDP)
 --------------------
 * Documentation Change - CHANGES.md removed
 * Documentation Change - PORTING.md removed
@@ -62,7 +62,7 @@ It is now possible to create reports for the FOLIO Reporting app.
 
 [[top](#changes-by-release)]
 
-1.6.0 (Orchid) 
+1.6.0 (Orchid/LDP) 
 --------------------
 * __Breaking changes:__ created_location is renamed to bill_to,
   po_wf_status renamed to po_workflow_status,
@@ -130,7 +130,7 @@ It is now possible to create reports for the FOLIO Reporting app.
 
 [[top](#changes-by-release)]
 
-1.5.0 (Nolana)
+1.5.0 (Nolana/LDP)
 --------------------
 * Additional columns added for po_lines_locations:
   pol_location_name and pol_location source to accomodate data structure change with adding holding_id field for po lines,
