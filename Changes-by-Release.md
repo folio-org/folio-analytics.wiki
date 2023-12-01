@@ -1,9 +1,9 @@
 # Changes by release
 ## Table of Contents
 
-- [1.7.0 (Poppy/LDP)](#170-poppy-ldp)
-- [1.6.0 (Orchid/LDP)](#160-orchid-ldp)
-- [1.5.0 (Nolana/LDP)](#150-nolana-ldp)
+- [1.7.0 (Poppy/LDP)](#170-poppyldp)
+- [1.6.0 (Orchid/LDP)](#160-orchidldp)
+- [1.5.0 (Nolana/LDP)](#150-nolanaldp)
 
 1.7.0 (Poppy/LDP)
 --------------------
