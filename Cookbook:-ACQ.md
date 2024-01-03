@@ -8,7 +8,7 @@ Please note: SQL statements concerning finances (for orders and invoices) and re
 - [1\. Purchase orders and inventory](#1-purchase-orders-and-inventory)
     - [1.1\. Linking purchase order line to instance](#11-linking-purchase-order-line-to-instance)
     - [1.2\. Linking purchase order line to holdings](#12-linking-purchase-order-line-to-holdings)
-    - [1.3\. Linking purchase order line to holdings](#13-linking-purchase-order-line-to-items)
+    - [1.3\. Linking purchase order line to items](#13-linking-purchase-order-line-to-items)
 - [2\. Purchase orders and receiving](#2-purchase-orders-and-receiving)
 
 
