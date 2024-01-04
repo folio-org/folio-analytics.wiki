@@ -9,7 +9,7 @@ Cookbooks
 --------------------
 Cookbooks are a good introduction to reporting. In the cookbooks you will find helpful tips for FOLIO reporting. If you have any deeper questions, please feel free to contact us.
 
-1. [General](https://github.com/folio-org/folio-analytics/wiki/General)
+1. [General](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-General)
 2. [Machine-Readable Cataloging (MARC)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-MARC-queries)
 3. [Acquisition (ACQ)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-ACQ)
 4. [Electronic Resource Management (ERM)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-ERM)
