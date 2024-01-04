@@ -16,8 +16,7 @@ In this cookbook you will find general introductions to how to query data from M
 - [4\. Extract data from JSON objects](#4-extract-data-from-json-objects)
 - [5\. Using the extracted transformed tables in Metadb](#5-using-the-extracted-transformed-tables-in-metadb)
 - [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
-- [7\. Sample queries](#7-sample-queries)
-- [8\. Cookbooks](#8-cookbooks)
+- [7\. Cookbooks](#7-cookbooks)
 
 1\. FOLIO system layers
 --------------------
@@ -243,14 +242,8 @@ Please note the different types of extracted tables.
 
 [[top](#general)]
 
-7\. Sample queries
+7\. Cookbooks
 --------------------
-
-
-[[top](#general)]
-
-8\. Cookbooks
---------------------
-
+In this wiki you can find various cookbooks. Each cookbook explain specific tips how you can querying data in their area.
 
 [[top](#general)]
