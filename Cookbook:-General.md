@@ -58,7 +58,7 @@ Derived tables behave similarly to materialized views. That means, separate tabl
 
 3.2\. Extracted tables
 --------------------
-Metadb creates an own database which contains the data from the FOLIO database. To get the data, Metadb use the Kafka messaging system. After Metadb received the data, a transformation process begin and creates different kind of "extracted tables".
+Metadb creates an own database which contains the data from the FOLIO database. To get the data, Metadb use the Kafka messaging system. After Metadb received the data, a transformation process begin and creates different kind of "extracted tables". However, the respective tables only exist in Metadb if data is also available for them.
 
 
 [[top](#general)]
