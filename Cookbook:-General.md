@@ -184,6 +184,24 @@ FROM
 
 Using the functions of Postgres, the data can be extracted. It is also possible to nest the functions within each other.
 
+You can also use a CROSS JOIN.
+
+Example:
+```
+SELECT
+    inst.id AS instance_id,
+    jsonb_extract_path_text(inst.jsonb, 'hrid') AS instance_hrid,
+    jsonb_extract_path_text(ident.jsonb, 'identifierTypeId')::uuid AS identifier_type_id,
+    idtype.name AS identifier_type_name,
+    jsonb_extract_path_text(ident.jsonb, 'value') AS identifier,
+    ident.ordinality AS identifier_ordinality
+FROM
+    folio_inventory.instance AS inst
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(inst.jsonb, 'identifiers')) WITH ORDINALITY AS ident (jsonb)
+    LEFT JOIN folio_inventory.identifier_type__t AS idtype ON jsonb_extract_path_text(ident.jsonb, 'identifierTypeId')::uuid = idtype.id
+```
+
+
 [[top](#general)]
 
 5\. Using the extracted tables in Metadb
