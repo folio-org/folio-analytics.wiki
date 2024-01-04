@@ -14,7 +14,7 @@ In this cookbook you will find general introductions to how to query data from M
         - [3.2.3\. Main transformed tables](#323-main-transformed-tables)
         - [3.2.4\. Current transformed tables](#324-current-transformed-tables)
 - [4\. Extract data from JSON objects](#4-extract-data-from-json-objects)
-- [5\. Using the extracted tables in Metadb](#5-using-the-extracted-tables-in-metadb)
+- [5\. Using the extracted transformed tables in Metadb](#5-using-the-extracted-transformed-tables-in-metadb)
 - [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
 - [7\. Sample queries](#7-sample-queries)
 - [8\. Cookbooks](#8-cookbooks)
@@ -208,7 +208,7 @@ FROM
 
 [[top](#general)]
 
-5\. Using the extracted tables in Metadb
+5\. Using the extracted transformed tables in Metadb
 --------------------
 Extracted tables contain the data from the FOLIO database in a relationally form. That means, you can querying the data in a usual way without functions.
 
