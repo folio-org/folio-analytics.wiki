@@ -206,7 +206,30 @@ FROM
 
 5\. Using the extracted tables in Metadb
 --------------------
+Extracted tables contain the data from the FOLIO database in a relationally form. That means, you can querying the data in a usual way without functions.
 
+Example:
+```
+SELECT
+    id,
+    total,
+    account_number,
+    adjustments_total,
+    quantity,
+    invoice_id,
+    invoice_line_number,
+    sub_total,
+    invoice_line_status,
+    po_line_id,
+    description,
+    release_encumbrance,
+    subscription_start,
+    subscription_end
+FROM 
+    folio_invoice.invoice_lines__t
+```
+
+Please note the different types of extracted tables.
 
 [[top](#general)]
 
