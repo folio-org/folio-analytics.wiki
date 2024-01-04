@@ -210,7 +210,7 @@ FROM
 
 5\. Using the extracted transformed tables in Metadb
 --------------------
-Extracted tables contain the data from the FOLIO database in a relationally form. That means, you can querying the data in a usual way without functions.
+Extracted transformed tables contain the data from the FOLIO database in a relationally form. That means, you can querying the data in a usual way without functions.
 
 Example:
 ```
