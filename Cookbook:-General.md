@@ -238,6 +238,171 @@ Please note the different types of extracted tables.
 
 6\. Using CTE to prepare data to use them in queries
 --------------------
+Typically you do not need CTE to query data. However, sometimes it may be necessary to use this technique. An example would be if you wanted to extract UUIDs from an array of a JSON object and use them in the WHERE clause to link to other tables. These UUIDs must be extracted beforehand because you cannot compare data sets with individual values ​​in the WHERE clause.
+
+Example:
+```
+/*
+ * CTE Start
+ */
+WITH invoice_lines_fund_distribution AS (
+    SELECT 
+        invoice_lines.id AS invoice_line_id,
+        jsonb_extract_path_text(invoice_lines.jsonb, 'total')::numeric(19,4) AS invoice_line_total,
+        jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'fundId')::uuid AS invoice_line_fund_id,
+        jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'value')::numeric(19,4) AS invoice_line_distribution_value,
+        jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'distributionType') AS invoice_line_distribution_type,
+        jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'expenseClassId') :: UUID AS invoice_line_distribution_expense_class_id
+    FROM 
+        folio_invoice.invoice_lines
+),
+invoice_vendors AS (
+    SELECT
+        invoices__t.id AS invoice_id,
+        organizations__t.name AS invoice_vendor_name
+    FROM 
+        folio_invoice.invoices__t
+        INNER JOIN folio_organizations.organizations__t ON organizations__t.id = invoices__t.vendor_id 
+),
+finance AS (
+    SELECT
+        fiscal_year__t.id AS fiscal_year_id,
+        fiscal_year__t.code AS fiscal_year,
+        ledger__t.id AS ledger_id,
+        ledger__t.name AS ledger_name,
+        budget__t.id AS budget_id,
+        budget__t.name AS budget_name,
+        fund__t.id AS fund_id,
+        fund__t.code AS fund_code
+    FROM            
+        folio_finance.fiscal_year__t
+        LEFT JOIN folio_finance.budget__t ON budget__t.fiscal_year_id = fiscal_year__t.id
+        LEFT JOIN folio_finance.fund__t ON fund__t.id = budget__t.fund_id
+        LEFT JOIN folio_finance.ledger__t ON ledger__t.id = fund__t.ledger_id
+),
+transactions AS (
+    SELECT
+        transaction__t.id AS transaction_id,
+        transaction__t.from_fund_id AS from_fund_id,
+        transaction__t.amount AS transaction_amount,
+        transaction__t.currency AS transaction_currency,
+        transaction__t.fiscal_year_id,
+        transaction__t.source_invoice_line_id AS source_invoice_line_id,
+        transaction__t.expense_class_id AS transaction_expense_class_id,
+        expense_class__t.code AS expense_class_code,
+        expense_class__t.name AS expense_class_name,
+        expense_class__t.external_account_number_ext
+    FROM
+        folio_finance.transaction__t
+        LEFT JOIN folio_finance.expense_class__t ON expense_class__t.id = transaction__t.expense_class_id
+)
+/*
+ * CTE End
+ */
+/*
+ * Primary Query
+ */
+SELECT
+    invoices__t.id AS invoice_id,
+    invoices__t.status AS invoice_status,
+    invoices__t.folio_invoice_no AS folio_invoice_number,
+    invoices__t.vendor_id,
+    invoice_vendors.invoice_vendor_name AS vendor_name,
+    invoices__t.vendor_invoice_no AS vendor_invoice_number,
+    invoices__t.invoice_date,
+    invoice_lines__t.id AS invoice_line_id,
+    invoice_lines__t.total AS invoice_line_total,
+    invoices__t.currency AS invoice_currency,
+    invoice_lines_fund_distribution.invoice_line_distribution_value,
+    invoice_lines_fund_distribution.invoice_line_distribution_type,
+    invoice_lines_fund_distribution.invoice_line_fund_id,
+    inv_line_fund.code AS invoice_line_fund_code,
+    inv_line_expense_class.id AS invoice_line_expense_class_id,
+    inv_line_expense_class.code AS invoice_line_expense_class_code,
+    inv_line_expense_class.name AS invoice_line_expense_class_name,
+    inv_line_expense_class.external_account_number_ext,
+    invoices__t.exchange_rate,
+    transactions.transaction_id,
+    transactions.transaction_amount,
+    transactions.transaction_currency,
+    finance.fund_id AS transaction_fund_id,
+    finance.fund_code AS transaction_fund_code,
+    finance.fiscal_year_id,
+    finance.fiscal_year,
+    finance.ledger_id,
+    finance.ledger_name,
+    finance.budget_id,
+    finance.budget_name,        
+    transactions.transaction_expense_class_id,
+    transactions.expense_class_code AS transactions_expense_class_code,
+    transactions.expense_class_name AS transactions_expense_class_name,
+    transactions.external_account_number_ext AS transactions_external_account_number_ext
+FROM
+    folio_invoice.invoices__t
+    LEFT JOIN folio_invoice.invoice_lines__t ON invoice_lines__t.invoice_id = invoices__t.id
+    LEFT JOIN invoice_lines_fund_distribution ON invoice_lines_fund_distribution.invoice_line_id = invoice_lines__t.id
+    LEFT JOIN folio_finance.expense_class__t AS inv_line_expense_class ON inv_line_expense_class.id = invoice_lines_fund_distribution.invoice_line_distribution_expense_class_id
+    LEFT JOIN folio_finance.fund__t AS inv_line_fund ON inv_line_fund.id = invoice_lines_fund_distribution.invoice_line_fund_id
+    LEFT JOIN invoice_vendors ON invoice_vendors.invoice_id = invoices__t.id    
+    LEFT JOIN transactions ON transactions.source_invoice_line_id = invoice_lines__t.id
+        AND transactions.from_fund_id = invoice_lines_fund_distribution.invoice_line_fund_id
+    LEFT JOIN finance ON finance.fund_id = transactions.from_fund_id
+        AND finance.fiscal_year_id = transactions.fiscal_year_id
+WHERE 
+    invoice_lines_fund_distribution.invoice_line_distribution_expense_class_id IS NULL
+UNION 
+SELECT
+    invoices__t.id AS invoice_id,
+    invoices__t.status AS invoice_status,
+    invoices__t.folio_invoice_no AS folio_invoice_number,
+    invoices__t.vendor_id,
+    invoice_vendors.invoice_vendor_name AS vendor_name,
+    invoices__t.vendor_invoice_no AS vendor_invoice_number,
+    invoices__t.invoice_date,
+    invoice_lines__t.id AS invoice_line_id,
+    invoice_lines__t.total AS invoice_line_total,
+    invoices__t.currency AS invoice_currency,
+    invoice_lines_fund_distribution.invoice_line_distribution_value,
+    invoice_lines_fund_distribution.invoice_line_distribution_type,
+    invoice_lines_fund_distribution.invoice_line_fund_id,
+    inv_line_fund.code AS invoice_line_fund_code,
+    inv_line_expense_class.id AS invoice_line_expense_class_id,
+    inv_line_expense_class.code AS invoice_line_expense_class_code,
+    inv_line_expense_class.name AS invoice_line_expense_class_name,
+    inv_line_expense_class.external_account_number_ext,
+    invoices__t.exchange_rate,
+    transactions.transaction_id,
+    transactions.transaction_amount,
+    transactions.transaction_currency,
+    finance.fund_id AS transaction_fund_id,
+    finance.fund_code AS transaction_fund_code,
+    finance.fiscal_year_id,
+    finance.fiscal_year,
+    finance.ledger_id,
+    finance.ledger_name,
+    finance.budget_id,
+    finance.budget_name,
+    transactions.transaction_expense_class_id,
+    transactions.expense_class_code AS transactions_expense_class_code,
+    transactions.expense_class_name AS transactions_expense_class_name,
+    transactions.external_account_number_ext AS transactions_external_account_number_ext
+FROM
+    folio_invoice.invoices__t
+    LEFT JOIN folio_invoice.invoice_lines__t ON invoice_lines__t.invoice_id = invoices__t.id
+    LEFT JOIN invoice_lines_fund_distribution ON invoice_lines_fund_distribution.invoice_line_id = invoice_lines__t.id
+    LEFT JOIN folio_finance.expense_class__t AS inv_line_expense_class ON inv_line_expense_class.id = invoice_lines_fund_distribution.invoice_line_distribution_expense_class_id
+    LEFT JOIN folio_finance.fund__t AS inv_line_fund ON inv_line_fund.id = invoice_lines_fund_distribution.invoice_line_fund_id
+    LEFT JOIN invoice_vendors ON invoice_vendors.invoice_id = invoices__t.id    
+    LEFT JOIN transactions ON transactions.source_invoice_line_id = invoice_lines__t.id
+        AND transactions.from_fund_id = invoice_lines_fund_distribution.invoice_line_fund_id
+        AND transactions.transaction_expense_class_id = invoice_lines_fund_distribution.invoice_line_distribution_expense_class_id
+    LEFT JOIN finance ON finance.fund_id = transactions.from_fund_id
+        AND finance.fiscal_year_id = transactions.fiscal_year_id
+WHERE 
+    invoice_lines_fund_distribution.invoice_line_distribution_expense_class_id IS NOT NULL
+```
+
+As you can see, the CTEs are also used here so that the data from the respective CTE can be used multiple times.
 
 
 [[top](#general)]
