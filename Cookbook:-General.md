@@ -13,11 +13,11 @@ In this cookbook you will find general introductions to how to query data from M
         - [3.2.2\. Current tables](#322-current-tables)
         - [3.2.3\. Main transformed tables](#323-main-transformed-tables)
         - [3.2.4\. Current transformed tables](#324-current-transformed-tables)
-- [4\. Extract data from JSON objects](#5-extract-data-from-json-objects)
-- [5\. Using the extracted tables in Metadb](#6-using-the-extracted-tables-in-metadb)
-- [6\. Using CTE to prepare data to use them in queries](#7-using-cte-to-prepare-data-to-use-them-in-queries)
-- [7\. Sample queries](#8-sample-queries)
-- [8\. Cookbooks](#9-cookbooks)
+- [4\. Extract data from JSON objects](#4-extract-data-from-json-objects)
+- [5\. Using the extracted tables in Metadb](#5-using-the-extracted-tables-in-metadb)
+- [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
+- [7\. Sample queries](#7-sample-queries)
+- [8\. Cookbooks](#8-cookbooks)
 
 1\. FOLIO system layers
 --------------------
@@ -105,7 +105,84 @@ These are like the main transformed tables, but only contain the current data re
 
 4\. Extract data from JSON objects
 --------------------
+Sometimes it is necessary to extract data from a JSON object. JSON objects can be nested simple or complex. A good practice to extract the data via SQL is to use the predefined functions of Postgres. There is also the option to use arrow notation, but this can easily get confusing.
 
+Example of a JSON object:
+
+```
+{
+  "id": "84cfc15b-942d-4028-bf26-e5075dbbbf0a",
+  "total": 100.0,
+  "metadata": {
+    "createdDate": "2023-05-09T08:38:32.555Z",
+    "updatedDate": "2023-05-10T06:11:48.297Z",
+    "createdByUserId": "67adb68e-232f-4cdf-8bce-faf09093071a",
+    "updatedByUserId": "67adb68e-232f-4cdf-8bce-faf09093071a"
+  },
+  "poLineId": "86921b61-51fd-4d71-af41-b4fd9365bef5",
+  "quantity": 2,
+  "subTotal": 100.0,
+  "invoiceId": "14bb8978-a386-4cb3-9e6d-b15ef41b4ce4",
+  "adjustments": [],
+  "description": "Expense_Class_Id",
+  "accountNumber": "111",
+  "adjustmentsTotal": 0.0,
+  "referenceNumbers": [],
+  "fundDistributions": [
+    {
+      "code": "med_textbook_2022",
+      "value": 50.0,
+      "fundId": "8a66888e-06d3-4fa0-a3b7-cc7287905b54",
+      "expenseClassId": "1bcc3247-99bf-4dca-9b0f-7bc51a2998c2",
+      "distributionType": "percentage"
+    },
+    {
+      "code": "med_textbook_2022",
+      "value": 50.0,
+      "fundId": "8a66888e-06d3-4fa0-a3b7-cc7287905b54",
+      "expenseClassId": "5b5ebe3a-cf8b-4f16-a880-46873ef21388",
+      "distributionType": "percentage"
+    }
+  ],
+  "invoiceLineNumber": "1",
+  "invoiceLineStatus": "Approved",
+  "releaseEncumbrance": true
+}
+```
+
+As you can see, this example contains multiple levels in the JSON object. Let's look at some examples of extraction.
+
+First level:
+
+```
+SELECT 
+    jsonb_extract_path_text(invoice_lines.jsonb, 'poLineId') :: uuid AS poline_id 
+FROM 
+    folio_invoice.invoice_lines
+```
+
+Secound level:
+```
+SELECT 
+    jsonb_extract_path_text(invoice_lines.jsonb, 'metadata', 'createdDate') :: timestamptz AS metadata__created_date 
+FROM 
+    folio_invoice.invoice_lines
+```
+
+Arrays:
+```
+SELECT 
+    invoice_lines.id AS invoice_line_id,
+    jsonb_extract_path_text(invoice_lines.jsonb, 'total')::numeric(19,4) AS invoice_line_total,
+    jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'fundId')::uuid AS invoice_line_fund_id,
+    jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'value')::numeric(19,4) AS invoice_line_distribution_value,
+    jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'distributionType') AS invoice_line_distribution_type,
+    jsonb_extract_path_text(jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')), 'expenseClassId') :: UUID AS invoice_line_distribution_expense_class_id
+FROM 
+    folio_invoice.invoice_lines
+```
+
+Using the functions of Postgres, the data can be extracted. It is also possible to nest the functions within each other.
 
 [[top](#general)]
 
