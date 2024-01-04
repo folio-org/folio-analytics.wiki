@@ -5,8 +5,8 @@ In this cookbook you will find general introductions to how to query data from M
 ## Table of Contents
 
 - [1\. FOLIO system layers](#1-folio-system-layers)
-- [2\. What is Metadb?](#3-what-is-metadb)
-- [3\. Types of tables in the database from Metadb](#4-types-of-tables-in-metadb)
+- [2\. What is Metadb?](#2-what-is-metadb)
+- [3\. Types of tables in the database from Metadb](#3-types-of-tables-in-the-database-from-metadb)
     - [3.1\. Derived tables](#31-derived-tables)
     - [3.2\. Extracted tables](#32-extracted-tables)
         - [3.2.1\. Main tables](#321-main-tables)
@@ -46,6 +46,7 @@ Documentation: https://metadb.dev/doc/
 
 3\. Types of tables in the database from Metadb
 --------------------
+Please note that detailed documentation can be found on https://metadb.dev/doc/.
 
 3.1\. Derived tables
 --------------------
