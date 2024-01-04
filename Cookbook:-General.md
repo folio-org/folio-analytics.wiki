@@ -184,6 +184,7 @@ SELECT
 FROM 
     folio_invoice.invoice_lines
 ```
+Arrays usually occur where a field in the input masks in FOLIO can be duplicated with a click in order to enter multiple values. As an example, the addresses for a user.
 
 Using the functions of Postgres, the data can be extracted. It is also possible to nest the functions within each other.
 
