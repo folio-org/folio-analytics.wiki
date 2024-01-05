@@ -239,7 +239,9 @@ Please note the different types of extracted tables.
 
 6\. Using CTE to prepare data to use them in queries
 --------------------
-Typically you do not need CTE to query data. However, sometimes it may be necessary to use this technique. An example would be if you wanted to extract UUIDs from an array of a JSON object and use them in the WHERE clause to link to other tables. These UUIDs must be extracted beforehand because you cannot compare data sets with individual values ​​in the WHERE clause.
+CTEs are Common Table Expressions, which are temporary result sets used within a query.
+
+Typically you do not need CTE to query data in Metadb. However, sometimes it may be necessary to use this technique. An example would be if you wanted to extract UUIDs from an array of a JSON object and use them in the WHERE clause to link to other tables. These UUIDs must be extracted beforehand because you cannot compare data sets with individual values ​​in the WHERE clause.
 
 Example:
 ```
