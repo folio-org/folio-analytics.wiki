@@ -2,6 +2,8 @@
 
 In this cookbook you will find general introductions to how to query data from Metadb using SQL.
 
+In the wiki of folio-analytics you can find various cookbooks. Each cookbook explain specific tips how you can querying data in their area.
+
 ## Table of Contents
 
 - [1\. FOLIO system layers](#1-folio-system-layers)
@@ -16,7 +18,6 @@ In this cookbook you will find general introductions to how to query data from M
 - [4\. Extract data from JSON objects](#4-extract-data-from-json-objects)
 - [5\. Using the extracted transformed tables in Metadb](#5-using-the-extracted-transformed-tables-in-metadb)
 - [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
-- [7\. Cookbooks](#7-cookbooks)
 
 1\. FOLIO system layers
 --------------------
@@ -407,11 +408,5 @@ WHERE
 
 As you can see, the CTEs are also used here so that the data from the respective CTE can be used multiple times.
 
-
-[[top](#general)]
-
-7\. Cookbooks
---------------------
-In this wiki you can find various cookbooks. Each cookbook explain specific tips how you can querying data in their area.
 
 [[top](#general)]
