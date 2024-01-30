@@ -417,7 +417,7 @@ As you can see, the CTEs are also used here so that the data from the respective
 A `NULL` should not be confused with a value of `0`. A `NULL` indicates a lack of a value, which is not the same thing as a zero value. 
 For example, consider the question "How many books does Adam own?" The answer may be `0` (we know that he owns none) or `NULL` (we do not know how many he owns). Source: [https://en.wikipedia.org/wiki/Null_(SQL)](https://en.wikipedia.org/wiki/Null_(SQL))
 
-For calculations or comparisons, it may be necessary to assign a default value to NULL values. Postgres offers the predefined function `COALESCE()` for this. The function takes two arguments: 1. The value that needs to be checked if it is `NULL` and 2. The `value that should replace the NULL value`.
+For calculations or comparisons, it may be necessary to assign a default value to NULL values. Postgres offers the predefined function `COALESCE()` for this. The function takes two arguments: 1. The `value that needs to be checked if it is NULL` and 2. The `value that should replace the NULL value`.
 
 Example:
 ```
