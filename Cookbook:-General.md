@@ -18,6 +18,7 @@ In the wiki of folio-analytics you can find various cookbooks. Each cookbook exp
 - [4\. Extract data from JSON objects](#4-extract-data-from-json-objects)
 - [5\. Using the extracted transformed tables in Metadb](#5-using-the-extracted-transformed-tables-in-metadb)
 - [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
+- [7\. 0 vs NULL](#7-0-vs-null)
 
 1\. FOLIO system layers
 --------------------
@@ -408,5 +409,27 @@ WHERE
 
 As you can see, the CTEs are also used here so that the data from the respective CTE can be used multiple times.
 
+
+[[top](#general)]
+
+7\. 0 vs NULL
+--------------------
+A `NULL` should not be confused with a value of `0`. A `NULL` indicates a lack of a value, which is not the same thing as a zero value. 
+For example, consider the question "How many books does Adam own?" The answer may be `0` (we know that he owns none) or `NULL` (we do not know how many he owns). Source: [https://en.wikipedia.org/wiki/Null_(SQL)](https://en.wikipedia.org/wiki/Null_(SQL))
+
+For calculations or comparisons, it may be necessary to assign a default value to NULL values. Postgres offers the predefined function `COALESCE()` for this. The function takes two arguments: 1. The value that needs to be checked if it is `NULL` and 2. The `value that should replace the NULL value`.
+
+Example:
+```
+SELECT 
+    jsonb_extract_path_text(loan.jsonb, 'itemId') :: UUID AS item_id,
+    COALESCE(COUNT(id), 0) AS loans
+FROM 
+    folio_circulation.loan
+GROUP BY 
+    item_id
+```
+
+In this example, we replace NULL values ​​with 0 in the column loans. If an item has never been borrowed, it is assigned the value 0. Otherwise there would be a NULL value there. This is not good if NULL values ​​occur during calculations and comparisons.
 
 [[top](#general)]
