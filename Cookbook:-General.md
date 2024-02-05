@@ -19,6 +19,8 @@ In the wiki of folio-analytics you can find various cookbooks. Each cookbook exp
 - [5\. Using the extracted transformed tables in Metadb](#5-using-the-extracted-transformed-tables-in-metadb)
 - [6\. Using CTE to prepare data to use them in queries](#6-using-cte-to-prepare-data-to-use-them-in-queries)
 - [7\. 0 vs NULL](#7-0-vs-null)
+- [8\. Non-Roman character](#8-non-roman-character)
+    - [8.1\. Search and replace symbols](#81-search-and-replace-symbols)
 
 1\. FOLIO system layers
 --------------------
@@ -431,5 +433,78 @@ GROUP BY
 ```
 
 In this example, we replace NULL values ​​with 0 in the column loans. If an item has never been borrowed, it is assigned the value 0. Otherwise there would be a NULL value there. This is not good if NULL values ​​occur during calculations and comparisons.
+
+[[top](#general)]
+
+
+8\. Non-Roman character
+--------------------
+Most databases nowadays store data in UTF format. In this case you can use these symbols directly in your query. 
+
+Example:
+```
+SELECT 
+    sa_name AS 中國條約
+FROM 
+    folio_agreements.subscription_agreement sa 
+WHERE 
+    sa_name = '中國條約'
+```
+In order to be able to save this query, the file must be saved in UTF format, otherwise the symbols will not be encoded correctly.
+
+
+[[top](#general)]
+
+8.1\. Search and replace symbols
+--------------------
+You can also search and replace symbols. The trick is to convert the symbols into a uniform system and thus enable the basis for a better quering. Here it is advisable to convert the symbols into a HEX value. Each symbol has a HEX value. PSQL offers functions for this. PSQL offers the simplest option with the data type bytea. 
+
+Example:
+```
+sa_name::bytea
+```
+
+If you look at attribute value in DBeaver you will get the view in a hexviewer.
+
+Sample output:
+```
+E4 B8 AD E5 9C 8B E6 A2 9D E7 B4 84 20 5B 53 74 65 66 61 6E 5D
+```
+
+Search symbols
+--------------------
+Example:
+
+Find all agreements that have non-Roman characters in their names
+
+```
+SELECT 
+    * 
+FROM 
+(
+SELECT 
+    sa_name, 
+    /*
+     * 1. delete all latin script symbols with the functions translate() and replace()
+     * 2. look at the HEX value at the beginning. If they start with a letter, then you have a title with non-latin symbols
+     */
+    length(REPLACE(REPLACE(REPLACE(regexp_matches(encode(REPLACE(TRANSLATE(sa_name, 'abcdefghijklmnopqrstuvwxyzäöü+()- ,#+[]ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß', '@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@'), '@', '')::bytea, 'hex'), '[a-f]*')::varchar, '{', ''), '}', ''), '"', '')) AS len
+FROM 
+    folio_agreements.subscription_agreement sa
+) AS t
+WHERE 
+    t.len > 0
+```
+
+Replace symbols
+--------------------
+Example:
+
+Replace the space with another symbol. Space = 20 , the other symbol = E4B8AD (Tables: https://www.utf8-chartable.de/unicode-utf8-table.pl)
+
+```
+convert_from(decode(encode(concat('\x', replace(encode('A B', 'hex'), '20', 'E4B8AD'))::bytea, 'escape'), 'escape'), 'UTF-8')::varchar
+```
+
 
 [[top](#general)]
