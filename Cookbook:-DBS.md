@@ -489,12 +489,14 @@ Example:
 ```
 WITH parameters AS (
     SELECT 
-        'APC' :: VARCHAR AS expense_class_name,
+        '' :: VARCHAR AS expense_class_name,
         '' :: VARCHAR AS expense_class_code,
         '' :: VARCHAR AS fund_name,
         '' :: VARCHAR AS budget_name,        
         '' :: VARCHAR AS ledger_name,
-        '' :: VARCHAR AS fiscal_year_name
+        '' :: VARCHAR AS fiscal_year_name,
+        '' :: VARCHAR AS vendor_code,
+        '' :: VARCHAR AS vendor_name
 ),
 finance_funds AS (
     SELECT
@@ -547,33 +549,92 @@ transactions AS (
         OR jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Payment'
         OR jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Credit'
     )
+),
+invoice_lines__fund_distributions AS (
+    SELECT 
+        invoice_lines.id,
+        jsonb_extract_path_text(fundDistributions.jsonb, 'code') AS code,
+        jsonb_extract_path_text(fundDistributions.jsonb, 'value') :: NUMERIC(19,2) AS value,
+        jsonb_extract_path_text(fundDistributions.jsonb, 'fundId') :: UUID AS fund_id,
+        jsonb_extract_path_text(fundDistributions.jsonb, 'expenseClassId') :: UUID AS expense_class_id,
+        jsonb_extract_path_text(fundDistributions.jsonb, 'distributionType') AS distribution_type
+    FROM 
+        folio_invoice.invoice_lines
+        CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')) WITH ORDINALITY AS fundDistributions (jsonb)
+),
+all_transactions AS (
+    SELECT
+        *
+    FROM
+        transactions
+        LEFT JOIN finance_funds                      ON finance_funds.fund_id                              = transactions.transaction_fund_id
+                                                    AND finance_funds.fiscal_year_id                       = transactions.fiscal_year_id             
+        LEFT JOIN invoice_lines__fund_distributions  ON invoice_lines__fund_distributions.id               = transactions.source_invoice_line_id
+                                                    AND invoice_lines__fund_distributions.expense_class_id = transactions.transaction_expense_class_id
+        LEFT JOIN folio_invoice.invoices             ON invoices.id                                        = invoice_lines__fund_distributions.id
+        LEFT JOIN folio_organizations.organizations  ON organizations.id                                   = jsonb_extract_path_text(invoices.jsonb, 'vendorId')::uuid 
+    WHERE
+        invoice_lines__fund_distributions.expense_class_id IS NOT NULL 
+        AND 
+        ((finance_funds.fiscal_year = (SELECT fiscal_year_name FROM parameters)) OR ((SELECT fiscal_year_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.ledger_code = (SELECT ledger_name FROM parameters)) OR ((SELECT ledger_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.budget_name = (SELECT budget_name FROM parameters)) OR ((SELECT budget_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.fund_code = (SELECT fund_name FROM parameters)) OR ((SELECT fund_name FROM parameters) = ''))
+        AND 
+        ((transactions.transaction_expense_class_name = (SELECT expense_class_name FROM parameters)) OR ((SELECT expense_class_name FROM parameters) = ''))
+        AND 
+        ((transactions.transaction_expense_class_code = (SELECT expense_class_code FROM parameters)) OR ((SELECT expense_class_code FROM parameters) = ''))
+        AND 
+        ((jsonb_extract_path_text(organizations.jsonb, 'code')  = (SELECT vendor_code FROM parameters)) OR ((SELECT vendor_code FROM parameters) = ''))
+        AND 
+        ((jsonb_extract_path_text(organizations.jsonb, 'name')  = (SELECT vendor_name FROM parameters)) OR ((SELECT vendor_name FROM parameters) = ''))
+    --
+    UNION 
+    --
+    SELECT
+        *
+    FROM
+        transactions
+        LEFT JOIN finance_funds                      ON finance_funds.fund_id                              = transactions.transaction_fund_id
+                                                    AND finance_funds.fiscal_year_id                       = transactions.fiscal_year_id             
+        LEFT JOIN invoice_lines__fund_distributions  ON invoice_lines__fund_distributions.id               = transactions.source_invoice_line_id
+                                                    AND invoice_lines__fund_distributions.expense_class_id = transactions.transaction_expense_class_id
+        LEFT JOIN folio_invoice.invoices             ON invoices.id                                        = invoice_lines__fund_distributions.id
+        LEFT JOIN folio_organizations.organizations  ON organizations.id                                   = jsonb_extract_path_text(invoices.jsonb, 'vendorId')::uuid 
+    WHERE
+        invoice_lines__fund_distributions.expense_class_id IS NULL 
+        AND 
+        ((finance_funds.fiscal_year = (SELECT fiscal_year_name FROM parameters)) OR ((SELECT fiscal_year_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.ledger_code = (SELECT ledger_name FROM parameters)) OR ((SELECT ledger_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.budget_name = (SELECT budget_name FROM parameters)) OR ((SELECT budget_name FROM parameters) = ''))
+        AND 
+        ((finance_funds.fund_code = (SELECT fund_name FROM parameters)) OR ((SELECT fund_name FROM parameters) = ''))
+        AND 
+        ((transactions.transaction_expense_class_name = (SELECT expense_class_name FROM parameters)) OR ((SELECT expense_class_name FROM parameters) = ''))
+        AND 
+        ((transactions.transaction_expense_class_code = (SELECT expense_class_code FROM parameters)) OR ((SELECT expense_class_code FROM parameters) = ''))
+        AND 
+        ((jsonb_extract_path_text(organizations.jsonb, 'code')  = (SELECT vendor_code FROM parameters)) OR ((SELECT vendor_code FROM parameters) = ''))
+        AND 
+        ((jsonb_extract_path_text(organizations.jsonb, 'name')  = (SELECT vendor_name FROM parameters)) OR ((SELECT vendor_name FROM parameters) = ''))
 )
 SELECT
-    SUM(transactions.transaction_amount) AS expenses,
-    transactions.transaction_currency AS currency,
-    COUNT(transactions.transaction_id) AS count_transactions,
-    finance_funds.fiscal_year
-FROM
-    transactions
-    LEFT JOIN finance_funds ON finance_funds.fund_id = transactions.transaction_fund_id
-        AND finance_funds.fiscal_year_id = transactions.fiscal_year_id              
-WHERE
-    ((finance_funds.fiscal_year = (SELECT fiscal_year_name FROM parameters)) OR ((SELECT fiscal_year_name FROM parameters) = ''))
-    AND 
-    ((finance_funds.ledger_code = (SELECT ledger_name FROM parameters)) OR ((SELECT ledger_name FROM parameters) = ''))
-    AND 
-    ((finance_funds.budget_name = (SELECT budget_name FROM parameters)) OR ((SELECT budget_name FROM parameters) = ''))
-    AND 
-    ((finance_funds.fund_code = (SELECT fund_name FROM parameters)) OR ((SELECT fund_name FROM parameters) = ''))
-    AND 
-    ((transactions.transaction_expense_class_name = (SELECT expense_class_name FROM parameters)) OR ((SELECT expense_class_name FROM parameters) = ''))
-    AND 
-    ((transactions.transaction_expense_class_code = (SELECT expense_class_code FROM parameters)) OR ((SELECT expense_class_code FROM parameters) = ''))
+    SUM(all_transactions.transaction_amount) AS expenses,
+    all_transactions.transaction_currency AS currency,
+    COUNT(all_transactions.transaction_id) AS count_transactions,
+    all_transactions.fiscal_year
+FROM 
+    all_transactions
 GROUP BY 
-    transactions.transaction_currency,
-    finance_funds.fiscal_year
+    currency,
+    fiscal_year
 ORDER BY 
-    finance_funds.fiscal_year DESC
+    fiscal_year DESC
 ```
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
