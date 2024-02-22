@@ -489,7 +489,7 @@ Example:
 ```
 WITH parameters AS (
     SELECT 
-        '' :: VARCHAR AS expense_class_name,
+        'APC' :: VARCHAR AS expense_class_name,
         '' :: VARCHAR AS expense_class_code,
         '' :: VARCHAR AS fund_name,
         '' :: VARCHAR AS budget_name,        
