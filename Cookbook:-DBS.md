@@ -487,7 +487,93 @@ Another advantage is that the transactions are in the system currency. This mean
 
 Example:
 ```
-
+WITH parameters AS (
+    SELECT 
+        'APC' :: VARCHAR AS expense_class_name,
+        '' :: VARCHAR AS expense_class_code,
+        '' :: VARCHAR AS fund_name,
+        '' :: VARCHAR AS budget_name,        
+        '' :: VARCHAR AS ledger_name,
+        '' :: VARCHAR AS fiscal_year_name
+),
+finance_funds AS (
+    SELECT
+        fiscal_year.id AS fiscal_year_id,
+        jsonb_extract_path_text(fiscal_year.jsonb, 'code') AS fiscal_year,
+        jsonb_extract_path_text(budget.jsonb, 'name') AS budget_name,
+        fund.id AS fund_id,
+        jsonb_extract_path_text(fund.jsonb, 'code') AS fund_code,
+        ledger.id AS ledger_id,
+        jsonb_extract_path_text(ledger.jsonb, 'code') AS ledger_code
+    FROM
+        folio_finance.fiscal_year
+        LEFT JOIN folio_finance.budget    ON budget.fiscalyearid = fiscal_year.id
+        LEFT JOIN folio_finance.fund      ON fund.id             = budget.fundid
+        LEFT JOIN folio_finance.fund_type ON fund_type.id        = fund.fundtypeid
+        LEFT JOIN folio_finance.ledger    ON ledger.id           = fund.ledgerid
+),
+transactions AS (
+    SELECT 
+        transaction.id AS transaction_id,
+        CASE 
+            WHEN jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Credit'
+                THEN 
+                    jsonb_extract_path_text(transaction.jsonb, 'amount') :: NUMERIC(19,2) * -1
+                ELSE 
+                    jsonb_extract_path_text(transaction.jsonb, 'amount') :: NUMERIC(19,2)
+        END AS transaction_amount,
+        jsonb_extract_path_text(transaction.jsonb, 'currency') AS transaction_currency,
+        jsonb_extract_path_text(transaction.jsonb, 'sourceInvoiceId')::UUID AS source_invoice_id,
+        jsonb_extract_path_text(transaction.jsonb, 'sourceInvoiceLineId')::UUID AS source_invoice_line_id,
+        jsonb_extract_path_text(transaction.jsonb, 'fromFundId')::UUID as from_fund_id,
+        jsonb_extract_path_text(transaction.jsonb, 'fiscalYearId')::UUID AS fiscal_year_id,
+        jsonb_extract_path_text(transaction.jsonb, 'transactionType') AS transaction_type,
+        transaction.expenseclassid AS transaction_expense_class_id,
+        jsonb_extract_path_text(expense_class.jsonb, 'name') AS transaction_expense_class_name,
+        jsonb_extract_path_text(expense_class.jsonb, 'code') AS transaction_expense_class_code,
+        CASE
+            WHEN jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Credit'
+                THEN 
+                    transaction.tofundid
+                ELSE
+                    transaction.fromfundid
+        END AS transaction_fund_id
+    FROM 
+        folio_finance.transaction
+        LEFT JOIN folio_finance.expense_class ON expense_class.id = transaction.expenseclassid
+    WHERE 
+    (
+           jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Pending payment'
+        OR jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Payment'
+        OR jsonb_extract_path_text(transaction.jsonb, 'transactionType') = 'Credit'
+    )
+)
+SELECT
+    SUM(transactions.transaction_amount) AS expenses,
+    transactions.transaction_currency AS currency,
+    COUNT(transactions.transaction_id) AS count_transactions,
+    finance_funds.fiscal_year
+FROM
+    transactions
+    LEFT JOIN finance_funds ON finance_funds.fund_id = transactions.transaction_fund_id
+        AND finance_funds.fiscal_year_id = transactions.fiscal_year_id              
+WHERE
+    ((finance_funds.fiscal_year = (SELECT fiscal_year_name FROM parameters)) OR ((SELECT fiscal_year_name FROM parameters) = ''))
+    AND 
+    ((finance_funds.ledger_code = (SELECT ledger_name FROM parameters)) OR ((SELECT ledger_name FROM parameters) = ''))
+    AND 
+    ((finance_funds.budget_name = (SELECT budget_name FROM parameters)) OR ((SELECT budget_name FROM parameters) = ''))
+    AND 
+    ((finance_funds.fund_code = (SELECT fund_name FROM parameters)) OR ((SELECT fund_name FROM parameters) = ''))
+    AND 
+    ((transactions.transaction_expense_class_name = (SELECT expense_class_name FROM parameters)) OR ((SELECT expense_class_name FROM parameters) = ''))
+    AND 
+    ((transactions.transaction_expense_class_code = (SELECT expense_class_code FROM parameters)) OR ((SELECT expense_class_code FROM parameters) = ''))
+GROUP BY 
+    transactions.transaction_currency,
+    finance_funds.fiscal_year
+ORDER BY 
+    finance_funds.fiscal_year DESC
 ```
 
 [[top](#dbs---deutsche-bibliotheksstatistik-german-library-statistics)]
