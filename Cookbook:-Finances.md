@@ -8,6 +8,7 @@
 - [2\. Querying financial data from the FOLIO App Finance](#2-querying-financial-data-from-the-folio-app-finance)
     - [2.1\. Querying funds by fiscal year](#21-querying-funds-by-fiscal-year)
     - [2.2\. Querying transactions and their linked invoices](#22-querying-transactions-and-their-linked-invoices)
+        - [2.2.1\. Transaction amounts for credits](#221-transaction-amounts-for-credits)
     - [2.3\. Querying transactions and their linked purchase orders](#23-querying-transactions-and-their-linked-purchase-orders)
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
     - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-invoice-line)
@@ -114,6 +115,50 @@ FROM
     folio_derived.finance_transaction_invoices
 ```
 In this example you can see that you only have to use the prepared sql statement from `finance_transaction_invoices.sql`. Here we selected only some attributes from this derived table.
+
+[[top](#finances)]
+
+
+2.2.1\. Transaction amounts for credits
+--------------------
+The transaction amounts for `credits` are always positive in the transaction table. If you want to use these for calculations, you must build a case distinction into your database query to get negative amounts. The following example shows how the calculation is carried out within the case distinction.
+
+In addition, it may be necessary to merge the fund IDs `from_fund_id` and `to_fund_id` into on column. Especially for credits, the fund ID is stored under `to_fund_id`. This allows you to better use the UUID for funds.
+
+Example:
+```
+SELECT
+    transaction__t.id AS transaction_id,
+    CASE WHEN transaction__t.transaction_type = 'Credit'
+        THEN 
+            transaction__t.to_fund_id
+        ELSE
+            transaction__t.from_fund_id
+    END AS effective_fund_id,
+    transaction__t.amount AS transaction_amount,
+    CASE WHEN transaction__t.transaction_type = 'Credit'
+        THEN 
+            transaction__t.amount :: NUMERIC(19,2) * -1
+        ELSE 
+            transaction__t.amount :: NUMERIC(19,2)
+    END AS effective_transaction_amount,
+    transaction__t.currency AS transaction_currency,
+    transaction__t.fiscal_year_id,
+    transaction__t.source_invoice_line_id AS source_invoice_line_id,
+    transaction__t.expense_class_id AS transaction_expense_class_id,
+    expense_class__t.code AS expense_class_code,
+    expense_class__t.name AS expense_class_name,
+    expense_class__t.external_account_number_ext
+FROM
+    folio_finance.transaction__t
+    LEFT JOIN folio_finance.expense_class__t ON expense_class__t.id = transaction__t.expense_class_id
+WHERE 
+    (
+           transaction__t.transaction_type = 'Pending payment'
+        OR transaction__t.transaction_type = 'Payment'
+        OR transaction__t.transaction_type = 'Credit'
+    )
+```
 
 [[top](#finances)]
 
