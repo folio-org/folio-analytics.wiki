@@ -268,5 +268,14 @@ GROUP BY
     groups__t.group
 ```
 
+Sample Output:
+
+|group_id|group_description|group_name|average_age_by_group|max_age_by_group|min_age_by_group|count_users|
+|---|---|---|---|---|---|---|
+|3684a786-6671-4268-8ed0-9db82ebca60b|Staff Member|staff|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|11|
+|503a81cd-6c26-400f-b620-14c08943697c|Faculty Member|faculty|124 years 2 mons|124 years 2 mons|124 years 2 mons|1|
+|bdc2b6d4-5ceb-4a12-ab46-249b9a68473e|Undergradate Student|undergrad|124 years 2 mons|124 years 2 mons|124 years 2 mons|1|
+|NULL|NULL|NULL|124 years 2 mons|124 years 2 mons|124 years 2 mons|5|
+
 
 [[top](#user-management)]
