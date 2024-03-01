@@ -240,4 +240,33 @@ Sample Output (a part of it):
 As you can see, age is calculated depending on group membership. Please note: In this example, NULL values ​​have been replaced. Usually the date of birth should be present.
 
 
+Example (without user data):
+
+```
+WITH user_date_of_birth AS (
+    SELECT 
+        users.id AS user_id,
+        AGE(COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date) AS date_of_birth
+    FROM 
+        folio_users.users
+)
+SELECT
+    users__t.patron_group :: UUID AS group_id,
+    groups__t.desc AS group_description,
+    groups__t.group AS group_name,
+    AVG(user_date_of_birth.date_of_birth) AS average_age_by_group,
+    MAX(user_date_of_birth.date_of_birth) AS max_age_by_group,
+    MIN(user_date_of_birth.date_of_birth) AS min_age_by_group,
+    COUNT(users__t.id) AS count_users 
+FROM
+    folio_users.users__t
+    LEFT JOIN user_date_of_birth ON user_date_of_birth.user_id = users__t.id
+    LEFT JOIN folio_users.groups__t ON groups__t.id = users__t.patron_group
+GROUP BY 
+    users__t.patron_group,
+    groups__t.desc,
+    groups__t.group
+```
+
+
 [[top](#user-management)]
