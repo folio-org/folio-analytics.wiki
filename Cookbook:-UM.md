@@ -176,6 +176,14 @@ GROUP BY
     users__t.id
 ```
 
+Sample Output:
+
+|group_id|group_description|group_name|count_by_group|
+|---|---|---|---|
+|3684a786-6671-4268-8ed0-9db82ebca60b|Staff Member|staff|11|
+|503a81cd-6c26-400f-b620-14c08943697c|Faculty Member|faculty|1|
+|bdc2b6d4-5ceb-4a12-ab46-249b9a68473e|Undergradate Student|undergrad|1|
+|NULL|NULL|NULL|5|
 
 [[top](#user-management)]
 
