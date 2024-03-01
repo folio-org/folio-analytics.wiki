@@ -5,6 +5,7 @@ UM reporting includes all reports relating to user management. In this cookbook,
 ## Table of Contents
 - [1\. Querying user data for statistics](#1-querying-user-data-for-statistics)
 - [2\. Querying user data to get user informations](#2-querying-user-data-to-get-user-informations)
+    - [2.1\. Users addresses](#21-users-addresses)
 - [3\. Querying user data to see user permissions](#3-querying-user-data-to-see-user-permissions)
 
 
@@ -17,7 +18,38 @@ UM reporting includes all reports relating to user management. In this cookbook,
 
 2\. Querying user data to get user informations
 --------------------
+If you want to retrieve user data in FOLIO, you should think carefully about what data you need beforehand. Some categories of a user record can appear multiple times in the FOLIO UI. This is the case, for example, when you enter addresses. You can enter multiple addresses for one user. Such data is stored in an array in FOLIO. If you querying these arrays, it can happen that you get multiple lines as a result for a user record.
 
+Below we will show you some examples of how you can read these arrays.
+
+
+[[top](#user-management)]
+
+
+2.1\. Users addresses
+--------------------
+User addresses are stored in arrays because you can enter multiple addresses for one user. 
+
+Example:
+```
+SELECT
+    users.id AS user_id,
+    jsonb_extract_path_text(addresses.jsonb, 'id') AS address_id,
+    jsonb_extract_path_text(addresses.jsonb, 'countryId') AS address_country_id,
+    jsonb_extract_path_text(addresses.jsonb, 'addressLine1') AS address_line_1,
+    jsonb_extract_path_text(addresses.jsonb, 'addressLine2') AS address_line_2,
+    jsonb_extract_path_text(addresses.jsonb, 'city') AS address_city,
+    jsonb_extract_path_text(addresses.jsonb, 'region') AS address_region,
+    jsonb_extract_path_text(addresses.jsonb, 'postalCode') AS address_postal_code,
+    jsonb_extract_path_text(addresses.jsonb, 'addressTypeId')::uuid AS address_type_id,
+    addresstype__t.address_type AS address_type_name,
+    addresstype__t.desc AS address_type_description,
+    jsonb_extract_path_text(addresses.jsonb, 'primaryAddress')::boolean AS is_primary_address
+FROM
+    folio_users.users
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(jsonb, 'personal', 'addresses')) AS addresses (jsonb)
+    LEFT JOIN folio_users.addresstype__t ON addresstype__t.id = jsonb_extract_path_text(addresses.jsonb, 'addressTypeId')::uuid 
+```
 
 [[top](#user-management)]
 
