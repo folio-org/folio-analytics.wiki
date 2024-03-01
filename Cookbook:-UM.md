@@ -148,7 +148,7 @@ ORDER BY
 
 3\. Querying user data for statistics
 --------------------
-If you want to make statistical queries, it is a good idea to use so-called window functions. With window functions you can split the dataset into different partitions. Then you can compare each record in each partition with an aggregate value or a calculated value of each partition. You can specify the PARTITION BY clause in the OVER function.
+If you want to make statistical queries, you can use simply the GROUP BY functionality. But it could also a good idea to use so-called window functions. With window functions you can split the dataset into different partitions. Then you can compare each record in each partition with an aggregate value or a calculated value of each partition. You can specify the PARTITION BY clause in the OVER function.
 
 Below are 2 examples of how you can use this.
 
@@ -161,19 +161,18 @@ If you want to see the number of users by user group.
 
 Example:
 ```
-SELECT DISTINCT 
+SELECT  
     users__t.patron_group :: UUID AS group_id,
     groups__t.desc AS group_description,
     groups__t.group AS group_name,
-    COUNT(users__t.id) OVER (PARTITION BY groups__t.group) AS count_by_group
+    COUNT(users__t.id) AS count_by_group
 FROM
     folio_users.users__t  
     LEFT JOIN folio_users.groups__t ON groups__t.id = users__t.patron_group
 GROUP BY 
     users__t.patron_group,
     groups__t.desc,
-    groups__t.GROUP,
-    users__t.id
+    groups__t.group
 ```
 
 Sample Output:
