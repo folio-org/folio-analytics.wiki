@@ -6,7 +6,8 @@ UM reporting includes all reports relating to user management. In this cookbook,
 - [1\. Querying user data for statistics](#1-querying-user-data-for-statistics)
 - [2\. Querying user data to get user informations](#2-querying-user-data-to-get-user-informations)
     - [2.1\. Users addresses](#21-users-addresses)
-    - [2.2\. users departments](#22-users-departments)
+    - [2.2\. Users departments](#22-users-departments)
+    - [2.3\. Users groups](#23-users-groups)
 - [3\. Querying user data to see user permissions](#3-querying-user-data-to-see-user-permissions)
 
 
@@ -84,6 +85,31 @@ FROM
 
 [[top](#user-management)]
 
+2.3\. Users groups
+--------------------
+Users can be assigned to groups. If you would like to see these users, please use the example below.
+
+Example:
+```
+SELECT
+    users.id AS user_id,
+    users__t.patron_group :: UUID AS group_id,
+    groups__t.desc AS group_description,
+    groups__t.group AS group_name,
+    users__t.active,
+    users__t.barcode,
+    users__t.enrollment_date,
+    users__t.expiration_date,    
+    jsonb_extract_path_text(users.jsonb, 'personal', 'lastName') AS user_last_name,
+    jsonb_extract_path_text(users.jsonb, 'personal', 'firstName') AS user_first_name,
+    jsonb_extract_path_text(users.jsonb, 'personal', 'middleName') AS user_middle_name
+FROM
+    folio_users.users
+    LEFT JOIN folio_users.users__t ON users__t.id = users.id  
+    JOIN folio_users.groups__t ON groups__t.id = users__t.patron_group
+```
+
+[[top](#user-management)]
 
 3\. Querying user data to see user permissions
 --------------------
