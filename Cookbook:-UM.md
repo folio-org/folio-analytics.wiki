@@ -146,6 +146,55 @@ ORDER BY
 
 3\. Querying user data for statistics
 --------------------
+If you want to make statistical queries, it is a good idea to use so-called window functions. With window functions you can split the dataset into different partitions. Then you can compare each record in each partition with an aggregate value or a calculated value of each partition. You can specify the PARTITION BY clause in the OVER function.
 
+Example:
+```
+SELECT
+    users.id AS user_id,
+    users__t.patron_group :: UUID AS group_id,
+    groups__t.desc AS group_description,
+    groups__t.group AS group_name,
+    users__t.active,
+    users__t.barcode,
+    users__t.enrollment_date,
+    users__t.expiration_date,    
+    jsonb_extract_path_text(users.jsonb, 'personal', 'lastName') AS user_last_name,
+    jsonb_extract_path_text(users.jsonb, 'personal', 'firstName') AS user_first_name,
+    jsonb_extract_path_text(users.jsonb, 'personal', 'middleName') AS user_middle_name,
+    COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date AS user_date_of_birth,
+    AGE(COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date) AS age,
+    AVG(AGE(COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date)) OVER (PARTITION BY groups__t.group) AS average_age_by_group,
+    MAX(AGE(COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date)) OVER (PARTITION BY groups__t.group) AS max_age_by_group,
+    MIN(AGE(COALESCE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'), '1900-01-01') :: date)) OVER (PARTITION BY groups__t.group) AS min_age_by_group
+FROM
+    folio_users.users
+    LEFT JOIN folio_users.users__t ON users__t.id = users.id  
+    LEFT JOIN folio_users.groups__t ON groups__t.id = users__t.patron_group
+GROUP BY 
+    users.id,
+    users__t.patron_group,
+    groups__t.desc,
+    groups__t.group,
+    users__t.active,
+    users__t.barcode,
+    users__t.enrollment_date,
+    users__t.expiration_date,    
+    jsonb_extract_path_text(users.jsonb, 'personal', 'lastName'),
+    jsonb_extract_path_text(users.jsonb, 'personal', 'firstName'),
+    jsonb_extract_path_text(users.jsonb, 'personal', 'middleName'),
+    jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth'),
+    jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth')
+```
+
+Sample Output (a part of it):
+
+|user_id|group_id|group_name|user_date_of_birth|age|average_age_by_group|max_age_by_group|min_age_by_group|
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|caf3bb4a-b6b2-4e91-b14c-fbec128ac509|503a81cd-6c26-400f-b620-14c08943697c|faculty|1900-01-01|124 years 2 mons|124 years 2 mons|124 years 2 mons|124 years 2 mons|
+|67adb68e-232f-4cdf-8bce-faf09093071a|3684a786-6671-4268-8ed0-9db82ebca60b|staff|1987-01-01|37 years 2 mons|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|
+|e45fccb3-1f39-4125-a39d-a573cda300d9|3684a786-6671-4268-8ed0-9db82ebca60b|staff|1900-01-01|124 years 2 mons|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|
+
+As you can see, age is calculated depending on group membership. Please note: In this example, NULL values ​​have been replaced. As a rule, the date of birth should be present.
 
 [[top](#user-management)]
