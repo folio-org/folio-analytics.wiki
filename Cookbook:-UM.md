@@ -3,22 +3,14 @@
 UM reporting includes all reports relating to user management. In this cookbook, some connections and specific SQL statements should be explained.
 
 ## Table of Contents
-- [1\. Querying user data for statistics](#1-querying-user-data-for-statistics)
-- [2\. Querying user data to get user informations](#2-querying-user-data-to-get-user-informations)
-    - [2.1\. Users addresses](#21-users-addresses)
-    - [2.2\. Users departments](#22-users-departments)
-    - [2.3\. Users groups](#23-users-groups)
-- [3\. Querying user data to see user permissions](#3-querying-user-data-to-see-user-permissions)
+- [1\. Querying user data to get user informations](#1-querying-user-data-to-get-user-informations)
+    - [1.1\. Users addresses](#11-users-addresses)
+    - [1.2\. Users departments](#12-users-departments)
+    - [1.3\. Users groups](#13-users-groups)
+- [2\. Querying user data to see user permissions](#2-querying-user-data-to-see-user-permissions)
+- [3\. Querying user data for statistics](#3-querying-user-data-for-statistics)
 
-
-1\. Querying user data for statistics
---------------------
-
-
-[[top](#user-management)]
-
-
-2\. Querying user data to get user informations
+1\. Querying user data to get user informations
 --------------------
 If you want to retrieve user data in FOLIO, you should think carefully about what data you need beforehand. Some categories of a user record can appear multiple times in the FOLIO UI. This is the case, for example, when you enter addresses. You can enter multiple addresses for one user. Such data is stored in an array in FOLIO. If you querying these arrays, it can happen that you get multiple lines as a result for a user record.
 
@@ -28,7 +20,7 @@ Below we will show you some examples of how you can read these arrays. These que
 [[top](#user-management)]
 
 
-2.1\. Users addresses
+1.1\. Users addresses
 --------------------
 User addresses are stored in arrays because you can enter multiple addresses for one user. 
 
@@ -56,7 +48,7 @@ FROM
 [[top](#user-management)]
 
 
-2.2\. users departments
+1.2\. users departments
 --------------------
 Users can be assigned to departments. If you would like to see these users, please use the example below.
 
@@ -85,7 +77,7 @@ FROM
 
 [[top](#user-management)]
 
-2.3\. Users groups
+1.3\. Users groups
 --------------------
 Users can be assigned to groups. If you would like to see these users, please use the example below.
 
@@ -111,7 +103,7 @@ FROM
 
 [[top](#user-management)]
 
-3\. Querying user data to see user permissions
+2\. Querying user data to see user permissions
 --------------------
 In FOLIO you can give certain permissions to a user. This is usually done via permission sets. In the following example you can see how you can retrieve these permission sets and who they have been assigned to.
 
@@ -148,6 +140,12 @@ ORDER BY
     permission_description,
     user_lastname
 ```
+
+[[top](#user-management)]
+
+
+3\. Querying user data for statistics
+--------------------
 
 
 [[top](#user-management)]
