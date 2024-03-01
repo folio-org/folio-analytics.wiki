@@ -330,4 +330,9 @@ GROUP BY
     users_between_30_and_39.counts
 ```
 
+Sample Output:
+|group_id|group_description|group_name|average_age_by_group|max_age_by_group|min_age_by_group|count_users|cat30to39|
+|---|---|---|---|---|---|---|---|
+|3684a786-6671-4268-8ed0-9db82ebca60b|Staff Member|staff|57 years 4 mons|37 years 2 mons|11|1|
+
 [[top](#user-management)]
