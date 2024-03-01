@@ -22,7 +22,7 @@ UM reporting includes all reports relating to user management. In this cookbook,
 --------------------
 If you want to retrieve user data in FOLIO, you should think carefully about what data you need beforehand. Some categories of a user record can appear multiple times in the FOLIO UI. This is the case, for example, when you enter addresses. You can enter multiple addresses for one user. Such data is stored in an array in FOLIO. If you querying these arrays, it can happen that you get multiple lines as a result for a user record.
 
-Below we will show you some examples of how you can read these arrays.
+Below we will show you some examples of how you can read these arrays. These queries are provided by Metadb as derived tables.
 
 
 [[top](#user-management)]
