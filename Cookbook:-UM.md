@@ -195,6 +195,6 @@ Sample Output (a part of it):
 |67adb68e-232f-4cdf-8bce-faf09093071a|3684a786-6671-4268-8ed0-9db82ebca60b|staff|1987-01-01|37 years 2 mons|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|
 |e45fccb3-1f39-4125-a39d-a573cda300d9|3684a786-6671-4268-8ed0-9db82ebca60b|staff|1900-01-01|124 years 2 mons|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|
 
-As you can see, age is calculated depending on group membership. Please note: In this example, NULL values ​​have been replaced. As a rule, the date of birth should be present.
+As you can see, age is calculated depending on group membership. Please note: In this example, NULL values ​​have been replaced. Usually the date of birth should be present.
 
 [[top](#user-management)]
