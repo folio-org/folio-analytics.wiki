@@ -9,6 +9,8 @@ UM reporting includes all reports relating to user management. In this cookbook,
     - [1.3\. Users groups](#13-users-groups)
 - [2\. Querying user data to see user permissions](#2-querying-user-data-to-see-user-permissions)
 - [3\. Querying user data for statistics](#3-querying-user-data-for-statistics)
+    - [3.1\. Number of users by user group](#31-number-of-users-by-user-group)
+    - [3.2\. Average age by user group](#32-average-age-by-user-group)
 
 1\. Querying user data to get user informations
 --------------------
@@ -148,6 +150,39 @@ ORDER BY
 --------------------
 If you want to make statistical queries, it is a good idea to use so-called window functions. With window functions you can split the dataset into different partitions. Then you can compare each record in each partition with an aggregate value or a calculated value of each partition. You can specify the PARTITION BY clause in the OVER function.
 
+Below are 2 examples of how you can use this.
+
+
+[[top](#user-management)]
+
+3.1\. Number of users by user group
+--------------------
+If you want to see the number of users by user group.
+
+Example:
+```
+SELECT DISTINCT 
+    users__t.patron_group :: UUID AS group_id,
+    groups__t.desc AS group_description,
+    groups__t.group AS group_name,
+    COUNT(users__t.id) OVER (PARTITION BY groups__t.group) AS count_by_group
+FROM
+    folio_users.users__t  
+    LEFT JOIN folio_users.groups__t ON groups__t.id = users__t.patron_group
+GROUP BY 
+    users__t.patron_group,
+    groups__t.desc,
+    groups__t.GROUP,
+    users__t.id
+```
+
+
+[[top](#user-management)]
+
+3.2\. Average age by user group
+--------------------
+If you want to see the average age by user group.
+
 Example:
 ```
 SELECT
@@ -196,5 +231,6 @@ Sample Output (a part of it):
 |e45fccb3-1f39-4125-a39d-a573cda300d9|3684a786-6671-4268-8ed0-9db82ebca60b|staff|1900-01-01|124 years 2 mons|116 years 3 mons 2 days 17:27:16.3872|124 years 2 mons|37 years 2 mons|
 
 As you can see, age is calculated depending on group membership. Please note: In this example, NULL values ​​have been replaced. Usually the date of birth should be present.
+
 
 [[top](#user-management)]
