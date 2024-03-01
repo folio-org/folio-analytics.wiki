@@ -6,6 +6,7 @@ UM reporting includes all reports relating to user management. In this cookbook,
 - [1\. Querying user data for statistics](#1-querying-user-data-for-statistics)
 - [2\. Querying user data to get user informations](#2-querying-user-data-to-get-user-informations)
     - [2.1\. Users addresses](#21-users-addresses)
+    - [2.2\. users departments](#22-users-departments)
 - [3\. Querying user data to see user permissions](#3-querying-user-data-to-see-user-permissions)
 
 
@@ -50,6 +51,36 @@ FROM
     CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(jsonb, 'personal', 'addresses')) AS addresses (jsonb)
     LEFT JOIN folio_users.addresstype__t ON addresstype__t.id = jsonb_extract_path_text(addresses.jsonb, 'addressTypeId')::uuid 
 ```
+
+[[top](#user-management)]
+
+
+2.2\. users departments
+--------------------
+Users can be assigned to departments. If you would like to see these users, please use the example below.
+
+Example:
+```
+WITH departments_array AS (
+    SELECT
+        users.id AS user_id,
+        departments.jsonb #>> '{}' AS department_id,
+        departments.ordinality AS department_ordinality
+    FROM
+        folio_users.users
+        CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(jsonb, 'departments')) WITH ORDINALITY AS departments (jsonb)
+)
+SELECT
+    departments_array.user_id,
+    departments_array.department_id::uuid,
+    departments_array.department_ordinality,
+    departments__t.name AS department_name,
+    departments__t.code AS department_code
+FROM
+    departments_array
+    LEFT JOIN folio_users.departments__t ON departments__t.id= departments_array.department_id::uuid
+```
+
 
 [[top](#user-management)]
 
