@@ -11,6 +11,7 @@ UM reporting includes all reports relating to user management. In this cookbook,
 - [3\. Querying user data for statistics](#3-querying-user-data-for-statistics)
     - [3.1\. Number of users by user group](#31-number-of-users-by-user-group)
     - [3.2\. Average age by user group](#32-average-age-by-user-group)
+    - [3.3\. Number of users by age and user category](#33-number-of-users-by-age-and-user-category)
 
 1\. Querying user data to get user informations
 --------------------
@@ -277,5 +278,56 @@ Sample Output:
 |bdc2b6d4-5ceb-4a12-ab46-249b9a68473e|Undergradate Student|undergrad|124 years 2 mons|124 years 2 mons|124 years 2 mons|1|
 |NULL|NULL|NULL|124 years 2 mons|124 years 2 mons|124 years 2 mons|5|
 
+
+[[top](#user-management)]
+
+3.3\. Number of users by age and user category
+--------------------
+If you want the number of users by age and user category, you must first calculate the age of each person in a CTE. After that you create another CTE for each age category and use the age previously calculated from the CTE as the basis for the WHERE clause. Then you need to add this CTE using Left Join to your main query where you have grouped the user groups.
+
+Example:
+```
+WITH user_date_of_birth AS (
+    SELECT 
+        users.id AS user_id,
+        AGE(jsonb_extract_path_text(users.jsonb, 'personal', 'dateOfBirth') :: date) AS date_of_birth
+    FROM 
+        folio_users.users
+),
+users_between_30_and_39 AS (
+    SELECT 
+        COUNT(users.id) AS counts,
+        groups.id AS group_id
+    FROM 
+        folio_users.users
+        LEFT JOIN user_date_of_birth ON user_date_of_birth.user_id = users.id
+        LEFT JOIN folio_users.groups ON groups.id = jsonb_extract_path_text(users.jsonb, 'patronGroup') :: UUID
+    WHERE 
+        EXTRACT('YEAR' FROM date_of_birth) >=30 
+        AND 
+        EXTRACT('YEAR' FROM date_of_birth) <=39
+    GROUP BY 
+        groups.id
+)
+SELECT
+    jsonb_extract_path_text(users.jsonb, 'patronGroup') :: UUID AS group_id,
+    jsonb_extract_path_text(groups.jsonb, 'desc') AS group_description,
+    jsonb_extract_path_text(groups.jsonb, 'group') AS group_name,
+    AVG(user_date_of_birth.date_of_birth) AS average_age_by_group,
+    MAX(user_date_of_birth.date_of_birth) AS max_age_by_group,
+    MIN(user_date_of_birth.date_of_birth) AS min_age_by_group,
+    COUNT(users.id) AS count_users,    
+    COALESCE(users_between_30_and_39.counts, 0) AS cat30to39
+FROM
+    folio_users.users
+    LEFT JOIN user_date_of_birth ON user_date_of_birth.user_id = users.id
+    LEFT JOIN folio_users.groups ON groups.id = jsonb_extract_path_text(users.jsonb, 'patronGroup') :: UUID
+    LEFT JOIN users_between_30_and_39 ON users_between_30_and_39.group_id = groups.id
+GROUP BY 
+    jsonb_extract_path_text(users.jsonb, 'patronGroup'),
+    jsonb_extract_path_text(groups.jsonb, 'desc'),
+    jsonb_extract_path_text(groups.jsonb, 'group'),
+    users_between_30_and_39.counts
+```
 
 [[top](#user-management)]
