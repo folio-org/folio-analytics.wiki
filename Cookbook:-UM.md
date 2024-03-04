@@ -109,6 +109,47 @@ FROM
 
 2\. Fee fines
 --------------------
+Users can get fees with different types of fee fines. The following example shows how you can query this information. You can also find the query as derived table `feesfines_accounts_actions`.
+
+Example:
+```
+SELECT
+    fine_account.id AS fine_account_id,
+    jsonb_extract_path_text(fine_account.jsonb, 'amount')::numeric(12,2) AS fine_account_amount,
+    jsonb_extract_path_text(fine_account.jsonb, 'dateCreated')::timestamptz AS fine_date, 
+    jsonb_extract_path_text(fine_account.jsonb, 'dateUpdated')::timestamptz AS fine_updated_date,
+    jsonb_extract_path_text(fine_account.jsonb, 'feeFineId')::uuid AS fee_fine_id,
+    jsonb_extract_path_text(fine_account.jsonb, 'ownerId')::uuid AS owner_id,
+    jsonb_extract_path_text(fine_account.jsonb, 'feeFineOwner') AS fee_fine_owner,
+    jsonb_extract_path_text(fine_account.jsonb, 'feeFineType') AS fee_fine_type,
+    jsonb_extract_path_text(fine_account.jsonb, 'materialTypeId')::uuid AS material_type_id,
+    jsonb_extract_path_text(fine_account.jsonb, 'materialType') AS material_type,
+    jsonb_extract_path_text(fine_account.jsonb, 'payment_status') AS payment_status,
+    jsonb_extract_path_text(fine_account.jsonb, 'status', 'name') AS fine_status, -- open or closed
+    jsonb_extract_path_text(fine_account.jsonb, 'userId')::uuid AS account_user_id,
+    feefineactions.id AS transaction_id,
+    jsonb_extract_path_text(feefineactions.jsonb, 'accountId')::uuid AS account_id,
+    jsonb_extract_path_text(feefineactions.jsonb, 'amountAction')::numeric(12,2) AS transaction_amount,
+    jsonb_extract_path_text(feefineactions.jsonb, 'balance')::numeric(12,2) AS account_balance,
+    jsonb_extract_path_text(feefineactions.jsonb, 'typeAction') AS type_action,
+    jsonb_extract_path_text(feefineactions.jsonb, 'dateAction')::timestamptz AS transaction_date,
+    jsonb_extract_path_text(feefineactions.jsonb, 'createdAt') AS transaction_location,
+    jsonb_extract_path_text(feefineactions.jsonb, 'transactionInformation') AS transaction_information,
+    jsonb_extract_path_text(feefineactions.jsonb, 'source') AS operator_id,
+    jsonb_extract_path_text(feefineactions.jsonb, 'paymentMethod') AS payment_method,
+    users__t.id AS user_id,
+    users__t.patron_group AS user_patron_group_id,
+    user_groups.id AS patron_group_id,
+    user_groups.group AS patron_group_name
+FROM
+    folio_feesfines.accounts AS fine_account
+    LEFT JOIN folio_feesfines.feefineactions ON fine_account.id = jsonb_extract_path_text(feefineactions.jsonb, 'accountId')::uuid
+    LEFT JOIN folio_users.users__t ON jsonb_extract_path_text(fine_account.jsonb, 'userId')::uuid = users__t.id
+    LEFT JOIN folio_users.groups__t AS user_groups ON users__t.patron_group = user_groups.id
+ORDER BY 
+    fine_account_id, 
+    transaction_date
+```
 
 
 [[top](#user-management)]
