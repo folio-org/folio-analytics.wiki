@@ -15,4 +15,5 @@ Cookbooks are a good introduction to reporting. In the cookbooks you will find h
 4. [Electronic Resource Management (ERM)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-ERM)
 5. [Finances](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-Finances)
 6. [User Management](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-UM)
-7. [German library statistics (DBS)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-DBS#dbs---deutsche-bibliotheksstatistik-german-library-statistics)
+7. [Resource Access](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-RA)
+8. [German library statistics (DBS)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-DBS#dbs---deutsche-bibliotheksstatistik-german-library-statistics)
