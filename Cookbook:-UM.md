@@ -7,11 +7,12 @@ UM reporting includes all reports relating to user management. In this cookbook,
     - [1.1\. Users addresses](#11-users-addresses)
     - [1.2\. Users departments](#12-users-departments)
     - [1.3\. Users groups](#13-users-groups)
-- [2\. Querying user data to see user permissions](#2-querying-user-data-to-see-user-permissions)
-- [3\. Querying user data for statistics](#3-querying-user-data-for-statistics)
-    - [3.1\. Number of users by user group](#31-number-of-users-by-user-group)
-    - [3.2\. Average age by user group](#32-average-age-by-user-group)
-    - [3.3\. Number of users by age and user category](#33-number-of-users-by-age-and-user-category)
+- [2\. Fee fines](#2-fee-fines)
+- [3\. Querying user data to see user permissions](#3-querying-user-data-to-see-user-permissions)
+- [4\. Querying user data for statistics](#4-querying-user-data-for-statistics)
+    - [4.1\. Number of users by user group](#41-number-of-users-by-user-group)
+    - [4.2\. Average age by user group](#42-average-age-by-user-group)
+    - [4.3\. Number of users by age and user category](#43-number-of-users-by-age-and-user-category)
 
 1\. Querying user data to get user informations
 --------------------
@@ -106,7 +107,13 @@ FROM
 
 [[top](#user-management)]
 
-2\. Querying user data to see user permissions
+2\. Fee fines
+--------------------
+
+
+[[top](#user-management)]
+
+3\. Querying user data to see user permissions
 --------------------
 In FOLIO you can give certain permissions to a user. This is usually done via permission sets. In the following example you can see how you can retrieve these permission sets and who they have been assigned to.
 
@@ -147,7 +154,7 @@ ORDER BY
 [[top](#user-management)]
 
 
-3\. Querying user data for statistics
+4\. Querying user data for statistics
 --------------------
 If you want to make statistical queries, you can use simply the GROUP BY functionality. But it could also a good idea to use so-called window functions. With window functions you can split the dataset into different partitions. Then you can compare each record in each partition with an aggregate value or a calculated value of each partition. You can specify the PARTITION BY clause in the OVER function.
 
@@ -156,7 +163,7 @@ Below are 2 examples of how you can use this.
 
 [[top](#user-management)]
 
-3.1\. Number of users by user group
+4.1\. Number of users by user group
 --------------------
 If you want to see the number of users by user group.
 
@@ -187,7 +194,7 @@ Sample Output:
 
 [[top](#user-management)]
 
-3.2\. Average age by user group
+4.2\. Average age by user group
 --------------------
 If you want to see the average age by user group.
 
@@ -281,7 +288,7 @@ Sample Output:
 
 [[top](#user-management)]
 
-3.3\. Number of users by age and user category
+4.3\. Number of users by age and user category
 --------------------
 If you want the number of users by age and user category, you must first calculate the age of each person in a CTE. After that you create another CTE for each age category and use the age previously calculated from the CTE as the basis for the WHERE clause. Then you need to add this CTE using Left Join to your main query where you have grouped the user groups.
 
