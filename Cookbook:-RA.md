@@ -200,7 +200,7 @@ ORDER BY
 
 3.2\. Calendar information (Opening hours)
 --------------------
-You can add opening times to each service point that are stored in the FOLIO module calendar. The connection to the service point can be established via the UUID of the service point. 
+You can add opening hours to each service point that are stored in the FOLIO module calendar. The connection to the service point can be established via the UUID of the service point. 
 
 The following example shows how you can query the opening times for all service points. It should be noted that a weekday index should be created first to enable better sorting or later calculation.
 
