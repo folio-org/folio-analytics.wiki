@@ -275,4 +275,15 @@ FROM
     LEFT JOIN folio_inventory.loclibrary__t     ON loclibrary__t.id      = location__t.library_id
 ```
 
+There is also a connection between the locations and the service points. There is an array in record for locations. You can extract the data and append it to your query.
+
+Example:
+```
+SELECT
+    id,
+    jsonb_array_elements_text(jsonb_extract_path(location.jsonb, 'servicePointIds')) :: UUID
+FROM 
+    folio_inventory.location
+```
+
 [[top](#resource-access)]
