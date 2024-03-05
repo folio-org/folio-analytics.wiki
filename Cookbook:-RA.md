@@ -2,6 +2,8 @@
 
 RA reporting includes all reports relating to accessing resources. In this cookbook, some connections and specific SQL statements should be explained.
 
+_Please note: Fees are in the cookbook for User Management (UM)._
+
 ## Table of Contents
 - [1\. Loans](#1-loans)
     - [1.1\. All loans and their item information](#11-all-loans-and-their-item-information)
