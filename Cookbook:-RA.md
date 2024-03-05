@@ -250,7 +250,7 @@ If there is some kind of hierarchy for locations, it could be summarized like th
 |B     |A       |C          |C      |
 |...   |...     |...        |...    |
 
-The following example shows how to retrieve the information. However, it is not the only variant. You will find this query as derived table `locations_libraries`.
+The following example shows how to query the information. However, it is not the only variant. You will find this query as derived table `locations_libraries`.
 
 Example:
 ```
