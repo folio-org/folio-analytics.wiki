@@ -145,7 +145,23 @@ FROM
 
 2\. Requests
 --------------------
+Users can create requests. The following example shows how you can query the data. You will find a query for this with such more data to a request as derived table `requested_items`.
 
+Example:
+```
+SELECT
+    request__t.id AS request_id,
+    request__t.item_id,
+    request__t.request_date::DATE as request_date,
+    request__t.request_type,
+    request__t.status AS request_status,
+    request__t.pickup_service_point_id,   
+    request__t.requester_id, 
+    jsonb_extract_path_text(request.jsonb, 'fulfilmentPreference') AS fulfillment_preference    
+FROM
+    folio_circulation.request__t
+    LEFT JOIN folio_circulation.request ON request.id = request__t.id
+```
 
 [[top](#resource-access)]
 
