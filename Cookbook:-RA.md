@@ -158,7 +158,26 @@ Service points can be created in the settings from FOLIO. You can save additiona
 
 3.1\. Service point information
 --------------------
+Information about service points can be found in the Inventory module. In most cases the information is used in connection with items or loans.
 
+Example:
+```
+SELECT 
+    jsonb_extract_path_text(service_point.jsonb, 'id') AS id,
+    jsonb_extract_path_text(service_point.jsonb, 'discoveryDisplayName') AS display_name,    
+    jsonb_extract_path_text(service_point.jsonb, 'name') AS name,    
+    jsonb_extract_path_text(service_point.jsonb, 'code') AS code,
+    COALESCE(jsonb_extract_path_text(service_point.jsonb, 'pickupLocation'):: Boolean, FALSE) AS pickup_location,
+    jsonb_extract_path_text(service_point.jsonb, 'holdShelfExpiryPeriod', 'duration') AS expiry_period_duration,
+    jsonb_extract_path_text(service_point.jsonb, 'holdShelfExpiryPeriod', 'intervalId') AS expiry_period_interval,
+    jsonb_extract_path_text(service_point.jsonb, 'metadata', 'createdDate') AS created_date,
+    jsonb_extract_path_text(service_point.jsonb, 'metadata', 'updatedDate') AS updated_date
+FROM 
+    folio_inventory.service_point
+ORDER BY 
+    jsonb_extract_path_text(service_point.jsonb, 'name'),
+    jsonb_extract_path_text(service_point.jsonb, 'discoveryDisplayName')
+```
 
 
 [[top](#resource-access)]
