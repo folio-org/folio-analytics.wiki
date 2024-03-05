@@ -275,7 +275,7 @@ FROM
     LEFT JOIN folio_inventory.loclibrary__t     ON loclibrary__t.id      = location__t.library_id
 ```
 
-There is also a connection between the locations and the service points. There is an array in record for locations. You can extract the data and append it to your query.
+There is also a connection between the `locations` and the `service points`. There is an array in record for locations. You can extract the data and append it to your query. You will find a query as derived table `locations_service_points`.
 
 Example:
 ```
