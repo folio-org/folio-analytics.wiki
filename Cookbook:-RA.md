@@ -145,7 +145,7 @@ FROM
 
 2\. Requests
 --------------------
-Users can create requests. The following example shows how you can query the data. You will find a query for this with such more data to a request as derived table `requested_items`.
+Users can create requests. The following example shows how you can query the data. You will find a query for this with such more data to a request as derived table `requests_items`.
 
 Example:
 ```
