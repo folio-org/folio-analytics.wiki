@@ -8,10 +8,10 @@ _Please note: Fees are in the cookbook for User Management (UM)._
 - [1\. Loans](#1-loans)
     - [1.1\. All loans and their item information](#11-all-loans-and-their-item-information)
 	- [1.2\. Renewals](#12-renewals)
-	- [1.3\. Requests](#13-requests)
-- [2\. Service points](#2-service-points)
-    - [2.1\. Service point information](#21-service-point-information)
-    - [2.2\. Calendar information (Opening hours)](#22-calendar-information-opening-hours)
+- [2\. Requests](#2-requests)
+- [3\. Service points](#3-service-points)
+    - [3.1\. Service point information](#31-service-point-information)
+    - [3.2\. Calendar information (Opening hours)](#32-calendar-information-opening-hours)
 
 1\. Loans
 --------------------
@@ -142,27 +142,27 @@ FROM
 
 [[top](#resource-access)]
 
-1.3\. Requests
+2\. Requests
 --------------------
 
 
 [[top](#resource-access)]
 
-2\. Service points
+3\. Service points
 --------------------
 Service points can be created in the settings from FOLIO. You can save additional location information and opening hours for each service point.
 
 
 [[top](#resource-access)]
 
-2.1\. Service point information
+3.1\. Service point information
 --------------------
 
 
 
 [[top](#resource-access)]
 
-2.2\. Calendar information (Opening hours)
+3.2\. Calendar information (Opening hours)
 --------------------
 
 
