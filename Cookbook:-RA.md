@@ -280,8 +280,8 @@ There is also a connection between the `locations` and the `service points`. In 
 Example:
 ```
 SELECT
-    id,
-    jsonb_array_elements_text(jsonb_extract_path(location.jsonb, 'servicePointIds')) :: UUID
+    id AS location_id,
+    jsonb_array_elements_text(jsonb_extract_path(location.jsonb, 'servicePointIds')) :: UUID AS service_point_id
 FROM 
     folio_inventory.location
 ```
