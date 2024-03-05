@@ -123,7 +123,7 @@ In this example you can see that you only have to use the prepared sql statement
 --------------------
 The transaction amounts for `credits` are always positive in the transaction table. If you want to use these for calculations, you must build a case distinction into your database query to get negative amounts. The following example shows how the calculation is carried out within the case distinction.
 
-In addition, it may be necessary to merge the fund IDs `from_fund_id` and `to_fund_id` into on column. Especially for credits, the fund ID is stored under `to_fund_id`. This allows you to better use the UUID for funds.
+In addition, it may be necessary to merge the fund IDs `from_fund_id` and `to_fund_id` into one column. Especially for credits, the fund ID is stored under `to_fund_id`. This allows you to better use the UUID for funds.
 
 Example:
 ```
