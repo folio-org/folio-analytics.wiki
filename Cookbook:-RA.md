@@ -5,10 +5,10 @@ RA reporting includes all reports relating to accessing resources. In this cookb
 ## Table of Contents
 - [1\. Loans](#1-loans)
     - [1.1\. All loans and their item information](#11-all-loans-and-their-item-information)
-	- [1.2\. Renewals](#12-renewals)
+    - [1.2\. Renewals](#12-renewals)
 - [2\. Service points](#2-service-points)
     - [2.1\. Service point information](#21-service-point-information)
-	- [2.2\. Calendar information](#22-calendar-information)
+    - [2.2\. Calendar information](#22-calendar-information)
 
 1\. Loans
 --------------------
@@ -125,7 +125,16 @@ FROM
 
 1.2\. Renewals
 --------------------
+The counters for renewals are in the record of a loan. It depends a lot on how you want to use the counters. This cookbook therefore only shows how you can query the counter for renewals for each individual loan.
 
+Example:
+```
+SELECT    
+    id AS loan_id,
+    jsonb_extract_path_text(loan.jsonb, 'renewalCount') :: INTEGER AS renewal_count
+FROM
+    folio_circulation.loan
+```
 
 [[top](#resource-access)]
 
