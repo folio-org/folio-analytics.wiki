@@ -239,6 +239,40 @@ ORDER BY
 
 4\. Locations
 --------------------
+The locations are part of the FOLIO modules inventory. Locations contain several pieces of information that are in different tables. The reason for this is that depending on how you look at it and you need it, the data is accessed differently. Locations are often used in conjunction with loans and items, e.g. to show the permanent, current, temporary or effective location.
 
+If there is some kind of hierarchy for locations, it could be summarized like this. A `location` is part of a `campus` and can have one `institution` or more. A `library` is part of a `institution`.
+
+|campus|location|institution|library|
+|------|--------|-----------|-------|
+|A     |A       |A          |A      |
+|A     |A       |A          |B      |
+|B     |A       |C          |C      |
+|...   |...     |...        |...    |
+
+The following example shows how to retrieve the information. However, it is not the only variant. You will find this query as derived table `locations_libraries`.
+
+Example:
+```
+SELECT
+    loccampus__t.id                    AS campus_id,
+    loccampus__t.name                  AS campus_name,
+    loccampus__t.code                  AS campus_code,
+    location__t.id                     AS location_id,
+    location__t.name                   AS location_name,
+    location__t.code                   AS location_code,
+    location__t.discovery_display_name AS discovery_display_name,
+    loclibrary__t.id                   AS library_id,
+    loclibrary__t.name                 AS library_name,
+    loclibrary__t.code                 AS library_code,
+    locinstitution__t.id               AS institution_id,
+    locinstitution__t.name             AS institution_name,
+    locinstitution__t.code             AS institution_code
+FROM
+    folio_inventory.loccampus__t
+    LEFT JOIN folio_inventory.location__t       ON location__t.campus_id = loccampus__t.id
+    LEFT JOIN folio_inventory.locinstitution__t ON locinstitution__t.id  = location__t.institution_id 
+    LEFT JOIN folio_inventory.loclibrary__t     ON loclibrary__t.id      = location__t.library_id
+```
 
 [[top](#resource-access)]
