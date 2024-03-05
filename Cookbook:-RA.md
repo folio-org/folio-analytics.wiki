@@ -184,7 +184,56 @@ ORDER BY
 
 3.2\. Calendar information (Opening hours)
 --------------------
+You can add opening times to each service point that are stored in the FOLIO module calendar. The connection to the service point can be established via the UUID of the service point. 
 
+The following example shows how you can query the opening times for all service points. It should be noted that a weekday index should be created first to enable better sorting or later calculation.
+
+Example:
+```
+WITH weekday_index AS (
+    SELECT 
+        normal_hours.id,
+        CASE
+        	WHEN normal_hours.start_day = 'MONDAY'    THEN 1
+        	WHEN normal_hours.start_day = 'TUESDAY'   THEN 2
+        	WHEN normal_hours.start_day = 'WEDNESDAY' THEN 3
+        	WHEN normal_hours.start_day = 'THURSDAY'  THEN 4
+        	WHEN normal_hours.start_day = 'FRIDAY'    THEN 5
+        	WHEN normal_hours.start_day = 'SATURDAY'  THEN 6
+        	WHEN normal_hours.start_day = 'SUNDAY'    THEN 7
+        END AS weekday_index_start_day,
+        CASE
+        	WHEN normal_hours.end_day   = 'MONDAY'    THEN 1
+        	WHEN normal_hours.end_day   = 'TUESDAY'   THEN 2
+        	WHEN normal_hours.end_day   = 'WEDNESDAY' THEN 3
+        	WHEN normal_hours.end_day   = 'THURSDAY'  THEN 4
+        	WHEN normal_hours.end_day   = 'FRIDAY'    THEN 5
+        	WHEN normal_hours.end_day   = 'SATURDAY'  THEN 6
+        	WHEN normal_hours.end_day   = 'SUNDAY'    THEN 7
+        END AS weekday_index_end_day
+    FROM 
+        folio_calendar.normal_hours
+)
+SELECT 
+    service_point_calendars.service_point_id,
+    service_point_calendars.calendar_id,
+    calendars.name AS calendar_name,
+    normal_hours.start_day,
+    weekday_index.weekday_index_start_day,
+    normal_hours.start_time,
+    normal_hours.end_day,
+    weekday_index.weekday_index_end_day,
+    normal_hours.end_time
+FROM 
+    folio_calendar.service_point_calendars
+    LEFT JOIN folio_calendar.calendars    ON calendars.id             = service_point_calendars.calendar_id
+    LEFT JOIN folio_calendar.normal_hours ON normal_hours.calendar_id = service_point_calendars.calendar_id
+    LEFT JOIN weekday_index               ON weekday_index.id         = normal_hours.id
+ORDER BY 
+    service_point_calendars.service_point_id,
+    calendars.name,
+    weekday_index.weekday_index_start_day
+```
 
 [[top](#resource-access)]
 
