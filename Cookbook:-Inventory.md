@@ -197,6 +197,31 @@ FROM
 --------------------
 See also RDA 2.3.3 - The parallel title is the main title in one other language and/or writing
 
+Parallel titles are part of the alternative titles in FOLIO. You can filter out these types of titles by filtering the alternative title type name.
+
+Example:
+```
+WITH alternative_titles AS (
+    SELECT 
+        instance.id AS instance_id,
+        jsonb_extract_path_text(alternative_titles.jsonb, 'alternativeTitle') AS alternative_title,
+        jsonb_extract_path_text(alternative_titles.jsonb, 'alternativeTitleTypeId') :: UUID AS alternative_title_type_id
+    FROM 
+        folio_inventory.instance
+        CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'alternativeTitles')) WITH ORDINALITY AS alternative_titles (jsonb)
+)
+SELECT 
+    alternative_titles.instance_id,
+    alternative_titles.alternative_title,
+    alternative_titles.alternative_title_type_id,
+    jsonb_extract_path_text(alternative_title_type.jsonb, 'name') AS alternative_title_type_name
+FROM 
+    alternative_titles
+    LEFT JOIN folio_inventory.alternative_title_type ON alternative_title_type.id = alternative_titles.alternative_title_type_id
+WHERE 
+    jsonb_extract_path_text(alternative_title_type.jsonb, 'name') = 'Parallel title'
+```
+
 
 [[top](#inventory)]
 
