@@ -51,7 +51,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.2.1.3\. Dates](#2213-dates)
             - [2.2.1.4\. Creator and updater](#2214-creator-and-updater)
         - [2.2.2\. Holdings record](#222-holdings-record-data)
-            - [2.2.2.1\. HRID - Human readable ID](#2221---hrid-human-readable-id)
+            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid---human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
             - [2.2.2.3\. Locations](#2223-locations)
             - [2.2.2.4\. Holdings type](#2224-holdings-type)
