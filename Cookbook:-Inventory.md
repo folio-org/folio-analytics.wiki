@@ -10,16 +10,16 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 - [1\. Basics about the data storage](#1-basics-about-the-data-storage)
     - [1.1\. Hierarchy in Inventory](#11-hierarchy-in-inventory)
     - [1.2\. Modules and tables](#12-modules-and-tables)
-    - [1.3\. How to querying the data from Inventory of the different levels in the JSON objects](#13-how-toquerying-the-data-from-inventory-of-the-different-levels-in-the-json-objects)
+    - [1.3\. How to querying the data from Inventory of the different levels in the JSON objects](#13-how-to-querying-the-data-from-inventory-of-the-different-levels-in-the-json-objects)
     - [1.4\. Book binding with other works](#14-book-binding-with-other-works)
 - [2\. Querying the data](#2-querying-the-data)
     - [2.1\. Instance](#21-instance)
         - [2.1.1\. Metadata to the instance record](#211-metadata-to-the-instance-record)
             - [2.1.1.1\. Instance record source](#2111-instance-record-source)
             - [2.1.1.2\. Version](#2112-version)
-            - [2.1.1.3\. Dates](#2113-date)
+            - [2.1.1.3\. Dates](#2113-dates)
             - [2.1.1.4\. Creator and updater](#2114-creator-and-updater)
-            - [2.1.1.5\. Discovery suppress status](#2115-discovery-suppress)
+            - [2.1.1.5\. Discovery suppress status](#2115-discovery-suppress-status)
         - [2.1.2\. Descriptive cataloging](#212-descriptive-cataloging)
             - [2.1.2.1\. Main title and alternative titles](#2121-main-title-and-alternative-titles)
             - [2.1.2.2\. Parallel title](#2122-parallel-title)
@@ -30,7 +30,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.7\. Publication place](#2127-publication-place)
             - [2.1.2.8\. Publisher](#2128-publisher)
             - [2.1.2.9\. Date of publication](#2129-date-of-publication)
-            - [2.1.2.10\. Identifier](#21210-Identifier)
+            - [2.1.2.10\. Identifier](#21210-identifier)
             - [2.1.2.11\. Physical descriptions](#21211-physical-descriptions)
             - [2.1.2.12\. Languages](#21212-languages)
             - [2.1.2.13\. Serial title](#21213-serial-title)
@@ -39,7 +39,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.16\. Instance type](#21216-instance-type)
             - [2.1.2.17\. Instance format](#21217-instance-format)
             - [2.1.2.18\. Nature of content](#21218-nature-of-content)
-            - [2.1.2.19\. Dissertation or thesis information](#dissertation-or-thesis-information)
+            - [2.1.2.19\. Dissertation or thesis information](#21219-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -51,18 +51,365 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.2.1.3\. Dates](#2213-dates)
             - [2.2.1.4\. Creator and updater](#2214-creator-and-updater)
         - [2.2.2\. Holdings record](#222-holdings-record-data)
-            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid---human-readable-id)
+            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid-human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
             - [2.2.2.3\. Locations](#2223-locations)
             - [2.2.2.4\. Holdings type](#2224-holdings-type)
         - [2.2.3\. Statistic codes](#223-statistic-codes)
     - [2.3\. Items](#23-items)
         - [2.3.1\. Metadata to the item record](#231-metadata-to-the-item-record)
-            - [2.3.1.1\. Version](#2211-version)
-            - [2.3.1.2\. Dates](#2212-dates)
-            - [2.3.1.3\. Creator and updater](#2213-creator-and-updater)
+            - [2.3.1.1\. Version](#2311-version)
+            - [2.3.1.2\. Dates](#2312-dates)
+            - [2.3.1.3\. Creator and updater](#2313-creator-and-updater)
         - [2.3.2\. Item record](#232-item-record)
             - [2.3.2.1\. Item information](#2321-item-information)
             - [2.3.2.2\. Notes](#2322-notes)
         - [2.3.3\. Statistic codes](#233-statistic-codes)
 
+1\. Basics about the data storage
+--------------------
+
+
+[[top](#inventory)]
+
+1.1\. Hierarchy in Inventory
+--------------------
+
+
+[[top](#inventory)]
+
+1.2\. Modules and tables
+--------------------
+
+
+[[top](#inventory)]
+
+1.3\. How to querying the data from Inventory of the different levels in the JSON objects
+--------------------
+
+
+[[top](#inventory)]
+
+1.4\. Book binding with other works
+--------------------
+
+
+[[top](#inventory)]
+
+2\. Querying the data
+--------------------
+
+
+[[top](#inventory)]
+
+2.1\. Instance
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1\. Metadata to the instance record
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1.1\. Instance record source
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1.2\. Version
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1.3\. Dates
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1.4\. Creator and updater
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.1.5\. Discovery suppress status
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2\. Descriptive cataloging
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.1\. Main title and alternative titles
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.2\. Parallel title
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.3\. Subtitle
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.4\. Authors
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.5\. Contributors
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.6\. Edition
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.7\. Publication place
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.8\. Publisher
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.9\. Date of publication
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.10\. Identifier
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.11\. Physical descriptions
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.12\. Languages
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.13\. Serial title
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.14\. Serial number
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.15\. Mode of issuance
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.16\. Instance type
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.17\. Instance format
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.18\. Nature of content
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.19\. Dissertation or thesis information
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.3\. Subject cataloging
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.3.1\. Classifications
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.3.2\. Subjects
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.4\. Statistic codes
+--------------------
+
+
+[[top](#inventory)]
+
+2.2\. Holdings
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.1\. Metadata to the holdings record
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.1.1\. Holdings record source
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.1.2\. Version
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.1.3\. Dates
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.1.4\. Creator and updater
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.2\. Holdings record
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.2.1\. HRID - Human readable ID
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.2.2\. Notes
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.2.3\. Locations
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.2.4\. Holdings type
+--------------------
+
+
+[[top](#inventory)]
+
+2.2.3\. Statistic codes
+--------------------
+
+
+[[top](#inventory)]
+
+2.3\. Items
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.1\. Metadata to the item record
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.1.1\. Version
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.1.2\. Dates
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.1.3\. Creator and updater
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.2\. Item record
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.2.1\. Item information
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.2.2\. Notes
+--------------------
+
+
+[[top](#inventory)]
+
+2.3.3\. Statistic codes
+--------------------
+
+
+[[top](#inventory)]
