@@ -21,26 +21,27 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.1.4\. Creator and updater](#2114-creator-and-updater)
             - [2.1.1.5\. Discovery suppress status](#2115-discovery-suppress-status)
         - [2.1.2\. Descriptive cataloging](#212-descriptive-cataloging)
-            - [2.1.2.1\. Main title and alternative titles](#2121-main-title-and-alternative-titles)
-            - [2.1.2.2\. Parallel title](#2122-parallel-title)
-            - [2.1.2.3\. Uniform title](#2123-uniform-title)
-            - [2.1.2.4\. Subtitle](#2124-subtitle)
-            - [2.1.2.5\. Authors](#2125-authors)
-            - [2.1.2.6\. Contributors](#2126-contributors)
-            - [2.1.2.7\. Edition](#2127-edition)
-            - [2.1.2.8\. Publication place](#2128-publication-place)
-            - [2.1.2.9\. Publisher](#2129-publisher)
-            - [2.1.2.10\. Date of publication](#21210-date-of-publication)
-            - [2.1.2.11\. Identifier](#21211-identifier)
-            - [2.1.2.12\. Physical descriptions](#21212-physical-descriptions)
-            - [2.1.2.13\. Languages](#21213-languages)
-            - [2.1.2.14\. Serial title](#21214-serial-title)
-            - [2.1.2.15\. Serial number](#21215-serial-number)
-            - [2.1.2.16\. Mode of issuance](#21216-mode-of-issuance)
-            - [2.1.2.17\. Instance type](#21217-instance-type)
-            - [2.1.2.18\. Instance format](#21218-instance-format)
-            - [2.1.2.19\. Nature of content](#21219-nature-of-content)
-            - [2.1.2.20\. Dissertation or thesis information](#21220-dissertation-or-thesis-information)
+            - [2.1.2.1\. Main title](#2121-main-title)
+            - [2.1.2.2\. Alternative titles](#2122-alternative-titles)			
+                - [2.1.2.2.1\. Parallel title](#21221-parallel-title)
+                - [2.1.2.2.2\. Uniform title](#21222-uniform-title)
+            - [2.1.2.3\. Subtitle](#2123-subtitle)
+            - [2.1.2.4\. Authors](#2124-authors)
+            - [2.1.2.5\. Contributors](#2125-contributors)
+            - [2.1.2.6\. Edition](#2126-edition)
+            - [2.1.2.7\. Publication place](#2127-publication-place)
+            - [2.1.2.8\. Publisher](#2128-publisher)
+            - [2.1.2.9\. Date of publication](#2129-date-of-publication)
+            - [2.1.2.10\. Identifier](#21210-identifier)
+            - [2.1.2.11\. Physical descriptions](#21211-physical-descriptions)
+            - [2.1.2.12\. Languages](#21212-languages)
+            - [2.1.2.13\. Serial title](#21213-serial-title)
+            - [2.1.2.14\. Serial number](#21214-serial-number)
+            - [2.1.2.15\. Mode of issuance](#21215-mode-of-issuance)
+            - [2.1.2.16\. Instance type](#21216-instance-type)
+            - [2.1.2.17\. Instance format](#21217-instance-format)
+            - [2.1.2.18\. Nature of content](#21218-nature-of-content)
+            - [2.1.2.19\. Dissertation or thesis information](#21219-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -151,10 +152,8 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 [[top](#inventory)]
 
-2.1.2.1\. Main title and alternative titles
+2.1.2.1\. Main title
 --------------------
-**Main title**
-
 See also RDA 2.3.2 - The title, which is the main name for the resource.
 
 The main title is part of the instance record. The example shows how to query the main title.
@@ -168,7 +167,11 @@ FROM
     folio_inventory.instance
 ```
 
-**Alternative titles**
+
+[[top](#inventory)]
+
+2.1.2.2\. Alternative titles
+--------------------
 The alternative titles contains several titles like parallel title, uniform title and more. They are part of the instance record and stored in an array. Since there can be multiple alternative titles or title types and therefore several in the array, note that the query may cause you to get multiple rows in the result.
 
 Example:
@@ -186,7 +189,7 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.2\. Parallel title
+2.1.2.2.1\. Parallel title
 --------------------
 See also RDA 2.3.3 - The parallel title is the main title in one other language and/or writing
 
@@ -210,7 +213,7 @@ WHERE
 
 [[top](#inventory)]
 
-2.1.2.3\. Uniform title
+2.1.2.2.2\. Uniform title
 --------------------
 See also RDA 6.2.2. - The preferred title of the work is the title or title form chosen to identify the work. The preferred title is also the basis for the standardized search entry that represents this work.
 
@@ -234,103 +237,103 @@ WHERE
 
 [[top](#inventory)]
 
-2.1.2.4\. Subtitle
+2.1.2.3\. Subtitle
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.5\. Authors
+2.1.2.4\. Authors
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.6\. Contributors
+2.1.2.5\. Contributors
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.7\. Edition
+2.1.2.6\. Edition
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.8\. Publication place
+2.1.2.7\. Publication place
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.9\. Publisher
+2.1.2.8\. Publisher
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.10\. Date of publication
+2.1.2.9\. Date of publication
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.11\. Identifier
+2.1.2.10\. Identifier
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.12\. Physical descriptions
+2.1.2.11\. Physical descriptions
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.13\. Languages
+2.1.2.12\. Languages
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.14\. Serial title
+2.1.2.13\. Serial title
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.15\. Serial number
+2.1.2.14\. Serial number
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.16\. Mode of issuance
+2.1.2.15\. Mode of issuance
 --------------------
 Erscheinugsweise
 
 [[top](#inventory)]
 
-2.1.2.17\. Instance type
+2.1.2.16\. Instance type
 --------------------
 Inhaltstyp
 
 [[top](#inventory)]
 
-2.1.2.18\. Instance format
+2.1.2.17\. Instance format
 --------------------
 Medien- und Datenträgertyp --> Item Medientyp unter material_type
 
 [[top](#inventory)]
 
-2.1.2.19\. Nature of content
+2.1.2.18\. Nature of content
 --------------------
 Art des Inhalts
 
 [[top](#inventory)]
 
-2.1.2.20\. Dissertation or thesis information
+2.1.2.19\. Dissertation or thesis information
 --------------------
 
 
