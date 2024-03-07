@@ -51,7 +51,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.2.1.3\. Dates](#2213-dates)
             - [2.2.1.4\. Creator and updater](#2214-creator-and-updater)
         - [2.2.2\. Holdings record](#222-holdings-record-data)
-            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid---human-readable-id)
+            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid-human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
             - [2.2.2.3\. Locations](#2223-locations)
             - [2.2.2.4\. Holdings type](#2224-holdings-type)
@@ -152,12 +152,50 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 2.1.2.1\. Main title and alternative titles
 --------------------
+**Main title**
 
+See also RDA 2.3.2 - The title, which is the main name for the resource.
+
+The main title is part of the instance record. The example shows how to query the main title.
+
+Example:
+```
+SELECT 
+    id AS instance_id,
+    jsonb_extract_path_text(INSTANCE.jsonb, 'title') AS instance_title
+FROM 
+    folio_inventory.instance
+```
+
+**Alternative titles**
+The alternative titles contains several titles like parallel title, uniform title and more. They are part of the instance record and stored in an array. Since there can be multiple alternative titles or title types and therefore several in the array, note that the query may cause you to get multiple rows in the result.
+
+Example:
+```
+WITH alternative_titles AS (
+    SELECT 
+        instance.id AS instance_id,
+        jsonb_extract_path_text(alternative_titles.jsonb, 'alternativeTitle') AS alternative_title,
+        jsonb_extract_path_text(alternative_titles.jsonb, 'alternativeTitleTypeId') :: UUID AS alternative_title_type_id
+    FROM 
+        folio_inventory.instance
+        CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'alternativeTitles')) WITH ORDINALITY AS alternative_titles (jsonb)
+)
+SELECT 
+    alternative_titles.instance_id,
+    alternative_titles.alternative_title,
+    alternative_titles.alternative_title_type_id,
+    jsonb_extract_path_text(alternative_title_type.jsonb, 'name') AS alternative_title_type_name
+FROM 
+    alternative_titles
+    LEFT JOIN folio_inventory.alternative_title_type ON alternative_title_type.id = alternative_titles.alternative_title_type_id
+```
 
 [[top](#inventory)]
 
 2.1.2.2\. Parallel title
 --------------------
+See also RDA 2.3.3 - The parallel title is the main title in one other language and/or writing
 
 
 [[top](#inventory)]
@@ -236,25 +274,25 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 2.1.2.15\. Mode of issuance
 --------------------
-
+Erscheinugsweise
 
 [[top](#inventory)]
 
 2.1.2.16\. Instance type
 --------------------
-
+Inhaltstyp
 
 [[top](#inventory)]
 
 2.1.2.17\. Instance format
 --------------------
-
+Medien- und Datenträgertyp --> Item Medientyp unter material_type
 
 [[top](#inventory)]
 
 2.1.2.18\. Nature of content
 --------------------
-
+Art des Inhalts
 
 [[top](#inventory)]
 
@@ -398,7 +436,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 2.3.2.1\. Item information
 --------------------
-
+Item Medientyp unter material_type nicht zu verwechseln mit "Medien- und Datenträgertyp" unter instance_format
 
 [[top](#inventory)]
 
