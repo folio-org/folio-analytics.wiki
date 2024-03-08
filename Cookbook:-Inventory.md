@@ -318,6 +318,19 @@ WHERE
 
 2.1.2.9\. Physical descriptions
 --------------------
+The physical description of a manifestation describes the extent, dimensions, and other physical details in such a way that it can be distinguished from other manifestations with similar characteristics.
+
+With FOLIO, several RDA elements are combined and saved as a string. This could be e.g. Page count, illustrative content, dimensions and so on. These strings are stored in an array in the instance's record. The following example shows how you can query the data.
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    physical_descriptions.jsonb AS physical_descriptions
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'physicalDescriptions')) WITH ORDINALITY AS physical_descriptions (jsonb)
+```
 
 
 [[top](#inventory)]
