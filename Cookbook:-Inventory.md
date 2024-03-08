@@ -275,8 +275,6 @@ FROM
 --------------------
 
 
-[[top](#inventory)]
-
 **Publication place**
 
 **Publisher**
