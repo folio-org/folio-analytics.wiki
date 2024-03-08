@@ -295,7 +295,24 @@ FROM
 
 2.1.2.8\. Identifier
 --------------------
+There are many different identifiers that can be saved to an instance in FOLIO. For this reason the identifiers are stored in an array in the instance's record. The following example shows how you can query the data.
 
+Tip: Filter the type of identifier you need in the Where clause.
+
+Example:
+```
+SELECT 
+    instance.id,
+    jsonb_extract_path_text(identifiers.jsonb, 'value') AS value,
+    jsonb_extract_path_text(identifiers.jsonb, 'identifierTypeId') :: UUID AS identifier_type_id,
+    jsonb_extract_path_text(identifier_type.jsonb, 'name') AS identifier_type_name
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'identifiers')) WITH ORDINALITY AS identifiers (jsonb)
+    LEFT JOIN folio_inventory.identifier_type ON identifier_type.id = jsonb_extract_path_text(identifiers.jsonb, 'identifierTypeId') :: UUID
+WHERE 
+    jsonb_extract_path_text(identifier_type.jsonb, 'name') = 'ISBN'
+```
 
 [[top](#inventory)]
 
