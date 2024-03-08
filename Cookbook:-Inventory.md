@@ -213,7 +213,7 @@ WHERE
 
 2.1.2.2.2\. Uniform title
 --------------------
-See also RDA 6.2.2. - The preferred title of the work is the title or title form chosen to identify the work. The preferred title is also the basis for the standardized search entry that represents this work.
+See also RDA 6.2.2 - The preferred title of the work is the title or title form chosen to identify the work. The preferred title is also the basis for the standardized search entry that represents this work.
 
 Uniform titles are part of the alternative titles in FOLIO. You can filter out these types of titles by filtering the alternative title type name.
 
@@ -273,14 +273,22 @@ FROM
 
 2.1.2.7\. Publication statement
 --------------------
+See also RDA 2.8 - A statement identifying the place or places of publication, publisher or publishers, and date or dates of publication of a resource. Publication statements include statements relating to the publication, release, or issuing of a manifestation. Consider all online resources to be published. For early printed resources, distribution and manufacture statements relating to booksellers and printers may be treated as publication statements
 
+In FOLIO, this information is stored together as a group and stored in an array in the instance's record. The following example shows how you can query the data.
 
-**Publication place**
-
-**Publisher**
-
-**Date of publication**
-
+Example:
+```
+SELECT
+    instance.id AS instance_id,
+    jsonb_extract_path_text(publication_statement.jsonb, 'place') AS place,
+    jsonb_extract_path_text(publication_statement.jsonb, 'publisher') AS publisher,
+    jsonb_extract_path_text(publication_statement.jsonb, 'dateOfPublication') AS date_of_publication,
+    jsonb_extract_path_text(publication_statement.jsonb, 'role') AS role
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'publication')) WITH ORDINALITY AS publication_statement (jsonb)
+```
 
 
 [[top](#inventory)]
