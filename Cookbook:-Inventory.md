@@ -345,7 +345,28 @@ Sample Output:
 
 2.1.2.10\. Languages
 --------------------
+See also RDA 6.11 - The language in which the work is expressed.
 
+In FOLIO, languages ​​are stored in an array in the instance's record. The following example shows how you can query the data.
+
+Example:
+```
+SELECT
+    instance.id AS instance_id,
+    jsonb_extract_path_text(instance.jsonb, 'hrid') AS instance_hrid,
+    languages.jsonb AS instance_language,
+    languages.ordinality AS language_ordinality
+FROM
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(jsonb, 'languages')) WITH ORDINALITY AS languages (jsonb)
+```
+
+Sample Output:
+
+|instance_id|instance_hrid|instance_language|language_ordinality|
+|---|---|---|---|
+|5eb4bdf0-04d3-408d-a418-300276845c90|in00000000004|eng|1|
+|1c1f2b01-d1db-41a6-a51e-3a92860a6b14|in00000000008|ger|1|
 
 [[top](#inventory)]
 
