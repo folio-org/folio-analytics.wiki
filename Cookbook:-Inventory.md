@@ -347,7 +347,7 @@ Sample Output:
 --------------------
 See also RDA 6.11 - The language in which the work is expressed.
 
-In FOLIO, languages ​​are stored in an array in the instance's record. The following example shows how you can query the data.
+In FOLIO, languages ​​are stored in an array in the instance's record. The following example shows how you can query the data. Please note: The instances can always have multiple languages.
 
 Example:
 ```
