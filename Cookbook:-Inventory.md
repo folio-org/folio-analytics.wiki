@@ -384,7 +384,28 @@ Sample Output:
 
 2.1.2.13\. Mode of issuance
 --------------------
-Erscheinugsweise
+See also RDA 2.13 - A categorization that reflects whether a manifestation appears in one part or multiple parts, the manner in which it is updated, and whether its completion is predetermined or not. There are 4 different types according to RDA: Single unit, Multi-part monograph, Ongoing resource, Integrating resource. In FOLIO, they have sometimes other words for.
+
+|RDA|FOLIO|
+|---|---|
+|Single unit|single unit|
+|Multi-part monograph|multipart monograph|
+|Ongoing resource|serial|
+|Integrating resource|integrating resource|
+| / | unspecified|
+
+The following example shows how to get the data for the mode of issuance.
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    jsonb_extract_path_text(mode_of_issuance.jsonb, 'name') AS mode_of_issuance
+FROM 
+    folio_inventory.instance
+    LEFT JOIN folio_inventory.mode_of_issuance ON mode_of_issuance.id = jsonb_extract_path_text(instance.jsonb, 'modeOfIssuanceId') :: UUID
+```
+
 
 [[top](#inventory)]
 
