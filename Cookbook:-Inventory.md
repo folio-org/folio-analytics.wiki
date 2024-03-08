@@ -29,19 +29,17 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.4\. Authors](#2124-authors)
             - [2.1.2.5\. Contributors](#2125-contributors)
             - [2.1.2.6\. Edition](#2126-edition)
-            - [2.1.2.7\. Publication place](#2127-publication-place)
-            - [2.1.2.8\. Publisher](#2128-publisher)
-            - [2.1.2.9\. Date of publication](#2129-date-of-publication)
-            - [2.1.2.10\. Identifier](#21210-identifier)
-            - [2.1.2.11\. Physical descriptions](#21211-physical-descriptions)
-            - [2.1.2.12\. Languages](#21212-languages)
-            - [2.1.2.13\. Serial title](#21213-serial-title)
-            - [2.1.2.14\. Serial number](#21214-serial-number)
-            - [2.1.2.15\. Mode of issuance](#21215-mode-of-issuance)
-            - [2.1.2.16\. Instance type](#21216-instance-type)
-            - [2.1.2.17\. Instance format](#21217-instance-format)
-            - [2.1.2.18\. Nature of content](#21218-nature-of-content)
-            - [2.1.2.19\. Dissertation or thesis information](#21219-dissertation-or-thesis-information)
+            - [2.1.2.7\. Publication statement](#2127-publication-statement)
+            - [2.1.2.8\. Identifier](#2128-identifier)
+            - [2.1.2.9\. Physical descriptions](#2129-physical-descriptions)
+            - [2.1.2.10\. Languages](#21210-languages)
+            - [2.1.2.11\. Serial title](#21211-serial-title)
+            - [2.1.2.12\. Serial number](#21212-serial-number)
+            - [2.1.2.13\. Mode of issuance](#21213-mode-of-issuance)
+            - [2.1.2.14\. Instance type](#21214-instance-type)
+            - [2.1.2.15\. Instance format](#21215-instance-format)
+            - [2.1.2.16\. Nature of content](#21216-nature-of-content)
+            - [2.1.2.17\. Dissertation or thesis information](#21217-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -273,79 +271,77 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.7\. Publication place
+2.1.2.7\. Publication statement
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.8\. Publisher
+**Publication place**
+
+**Publisher**
+
+**Date of publication**
+
+
+
+[[top](#inventory)]
+
+2.1.2.8\. Identifier
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.9\. Date of publication
+2.1.2.9\. Physical descriptions
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.10\. Identifier
+2.1.2.10\. Languages
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.11\. Physical descriptions
+2.1.2.11\. Serial title
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.12\. Languages
+2.1.2.12\. Serial number
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.13\. Serial title
---------------------
-
-
-[[top](#inventory)]
-
-2.1.2.14\. Serial number
---------------------
-
-
-[[top](#inventory)]
-
-2.1.2.15\. Mode of issuance
+2.1.2.13\. Mode of issuance
 --------------------
 Erscheinugsweise
 
 [[top](#inventory)]
 
-2.1.2.16\. Instance type
+2.1.2.14\. Instance type
 --------------------
 Inhaltstyp
 
 [[top](#inventory)]
 
-2.1.2.17\. Instance format
+2.1.2.15\. Instance format
 --------------------
 Medien- und Datenträgertyp --> Item Medientyp unter material_type
 
 [[top](#inventory)]
 
-2.1.2.18\. Nature of content
+2.1.2.16\. Nature of content
 --------------------
 Art des Inhalts
 
 [[top](#inventory)]
 
-2.1.2.19\. Dissertation or thesis information
+2.1.2.17\. Dissertation or thesis information
 --------------------
 
 
