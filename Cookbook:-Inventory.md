@@ -332,6 +332,13 @@ FROM
     CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'physicalDescriptions')) WITH ORDINALITY AS physical_descriptions (jsonb)
 ```
 
+Sample Output:
+
+|instance_id|physical_descriptions|
+|---|---|
+|1c1f2b01-d1db-41a6-a51e-3a92860a6b14|307, [16] S.; Ill., Kt.|
+|84e22c03-114e-40f0-8561-07950a6f5460|216 pages : illustrations ; 24 cm|
+
 
 [[top](#inventory)]
 
