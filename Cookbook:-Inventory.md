@@ -257,7 +257,19 @@ WHERE
 
 2.1.2.6\. Edition
 --------------------
+The information about the edition statement, imprint and other publication source information. This means that multiple editions can be stored. The editions are therefore stored in an array and must be extracted.
 
+Example:
+```
+SELECT
+    instance.id AS instance_id,
+    jsonb_extract_path_text(instance.jsonb, 'hrid') AS instance_hrid,
+    editions.jsonb AS edition,
+    editions.ordinality AS edition_ordinality
+FROM
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'editions')) WITH ORDINALITY AS editions (jsonb)
+```
 
 [[top](#inventory)]
 
