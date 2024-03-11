@@ -430,6 +430,13 @@ FROM
     LEFT JOIN folio_inventory.classification_type ON classification_type.id = jsonb_extract_path_text(classifications.jsonb, 'classificationTypeId') :: UUID
 ```
 
+Sample Output:
+
+|instance_id|classification_number|classification_type_id|classification_type_name|classification_source|
+|---|---|---|---|---|
+|5eb4bdf0-04d3-408d-a418-300276845c90|JZ1318 .M3877 2021eb|ce176ace-a53e-4b4d-aa89-725ed7b2edac|LC|folio|
+|5eb4bdf0-04d3-408d-a418-300276845c90|303.482|42471af9-7d25-4f3a-bf78-60d29dcf463b|Dewey|folio|
+
 
 [[top](#inventory)]
 
