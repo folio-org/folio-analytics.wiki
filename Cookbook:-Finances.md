@@ -13,9 +13,10 @@
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
     - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-invoice-line)
     - [3.2\. Purchase order and invoice](#32-purchase-order-and-invoice)
-- [4\. Organizations](#4-organizations)
-    - [4.1\. Purchase orders and organizations](#41-purchase-orders-and-organizations)
-    - [4.2\. Invoices and organizations](#42-invoices-and-organizations)
+- [4\. Vouchers](#4-vouchers]
+- [5\. Organizations](#5-organizations)
+    - [5.1\. Purchase orders and organizations](#51-purchase-orders-and-organizations)
+    - [5.2\. Invoices and organizations](#52-invoices-and-organizations)
 
 1\. General
 --------------------
@@ -122,7 +123,7 @@ In this example you can see that you only have to use the prepared sql statement
 2.2.1\. Transaction amounts for credits
 --------------------
 The transaction amounts for `credits` are always positive in the transaction table. If you want to use these for calculations, you must build a case distinction into your database query to get negative amounts. The following example shows how the calculation is carried out within the case distinction.
-
+ 
 In addition, it may be necessary to merge the fund IDs `from_fund_id` and `to_fund_id` into one column. Especially for credits, the fund ID is stored under `to_fund_id`. This allows you to better use the UUID for funds.
 
 Example:
@@ -244,11 +245,92 @@ You can use these UUIDs for the connection. However, you should know that the in
 
 [[top](#finances)]
 
+4\. Vouchers
+--------------------
+The typical payment chain also exists in FOLIO: Invoice > Transaction > Voucher. This means you have an invoice that you pay. The moment you approve the invoice, a transaction is created. Later you have to transfer the invoice to pay status. After the transaction the system creates a voucher with voucher lines. The following example shows how to query the information about the vouchers. In this example we first look at the voucher lines and connect them to the record for the voucher.
 
-4\. Organizations
+Example:
+```
+SELECT 
+    voucher_lines.id AS voucher_line_id,
+    jsonb_extract_path_text(fund_distributions.jsonb, 'value') :: NUMERIC(19,2) AS voucher_line_value,
+    jsonb_extract_path_text(fund_distributions.jsonb, 'distributionType') AS voucher_line_distribution_type,
+    jsonb_extract_path_text(fund_distributions.jsonb, 'fundId') :: UUID AS fund_id,
+    jsonb_extract_path_text(fund_distributions.jsonb, 'code') AS voucher_line_fund_code, 
+    jsonb_extract_path_text(fund_distributions.jsonb, 'expenseClassId') :: UUID AS voucher_line_expense_class_id,
+    jsonb_extract_path_text(fund_distributions.jsonb, 'encumbrance') :: UUID AS voucher_line_encumbrance_id,	
+    jsonb_extract_path_text(fund_distributions.jsonb, 'invoiceLineId') :: UUID AS invoice_line_id,
+    jsonb_extract_path_text(voucher_lines.jsonb, 'externalAccountNumber') AS external_account_number,
+    vouchers.id AS voucher_id,
+    jsonb_extract_path_text(vouchers.jsonb, 'voucherDate') :: TIMESTAMPTZ AS voucher_voucher_date,
+    jsonb_extract_path_text(vouchers.jsonb, 'voucherNumber') :: INTEGER AS voucher_voucher_number,
+    jsonb_extract_path_text(vouchers.jsonb, 'status') AS voucher_status,
+    jsonb_extract_path_text(vouchers.jsonb, 'amount') :: NUMERIC(19,2) AS voucher_total_amount,
+    jsonb_extract_path_text(vouchers.jsonb, 'systemCurrency') AS voucher_system_currency,
+    jsonb_extract_path_text(vouchers.jsonb, 'invoiceCurrency') AS voucher_invoice_currency,
+    jsonb_extract_path_text(vouchers.jsonb, 'exchangeRate') :: NUMERIC(19,14) AS voucher_exchange_rate,
+    jsonb_extract_path_text(vouchers.jsonb, 'vendorId') :: UUID AS voucher_vendor_id,
+    jsonb_extract_path_text(vouchers.jsonb, 'invoiceId') :: UUID AS voucher_invoice_id,    
+    jsonb_extract_path_text(vouchers.jsonb, 'batchGroupId') :: UUID AS voucher_batch_group_id,          
+    COALESCE(jsonb_extract_path_text(vouchers.jsonb, 'exportToAccounting') :: BOOLEAN, FALSE) AS voucher_export_to_accounting,
+    COALESCE(jsonb_extract_path_text(vouchers.jsonb, 'enclosureNeeded') :: BOOLEAN, FALSE) AS voucher_enclosure_needed
+FROM 
+    folio_invoice.voucher_lines
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(voucher_lines.jsonb, 'fundDistributions')) WITH ORDINALITY AS fund_distributions (jsonb)
+    LEFT JOIN folio_invoice.vouchers ON vouchers.id = jsonb_extract_path_text(voucher_lines.jsonb, 'voucherId') :: UUID
+```
+
+If you want to connect the voucher lines with their invoice lines, please note that you need several UUIDs to create a meaningful connection. 
+
+You need the UUIDs:
+* invoiceLineId
+* fundId
+* expenseClassId
+
+The JOIN to the invoice line takes place in a single line with several UUIDs that are linked with an AND. Additionally, you must note that the expense class id is optional. For this reason you need a UNION when querying data.
+
+Example:
+```
+WITH invoice_lines AS (
+    SELECT
+        invoice_lines.id AS invoice_line_id,
+        jsonb_extract_path_text(fund_distributions.jsonb, 'fundId') :: UUID AS fund_id,
+        jsonb_extract_path_text(fund_distributions.jsonb, 'expenseClassId') :: UUID AS expense_class_id
+    FROM
+        folio_invoice.invoice_lines
+        CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(invoice_lines.jsonb, 'fundDistributions')) WITH ORDINALITY AS fund_distributions (jsonb)
+)
+SELECT
+    *
+FROM
+    folio_invoice.voucher_lines
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(voucher_lines.jsonb, 'fundDistributions')) WITH ORDINALITY AS fund_distributions (jsonb)
+    LEFT JOIN folio_invoice.vouchers ON vouchers.id = jsonb_extract_path_text(voucher_lines.jsonb, 'voucherId') :: UUID
+    LEFT JOIN invoice_lines ON invoice_lines.invoice_line_id = jsonb_extract_path_text(fund_distributions.jsonb, 'invoiceLineId') :: UUID
+        AND invoice_lines.fund_id = jsonb_extract_path_text(fund_distributions.jsonb, 'fundId') :: UUID
+WHERE 
+    jsonb_extract_path_text(fund_distributions.jsonb, 'expenseClassId') IS NULL 
+UNION 
+SELECT
+    *
+FROM
+    folio_invoice.voucher_lines
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(voucher_lines.jsonb, 'fundDistributions')) WITH ORDINALITY AS fund_distributions (jsonb)
+    LEFT JOIN folio_invoice.vouchers ON vouchers.id = jsonb_extract_path_text(voucher_lines.jsonb, 'voucherId') :: UUID
+    LEFT JOIN invoice_lines ON invoice_lines.invoice_line_id = jsonb_extract_path_text(fund_distributions.jsonb, 'invoiceLineId') :: UUID
+        AND invoice_lines.fund_id = jsonb_extract_path_text(fund_distributions.jsonb, 'fundId') :: UUID
+        AND invoice_lines.expense_class_id = jsonb_extract_path_text(fund_distributions.jsonb, 'expenseClassId') :: UUID
+WHERE 
+    jsonb_extract_path_text(fund_distributions.jsonb, 'expenseClassId') IS NOT NULL 
+```
+
+
+[[top](#finances)]
+
+5\. Organizations
 --------------------
 
-4.1\. Purchase orders and organizations
+5.1\. Purchase orders and organizations
 --------------------
 In Orders you can link to organizations depending on their role for the order.
 
@@ -271,7 +353,7 @@ FROM
 [[top](#finances)]
 
 
-4.2\. Invoices and organizations
+5.2\. Invoices and organizations
 --------------------
 In Invoices you can link to organizations depending on their role for the invoice.
 
