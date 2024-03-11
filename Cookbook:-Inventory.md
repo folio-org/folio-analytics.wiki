@@ -448,7 +448,7 @@ Example:
 ```
 SELECT 
     instance.id AS instance_id,
-    jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'subjects')) AS subjects
+    jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'subjects')) AS subject
 FROM 
     folio_inventory.instance
 ```
