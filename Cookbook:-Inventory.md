@@ -41,10 +41,6 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 		- [2.1.4\. Statistic codes](#214-statistic-codes)
     - [2.2\. Holdings](#22-holdings)
         - [2.2.1\. Metadata to the holdings record](#221-metadata-to-the-holdings-record)
-            - [2.2.1.1\. Holdings record source](#2211-holdings-record-source)
-            - [2.2.1.2\. Version](#2212-version)
-            - [2.2.1.3\. Dates](#2213-dates)
-            - [2.2.1.4\. Creator and updater](#2214-creator-and-updater)
         - [2.2.2\. Holdings record](#222-holdings-record-data)
             - [2.2.2.1\. HRID - Human readable ID](#2221-hrid-human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
@@ -53,9 +49,6 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
         - [2.2.3\. Statistic codes](#223-statistic-codes)
     - [2.3\. Items](#23-items)
         - [2.3.1\. Metadata to the item record](#231-metadata-to-the-item-record)
-            - [2.3.1.1\. Version](#2311-version)
-            - [2.3.1.2\. Dates](#2312-dates)
-            - [2.3.1.3\. Creator and updater](#2313-creator-and-updater)
         - [2.3.2\. Item record](#232-item-record)
             - [2.3.2.1\. Item information](#2321-item-information)
             - [2.3.2.2\. Notes](#2322-notes)
@@ -449,30 +442,6 @@ Art des Inhalts
 
 [[top](#inventory)]
 
-2.2.1.1\. Holdings record source
---------------------
-
-
-[[top](#inventory)]
-
-2.2.1.2\. Version
---------------------
-
-
-[[top](#inventory)]
-
-2.2.1.3\. Dates
---------------------
-
-
-[[top](#inventory)]
-
-2.2.1.4\. Creator and updater
---------------------
-
-
-[[top](#inventory)]
-
 2.2.2\. Holdings record
 --------------------
 
@@ -516,24 +485,6 @@ Art des Inhalts
 [[top](#inventory)]
 
 2.3.1\. Metadata to the item record
---------------------
-
-
-[[top](#inventory)]
-
-2.3.1.1\. Version
---------------------
-
-
-[[top](#inventory)]
-
-2.3.1.2\. Dates
---------------------
-
-
-[[top](#inventory)]
-
-2.3.1.3\. Creator and updater
 --------------------
 
 
