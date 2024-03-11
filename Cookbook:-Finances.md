@@ -13,7 +13,7 @@
 - [3\. Relations between purchase order and invoice](#3-relations-between-purchase-order-and-invoice)
     - [3.1\. Purchase order line and invoice line](#31-purchase-order-line-and-invoice-line)
     - [3.2\. Purchase order and invoice](#32-purchase-order-and-invoice)
-- [4\. Vouchers](#4-vouchers]
+- [4\. Vouchers](#4-vouchers)
 - [5\. Organizations](#5-organizations)
     - [5.1\. Purchase orders and organizations](#51-purchase-orders-and-organizations)
     - [5.2\. Invoices and organizations](#52-invoices-and-organizations)
