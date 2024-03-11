@@ -442,6 +442,18 @@ Sample Output:
 
 2.1.3.2\. Subjects
 --------------------
+Subjects are stored in the instance record as array elements. You can simply query this array to get the subjects.
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'subjects')) AS subjects
+FROM 
+    folio_inventory.instance
+```
+
+If you need a list of the subjects for an instance record in one line, please use the aggregation function string_agg().
 
 
 [[top](#inventory)]
