@@ -15,11 +15,6 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 - [2\. Querying the data](#2-querying-the-data)
     - [2.1\. Instance](#21-instance)
         - [2.1.1\. Metadata to the instance record](#211-metadata-to-the-instance-record)
-            - [2.1.1.1\. Instance record source](#2111-instance-record-source)
-            - [2.1.1.2\. Version](#2112-version)
-            - [2.1.1.3\. Dates](#2113-dates)
-            - [2.1.1.4\. Creator and updater](#2114-creator-and-updater)
-            - [2.1.1.5\. Discovery suppress status](#2115-discovery-suppress-status)
         - [2.1.2\. Descriptive cataloging](#212-descriptive-cataloging)
             - [2.1.2.1\. Main title](#2121-main-title)
             - [2.1.2.2\. Alternative titles](#2122-alternative-titles)			
@@ -110,37 +105,22 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 2.1.1\. Metadata to the instance record
 --------------------
+Every record in FOLIO has metadata. An instance's metadata can be queried as follows.
 
-
-[[top](#inventory)]
-
-2.1.1.1\. Instance record source
---------------------
-
-
-[[top](#inventory)]
-
-2.1.1.2\. Version
---------------------
-
-
-[[top](#inventory)]
-
-2.1.1.3\. Dates
---------------------
-
-
-[[top](#inventory)]
-
-2.1.1.4\. Creator and updater
---------------------
-
-
-[[top](#inventory)]
-
-2.1.1.5\. Discovery suppress status
---------------------
-
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    jsonb_extract_path_text(instance.jsonb, 'source') AS record_source,
+    jsonb_extract_path_text(instance.jsonb, '_version') :: INTEGER AS version,
+    jsonb_extract_path_text(instance.jsonb, 'metadata', 'createdDate') :: TIMESTAMPTZ AS created_date,
+    jsonb_extract_path_text(instance.jsonb, 'metadata', 'updatedDate') :: TIMESTAMPTZ AS updated_date,
+    jsonb_extract_path_text(instance.jsonb, 'metadata', 'createdByUserId') :: UUID AS created_by_user_id,
+    jsonb_extract_path_text(instance.jsonb, 'metadata', 'updatedByUserId') :: UUID AS updated_by_user_id,
+    COALESCE(jsonb_extract_path_text(instance.jsonb, 'discoverySuppress') :: BOOLEAN, FALSE) AS discovery_suppress
+FROM 
+    folio_inventory.instance
+```
 
 [[top](#inventory)]
 
