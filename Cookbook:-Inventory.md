@@ -414,6 +414,21 @@ Art des Inhalts
 
 2.1.3.1\. Classifications
 --------------------
+There are different types of classifications in the world. In FOLIO you can therefore store several classifications with their classification type for an instance record. If you only need a specific type, filter it using the WHERE clause.
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    jsonb_extract_path_text(classifications.jsonb, 'classificationNumber') AS classification_number,
+    jsonb_extract_path_text(classifications.jsonb, 'classificationTypeId') :: UUID AS classification_type_id,
+    jsonb_extract_path_text(classification_type.jsonb, 'name') AS classification_type_name,
+    jsonb_extract_path_text(classification_type.jsonb, 'source') AS classification_source
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'classifications')) WITH ORDINALITY AS classifications (jsonb)
+    LEFT JOIN folio_inventory.classification_type ON classification_type.id = jsonb_extract_path_text(classifications.jsonb, 'classificationTypeId') :: UUID
+```
 
 
 [[top](#inventory)]
