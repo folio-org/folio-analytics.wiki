@@ -497,7 +497,7 @@ SELECT
     instance_id,
     statistical_code_id,
     jsonb_extract_path_text(statistical_code.jsonb, 'code') AS statistical_code,
-    jsonb_extract_path_text(statistical_code.jsonb, 'name') AS statistical_name,
+    jsonb_extract_path_text(statistical_code.jsonb, 'name') AS statistical_code_name,
     jsonb_extract_path_text(statistical_code.jsonb, 'source') AS statistical_source,
     jsonb_extract_path_text(statistical_code.jsonb, 'statisticalCodeTypeId') :: UUID AS statistical_code_type_id,
     jsonb_extract_path_text(statistical_code_type.jsonb, 'name') AS statistical_code_type_name,
