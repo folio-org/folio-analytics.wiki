@@ -9,7 +9,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 ## Table of Contents
 - [1\. Basics about the data storage](#1-basics-about-the-data-storage)
     - [1.1\. What you can find in the inventory storage?](#11-what-you-can-find-in-the-inventory-storage)
-    - [1.2\. How to querying the data from Inventory of the different levels in the JSON objects](#12-how-to-querying-the-data-from-inventory-of-the-different-levels-in-the-json-objects)
+    - [1.2\. How to querying arrays in the records?](#12-how-to-querying-arrays-in-the-records)
     - [1.3\. Book binding with other works](#13-book-binding-with-other-works)
 - [2\. Querying the data](#2-querying-the-data)
     - [2.1\. Instance](#21-instance)
@@ -94,7 +94,7 @@ _Please note: The description for locations can be found in the cookbook Resourc
 [[top](#inventory)]
 
 
-1.2\. How to querying the data from Inventory of the different levels in the JSON objects
+1.2\. How to querying arrays in the records?
 --------------------
 Each record is stored as a JSON object. Metadb handles the transformation of the data. However, there are some special things to consider when querying the data.
 
