@@ -319,7 +319,7 @@ Sample Output:
 
 [[top](#inventory)]
 
-2.1.2.6\. Edition
+2.1.2.5\. Edition
 --------------------
 The information about the edition statement, imprint and other publication source information. This means that multiple editions can be stored. The editions are therefore stored in an array and must be extracted.
 
@@ -337,7 +337,7 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.7\. Publication statement
+2.1.2.6\. Publication statement
 --------------------
 See also RDA 2.8 - A statement identifying the place or places of publication, publisher or publishers, and date or dates of publication of a resource. Publication statements include statements relating to the publication, release, or issuing of a manifestation. Consider all online resources to be published. For early printed resources, distribution and manufacture statements relating to booksellers and printers may be treated as publication statements
 
@@ -359,7 +359,7 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.8\. Identifier
+2.1.2.7\. Identifier
 --------------------
 There are many different identifiers that can be saved to an instance in FOLIO. For this reason the identifiers are stored in an array in the instance's record. The following example shows how you can query the data.
 
@@ -382,7 +382,7 @@ WHERE
 
 [[top](#inventory)]
 
-2.1.2.9\. Physical descriptions
+2.1.2.8\. Physical descriptions
 --------------------
 The physical description of a manifestation describes the extent, dimensions, and other physical details in such a way that it can be distinguished from other manifestations with similar characteristics.
 
@@ -409,7 +409,7 @@ Sample Output:
 
 [[top](#inventory)]
 
-2.1.2.10\. Languages
+2.1.2.9\. Languages
 --------------------
 See also RDA 6.11 - The language in which the work is expressed.
 
@@ -436,19 +436,19 @@ Sample Output:
 
 [[top](#inventory)]
 
-2.1.2.11\. Serial title
+2.1.2.10\. Serial title
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.12\. Serial number
+2.1.2.11\. Serial number
 --------------------
 
 
 [[top](#inventory)]
 
-2.1.2.13\. Mode of issuance
+2.1.2.12\. Mode of issuance
 --------------------
 See also RDA 2.13 - A categorization that reflects whether a manifestation appears in one part or multiple parts, the manner in which it is updated, and whether its completion is predetermined or not. There are 4 different types according to RDA: Single unit, Multi-part monograph, Ongoing resource, Integrating resource. In FOLIO, they have sometimes other words for.
 
@@ -475,25 +475,25 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.14\. Instance type
+2.1.2.13\. Instance type
 --------------------
 Inhaltstyp
 
 [[top](#inventory)]
 
-2.1.2.15\. Instance format
+2.1.2.14\. Instance format
 --------------------
 Medien- und Datenträgertyp --> Item Medientyp unter material_type
 
 [[top](#inventory)]
 
-2.1.2.16\. Nature of content
+2.1.2.15\. Nature of content
 --------------------
 Art des Inhalts
 
 [[top](#inventory)]
 
-2.1.2.17\. Dissertation or thesis information
+2.1.2.16\. Dissertation or thesis information
 --------------------
 
 
