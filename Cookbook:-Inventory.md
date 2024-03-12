@@ -275,9 +275,9 @@ WHERE
 
 2.1.2.4\. Persons, families and corporations
 --------------------
-* In FOLIO, FRBR group 2 is stored within the instance record. 
+* In FOLIO, `FRBR group 2` is stored within the instance record. 
 * The informations are stored grouped as an object within an array. An object is created in the array for each entity.
-* The property name for this array is "contributors" but it can contains all relationships to the resource, e.g. also the creators and so on.
+* The property name for this array is `contributors` but it can **contains all relationships to the resource**, e.g. also the creators and so on.
 
 _For the German Community: Please take a look to the list `AH-017` from the standardization council._
 
