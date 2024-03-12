@@ -122,9 +122,9 @@ When querying data, it is therefore recommended to querying this data within a C
 
 Example:
 ```
-WITH instance_publication as (
+WITH instance_publication AS (
     SELECT
-        instance.id as instance_id,
+        instance.id AS instance_id,
         ...
 )
 SELECT
