@@ -8,10 +8,9 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 ## Table of Contents
 - [1\. Basics about the data storage](#1-basics-about-the-data-storage)
-    - [1.1\. Hierarchy in Inventory](#11-hierarchy-in-inventory)
-    - [1.2\. Modules and tables](#12-modules-and-tables)
-    - [1.3\. How to querying the data from Inventory of the different levels in the JSON objects](#13-how-to-querying-the-data-from-inventory-of-the-different-levels-in-the-json-objects)
-    - [1.4\. Book binding with other works](#14-book-binding-with-other-works)
+    - [1.1\. What you can find in the inventory storage?](#11-what-you-can-find-in-the-inventory-storage)
+    - [1.2\. How to querying the data from Inventory of the different levels in the JSON objects](#12-how-to-querying-the-data-from-inventory-of-the-different-levels-in-the-json-objects)
+    - [1.3\. Book binding with other works](#13-book-binding-with-other-works)
 - [2\. Querying the data](#2-querying-the-data)
     - [2.1\. Instance](#21-instance)
         - [2.1.1\. Metadata to the instance record](#211-metadata-to-the-instance-record)
@@ -56,29 +55,52 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 1\. Basics about the data storage
 --------------------
+The FOLIO app Inventory stores data in 2 schemas. The business logic in inventory and the records in inventory_storage. If you want to query the records, please use inventory_storage.
+
+Metadb only takes the inventory_storage schema from the FOLIO database and names the schema folio_inventory. The following chapters are described for data queries in Metadb, but can be used for the FOLIO database too. If you use the FOLIO database, you only need to modify the tables accordingly.
 
 
 [[top](#inventory)]
 
-1.1\. Hierarchy in Inventory
+1.1\. What you can find in the inventory storage?
+--------------------
+The logic of data storage within the FOLIO App Inventory is divided into different levels and parts. 
+
+**Parts**
+
+Broadly speaking, there are 2 parts to consider:
+
+* Locations
+* Inventory
+
+The 2 parts each have several tables that can be connected to each other. The 2 parts can also be connected together. 
+
+In this cookbook we will mainly look at the inventory. The part for the locations is already documented in the cookbook for Resource Access (RA).
+
+**Levels**
+
+If there is such a kind of level for the inventory, then it could be described as follows.
+
+`Instance > Holdings > Items`
+
+|Level|Description|
+|---|---|
+|Instance|A bibliographic record. Contains bibliographic and administrative information about a particular title|
+|Holdings|A data record that contains information such as location, call number, and volumes owned, to enable staff to locate and manage library holdings. Holdings records may describe library holdings that are physical, electronic, or other formats.|
+|Items|A data record representing a single item. Contains information needed to identify and track a single item or piece, such as barcode, availability, and material type.|
+
+_Please note: The description for locations can be found in the cookbook Resource Access (RA)._
+
+[[top](#inventory)]
+
+
+1.2\. How to querying the data from Inventory of the different levels in the JSON objects
 --------------------
 
 
 [[top](#inventory)]
 
-1.2\. Modules and tables
---------------------
-
-
-[[top](#inventory)]
-
-1.3\. How to querying the data from Inventory of the different levels in the JSON objects
---------------------
-
-
-[[top](#inventory)]
-
-1.4\. Book binding with other works
+1.3\. Book binding with other works
 --------------------
 
 
