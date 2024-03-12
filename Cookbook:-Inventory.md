@@ -124,14 +124,14 @@ Example:
 ```
 WITH instance_publication as (
     SELECT
-	    instance.id as instance_id,
-		...
+        instance.id as instance_id,
+        ...
 )
 SELECT
     *
 FROM
     folio_inventory.instance
-	LEFT JOIN instance_publication ON instance_publication.instance_id = instance.id
+    LEFT JOIN instance_publication ON instance_publication.instance_id = instance.id
 ```
 
 Also note that if there are more objects in the array, you will get more rows in the result.
