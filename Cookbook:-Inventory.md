@@ -308,7 +308,7 @@ Sample Output:
 |---|---|
 |instance_id|1c1f2b01-d1db-41a6-a51e-3a92860a6b14|
 |entity_name|Krieger, Martin|
-|primary|[x] = True<br/>[ ] = False|
+|primary|<ul><li>- [x] True</li><li>- [ ] False|
 |entity_name_type_id|2b94c631-fca9-4892-a730-03ee529ffe2a|
 |entity_name_type|Personal name|
 |entity_relation_type_id|6e09d47d-95e2-4d8a-831b-f777b8ef6d81|
