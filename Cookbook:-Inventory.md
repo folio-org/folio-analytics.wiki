@@ -120,6 +120,20 @@ A JSON object contains zero, one, or more key-value pairs, also called propertie
 
 When querying data, it is therefore recommended to querying this data within a CTE. The CTE can then be combined with the rest of the record. The connection is made via the UUID of the record. Examples of queries can be found in this cookbook. With other words, you create temporary tables (CTEs) for each property that contains arrays, which you then associate with the entire record. These CTEs also contain the UUID of the entire record. This means you can simply connect the individual CTEs to the entire record with the UUID.
 
+Example:
+```
+WITH instance_publication as (
+    SELECT
+	    instance.id as instance_id,
+		...
+)
+SELECT
+    *
+FROM
+    folio_inventory.instance
+	LEFT JOIN instance_publication ON instance_publication.instance_id = instance.id
+```
+
 Also note that if there are more objects in the array, you will get more rows in the result.
 
 [[top](#inventory)]
