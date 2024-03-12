@@ -13,6 +13,7 @@ _Please note: Fees are in the cookbook for User Management (UM)._
     - [3.1\. Service point information](#31-service-point-information)
     - [3.2\. Calendar information (Opening hours)](#32-calendar-information-opening-hours)
 - [4\. Locations](#4-locations)
+- [5\. Courses](#5-courses)
 
 1\. Loans
 --------------------
@@ -301,5 +302,11 @@ SELECT
 FROM 
     folio_inventory.location
 ```
+
+[[top](#resource-access)]
+
+5\. Courses
+--------------------
+
 
 [[top](#resource-access)]
