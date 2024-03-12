@@ -20,20 +20,19 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
                 - [2.1.2.2.1\. Parallel title](#21221-parallel-title)
                 - [2.1.2.2.2\. Uniform title](#21222-uniform-title)
             - [2.1.2.3\. Subtitle](#2123-subtitle)
-            - [2.1.2.4\. Authors](#2124-authors)
-            - [2.1.2.5\. Contributors](#2125-contributors)
-            - [2.1.2.6\. Edition](#2126-edition)
-            - [2.1.2.7\. Publication statement](#2127-publication-statement)
-            - [2.1.2.8\. Identifier](#2128-identifier)
-            - [2.1.2.9\. Physical descriptions](#2129-physical-descriptions)
-            - [2.1.2.10\. Languages](#21210-languages)
-            - [2.1.2.11\. Serial title](#21211-serial-title)
-            - [2.1.2.12\. Serial number](#21212-serial-number)
-            - [2.1.2.13\. Mode of issuance](#21213-mode-of-issuance)
-            - [2.1.2.14\. Instance type](#21214-instance-type)
-            - [2.1.2.15\. Instance format](#21215-instance-format)
-            - [2.1.2.16\. Nature of content](#21216-nature-of-content)
-            - [2.1.2.17\. Dissertation or thesis information](#21217-dissertation-or-thesis-information)
+            - [2.1.2.4\. Persons, families and corporations](#2124-persons-families-and-corporations)
+            - [2.1.2.5\. Edition](#2125-edition)
+            - [2.1.2.6\. Publication statement](#2126-publication-statement)
+            - [2.1.2.7\. Identifier](#2127-identifier)
+            - [2.1.2.8\. Physical descriptions](#2128-physical-descriptions)
+            - [2.1.2.9\. Languages](#2129-languages)
+            - [2.1.2.10\. Serial title](#21210-serial-title)
+            - [2.1.2.11\. Serial number](#21211-serial-number)
+            - [2.1.2.12\. Mode of issuance](#21212-mode-of-issuance)
+            - [2.1.2.13\. Instance type](#21213-instance-type)
+            - [2.1.2.14\. Instance format](#21214-instance-format)
+            - [2.1.2.15\. Nature of content](#21215-nature-of-content)
+            - [2.1.2.16\. Dissertation or thesis information](#21216-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -274,14 +273,48 @@ WHERE
 
 [[top](#inventory)]
 
-2.1.2.4\. Authors
+2.1.2.4\. Persons, families and corporations
 --------------------
+* In FOLIO, FRBR group 2 is stored within the instance record. 
+* The informations are stored grouped as an object within an array. An object is created in the array for each entity.
+* The property name for this array is "contributors" but it can contains all relationships to the resource, e.g. also the creators and so on.
 
+_For the German Community: Please take a look to the list `AH-017` from the standardization council._
 
-[[top](#inventory)]
+The following example shows how you can query the data.
 
-2.1.2.5\. Contributors
---------------------
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    jsonb_extract_path_text(contributors.jsonb, 'name') AS entity_name,
+    COALESCE(jsonb_extract_path_text(contributors.jsonb, 'primary') :: BOOLEAN, FALSE) AS primary,
+    jsonb_extract_path_text(contributors.jsonb, 'contributorNameTypeId') :: UUID AS entity_name_type_id,
+    jsonb_extract_path_text(contributor_name_type.jsonb, 'name') AS entity_name_type,
+    jsonb_extract_path_text(contributors.jsonb, 'contributorTypeId') :: UUID entity_relation_type_id,
+    jsonb_extract_path_text(contributor_type.jsonb, 'code') AS entity_relation_type_code,
+    jsonb_extract_path_text(contributor_type.jsonb, 'name') AS entity_relation_type_name,
+    jsonb_extract_path_text(contributor_type.jsonb, 'source') AS entity_relation_type_source
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(instance.jsonb, 'contributors')) WITH ORDINALITY AS contributors (jsonb)
+    LEFT JOIN folio_inventory.contributor_name_type ON contributor_name_type.id = jsonb_extract_path_text(contributors.jsonb, 'contributorNameTypeId') :: UUID
+    LEFT JOIN folio_inventory.contributor_type ON contributor_type.id = jsonb_extract_path_text(contributors.jsonb, 'contributorTypeId') :: UUID
+```
+
+Sample Output:
+
+|Attribute|Output|
+|---|---|
+|instance_id|1c1f2b01-d1db-41a6-a51e-3a92860a6b14|
+|entity_name|Krieger, Martin|
+|primary|True or False|
+|entity_name_type_id|2b94c631-fca9-4892-a730-03ee529ffe2a|
+|entity_name_type|Personal name|
+|entity_relation_type_id|6e09d47d-95e2-4d8a-831b-f777b8ef6d81|
+|entity_relation_type_code|aut|
+|entity_relation_type_name|Author|
+|entity_relation_type_source|marcrelator|
 
 
 [[top](#inventory)]
