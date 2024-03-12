@@ -55,9 +55,9 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 
 1\. Basics about the data storage
 --------------------
-The FOLIO app Inventory stores data in 2 schemas. The business logic in inventory and the records in inventory_storage. If you want to query the records, please use inventory_storage.
+The FOLIO app Inventory stores data in 2 schemas. The business logic in `inventory` and the records in `inventory_storage`. If you want to query the records, please use `inventory_storage`.
 
-Metadb only takes the inventory_storage schema from the FOLIO database and names the schema folio_inventory. The following chapters are described for data queries in Metadb, but can be used for the FOLIO database too. If you use the FOLIO database, you only need to modify the tables accordingly.
+`Metadb` **only takes the** `inventory_storage` **schema** from the FOLIO database and names the schema `folio_inventory`. The following chapters are described for data queries in Metadb, but can be used for the FOLIO database too. If you use the FOLIO database, you only need to modify the tables accordingly.
 
 
 [[top](#inventory)]
@@ -68,12 +68,12 @@ The logic of data storage within the FOLIO App Inventory is divided into differe
 
 **Parts**
 
-Broadly speaking, there are 2 parts to consider:
+Broadly speaking, there are two parts to consider:
 
 * Locations
 * Inventory
 
-The 2 parts each have several tables that can be connected to each other. The 2 parts can also be connected together. 
+The two parts each have several tables that can be connected to each other. The two parts can also be connected together. 
 
 In this cookbook we will mainly look at the inventory. The part for the locations is already documented in the cookbook for Resource Access (RA).
 
