@@ -471,7 +471,26 @@ FROM
 
 2.1.2.13\. Instance type
 --------------------
-Inhaltstyp
+See also RDA 6.9 - The instance type descripe the kind of content from the resource. The instance type reflects the form of communication in which the content of the resource is used
+expressed and with what human sense (seeing, hearing, feeling, ...) the content is perceived.
+
+RDA provides a list of values. Examples: _text_, _sounds_ or _two-dimensional moving image_ . These lists are sometimes also offered in translation. Please check this in your system.
+
+In FOLIO the content types are stored in the table `instance_type`. You can associate the content types with the record for the instance.
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    instance_type.id AS instance_type_id,
+    jsonb_extract_path_text(instance_type.jsonb, 'code') AS instance_type_code,
+    jsonb_extract_path_text(instance_type.jsonb, 'name') AS instance_type_name,
+    jsonb_extract_path_text(instance_type.jsonb, 'source') AS instance_type_source
+FROM 
+    folio_inventory.instance 
+    INNER JOIN folio_inventory.instance_type ON instance_type.id = jsonb_extract_path_text(instance.jsonb, 'instanceTypeId') :: UUID
+```
+
 
 [[top](#inventory)]
 
