@@ -491,6 +491,12 @@ FROM
     INNER JOIN folio_inventory.instance_type ON instance_type.id = jsonb_extract_path_text(instance.jsonb, 'instanceTypeId') :: UUID
 ```
 
+Sample Output:
+
+|instance_id|instance_type_id|instance_type_code|instance_type_name|instance_type_source|
+|---|---|---|---|---|
+|5eb4bdf0-04d3-408d-a418-300276845c90|6312d172-f0cf-40f6-b27d-9fa8feaf332f|txt|text|rdacontent|
+
 
 [[top](#inventory)]
 
