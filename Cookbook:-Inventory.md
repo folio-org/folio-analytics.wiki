@@ -11,7 +11,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
     - [1.1\. What you can find in the inventory storage?](#11-what-you-can-find-in-the-inventory-storage)
     - [1.2\. How to querying arrays in the records?](#12-how-to-querying-arrays-in-the-records)
     - [1.3\. Book binding with other works](#13-book-binding-with-other-works)
-- [2\. Querying the data](#2-querying-the-data)
+- [2\. Querying the data of inventory](#2-querying-the-data-of-inventory)
     - [2.1\. Instance](#21-instance)
         - [2.1.1\. Metadata to the instance record](#211-metadata-to-the-instance-record)
         - [2.1.2\. Descriptive cataloging](#212-descriptive-cataloging)
@@ -143,15 +143,12 @@ Also note that if there are more objects in the array, you will get more rows in
 
 [[top](#inventory)]
 
-2\. Querying the data
+2\. Querying the data of inventory
 --------------------
-
-
-[[top](#inventory)]
 
 2.1\. Instance
 --------------------
-
+An instance is a bibliographic record. It contains bibliographic and administrative information about a particular title.
 
 [[top](#inventory)]
 
