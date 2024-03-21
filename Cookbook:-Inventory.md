@@ -537,6 +537,7 @@ Sample Output:
 |instance_id|instance_format_id|instance_format_code|instance_format_name|instance_format_source|
 |---|---|---|---|---|
 |84e22c03-114e-40f0-8561-07950a6f5460|8d511d33-5e85-4c5d-9bce-6e3c9cd0c324|nc|unmediated -- volume|rdacarrier|
+|5eb4bdf0-04d3-408d-a418-300276845c90|f5e8210f-7640-459b-a71f-552567f92369|cr|computer -- online resource|rdacarrier|
 
 
 [[top](#inventory)]
