@@ -502,7 +502,42 @@ Sample Output:
 
 2.1.2.14\. Instance format
 --------------------
-Medien- und Datenträgertyp --> Item Medientyp unter material_type
+In RDA you have two different types. You have the media type and the data carrier type. 
+
+* See also RDA 3.2 for the media type - The media type expresses the category of device required to support the resource to watch, play or run. Examples for media types: `unmediated`, `computer` ...
+* See also RDA 3.3 for the data carrier type - The disk type categorizes the format of the storage medium and the housing of a data carrier - in combination with the type of device required. Examples for data carrier types: `volume`, `online resource` ...
+
+RDA provides lists of the values. These values are sometimes also offered in translation. Please check this in your system.
+
+In FOLIO the different combinations of both types are merged together in records in the table `instance_format`. What is important is that this only concerns the instance's affiliations with the respective types.
+
+Example:
+```
+WITH instance_format_ids AS (
+    SELECT 
+        instance.id AS instance_id,
+        instanceFormatIds.jsonb :: uuid AS instance_format_id
+    FROM 
+        folio_inventory.instance
+        CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'instanceFormatIds')) WITH ORDINALITY AS instanceFormatIds (jsonb)
+)
+SELECT 
+    instance_format_ids.instance_id,
+    instance_format_ids.instance_format_id,
+    jsonb_extract_path_text(instance_format.jsonb, 'code') AS instance_format_code,
+    jsonb_extract_path_text(instance_format.jsonb, 'name') AS instance_format_name,
+    jsonb_extract_path_text(instance_format.jsonb, 'source') AS instance_format_source
+FROM 
+    instance_format_ids
+    LEFT JOIN folio_inventory.instance_format ON instance_format.id = instance_format_ids.instance_format_id
+```
+
+Sample Output:
+
+|instance_id|instance_format_id|instance_format_code|instance_format_name|instance_format_source|
+|---|---|---|---|---|
+|84e22c03-114e-40f0-8561-07950a6f5460|8d511d33-5e85-4c5d-9bce-6e3c9cd0c324|nc|unmediated -- volume|rdacarrier|
+
 
 [[top](#inventory)]
 
