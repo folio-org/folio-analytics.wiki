@@ -502,10 +502,10 @@ Sample Output:
 
 2.1.2.14\. Instance format
 --------------------
-In RDA you have two different types. You have the media type and the data carrier type. 
+In RDA you have two different types. You have the `media type` and the `data carrier type`. 
 
-* See also RDA 3.2 for the media type - The media type expresses the category of device required to support the resource to watch, play or run. Examples for media types: `unmediated`, `computer` ...
-* See also RDA 3.3 for the data carrier type - The disk type categorizes the format of the storage medium and the housing of a data carrier - in combination with the type of device required. Examples for data carrier types: `volume`, `online resource` ...
+* See also RDA 3.2 for the `media type` - The media type expresses the category of device required to support the resource to watch, play or run. Examples for media types: `unmediated`, `computer` ...
+* See also RDA 3.3 for the `data carrier type` - The disk type categorizes the format of the storage medium and the housing of a data carrier - in combination with the type of device required. Examples for data carrier types: `volume`, `online resource` ...
 
 RDA provides lists of the values. These values are sometimes also offered in translation. Please check this in your system.
 
