@@ -474,7 +474,7 @@ FROM
 See also RDA 6.9 - The instance type descripe the kind of content from the resource. The instance type reflects the form of communication in which the content of the resource is used
 expressed and with what human sense (seeing, hearing, feeling, ...) the content is perceived.
 
-RDA provides a list of values. Examples: `text`, `sounds` or `two-dimensional moving image` . These lists are sometimes also offered in translation. Please check this in your system.
+RDA provides a list of values. Examples: `text`, `sounds` or `two-dimensional moving image` . These values are sometimes also offered in translation. Please check this in your system.
 
 In FOLIO the content types are stored in the table `instance_type`. You can associate the content types with the record for the instance.
 
