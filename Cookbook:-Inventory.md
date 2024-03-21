@@ -496,9 +496,6 @@ Art des Inhalts
 2.1.3\. Subject cataloging
 --------------------
 
-
-[[top](#inventory)]
-
 2.1.3.1\. Classifications
 --------------------
 There are different types of classifications in the world. In FOLIO you can therefore store several classifications with their classification type for an instance record. If you only need a specific type, filter it using the WHERE clause.
