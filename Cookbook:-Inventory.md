@@ -176,9 +176,6 @@ FROM
 2.1.2\. Descriptive cataloging
 --------------------
 
-
-[[top](#inventory)]
-
 2.1.2.1\. Main title
 --------------------
 See also RDA 2.3.2 - The title, which is the main name for the resource.
