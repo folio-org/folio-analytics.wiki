@@ -887,6 +887,30 @@ Sample output:
 
 2.2.3\. Statistic codes
 --------------------
+You can enter statistic codes to an holdings record.
+
+Example:
+```
+WITH statistical_code_ids AS (
+    SELECT 
+        holdings_record.id AS holdings_record_id,
+        jsonb_array_elements_text(jsonb_extract_path(holdings_record.jsonb, 'statisticalCodeIds')) :: UUID AS statistical_code_id
+    FROM 
+        folio_inventory.holdings_record
+)
+SELECT 
+    holdings_record_id,
+    statistical_code_id,
+    jsonb_extract_path_text(statistical_code.jsonb, 'code') AS statistical_code,
+    jsonb_extract_path_text(statistical_code.jsonb, 'name') AS statistical_code_name,
+    jsonb_extract_path_text(statistical_code.jsonb, 'source') AS statistical_code_source,
+    jsonb_extract_path_text(statistical_code.jsonb, 'statisticalCodeTypeId') :: UUID AS statistical_code_type_id,
+    jsonb_extract_path_text(statistical_code_type.jsonb, 'name') AS statistical_code_type_name,
+    jsonb_extract_path_text(statistical_code_type.jsonb, 'source') AS statistical_code_type_source
+FROM 
+    statistical_code_ids
+    LEFT JOIN folio_inventory.statistical_code ON statistical_code.id = statistical_code_ids.statistical_code_id
+    LEFT JOIN folio_inventory.statistical_code_type ON statistical_code_type.id = jsonb_extract_path_text(statistical_code.jsonb, 'statisticalCodeTypeId') :: UUID
 
 
 [[top](#inventory)]
