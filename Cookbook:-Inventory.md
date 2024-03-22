@@ -166,6 +166,15 @@ ORDER BY
     jsonb_extract_path_text(holdings_record.jsonb, 'hrid')
 ```
 
+Sample output:
+
+|instance_id|holding_id|holding_hrid|item_id|
+|---|---|---|---|
+|32ffe839-6303-43e4-8394-54b429e131ba|bcf1980e-fae4-47fd-b0f9-cd95fc91e9ee|ho00000000001|62f5aa31-232b-4291-8094-9e51c4966a97|
+|32ffe839-6303-43e4-8394-54b429e131ba|bcf1980e-fae4-47fd-b0f9-cd95fc91e9ee|ho00000000001|a5f0bee1-6744-4eac-b891-0d9d407686e3|
+|32ffe839-6303-43e4-8394-54b429e131ba|bcf1980e-fae4-47fd-b0f9-cd95fc91e9ee|ho00000000001|c74eac7b-3883-4998-b1f1-9f19c35f7d7d|
+|1c1f2b01-d1db-41a6-a51e-3a92860a6b14|1be016fd-9374-471d-8d4c-dd18db29ef74|ho00000000005|333e1adf-179e-4efc-9704-4278d2ee1a83|
+
 
 [[top](#inventory)]
 
