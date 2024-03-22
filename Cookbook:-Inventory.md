@@ -934,7 +934,7 @@ SELECT
     holdings_record.instanceid AS instance_id,
     holdings_record.id AS holdings_id,
     jsonb_extract_path_text(holdings_record.jsonb, 'hrid') AS holdings_hrid,
-    jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId')::uuid AS relationship_id,
+    jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId') :: UUID AS relationship_id,
     jsonb_extract_path_text(electronic_access_relationship.jsonb, 'name') AS relationship_name,
     jsonb_extract_path_text(electronic_access.jsonb, 'uri') AS uri,
     jsonb_extract_path_text(electronic_access.jsonb, 'linkText') AS link_text,
