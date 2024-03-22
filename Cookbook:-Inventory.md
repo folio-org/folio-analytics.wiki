@@ -724,6 +724,30 @@ FROM
 
 2.2.2.1\. HRID - Human readable ID
 --------------------
+HRID is the "Human readable identifier", also called "eye readable ID". It is an ID that can better read from humans than the UUIDs. It is an additional ID that is stored in the holdings record and displayed in FOLIO. Regardless, there is a UUID for each record. 
+
+_Please note: An instance can have multiple holding records. For this reason it make sense to include the instance record informations in the query._
+
+Example:
+```
+SELECT 
+    instance.id AS instance_id,
+    holdings_record.id AS holding_id,
+    jsonb_extract_path_text(holdings_record.jsonb, 'hrid') AS holding_hrid
+FROM 
+    folio_inventory.instance
+    INNER JOIN folio_inventory.holdings_record ON jsonb_extract_path_text(holdings_record.jsonb, 'instanceId') :: UUID = instance.id
+ORDER BY 
+    instance.id,
+    jsonb_extract_path_text(holdings_record.jsonb, 'hrid')
+```
+
+Sample output:
+
+|instance_id|holding_id|holding_hrid|
+|---|---|---|
+|89457437-a919-4b86-bcf4-c6f48cfc19f7|94d7bb58-0f76-4eb0-8d91-1308f3b7491b|ho00000000002|
+|89457437-a919-4b86-bcf4-c6f48cfc19f7|721c86dd-5a21-4ee4-9580-5593632a045d|ho00000000003|
 
 
 [[top](#inventory)]
