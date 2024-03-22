@@ -148,7 +148,7 @@ Also note that if there are more objects in the array, you will get more rows in
 
 1.4\. Connection between instance, holdings and items
 --------------------
-You can create a connection between instance, holdings and items. The following example shows how to do this.
+You can create a connection between instances, holdings and items. The following example shows how to do this.
 
 Example:
 ```
