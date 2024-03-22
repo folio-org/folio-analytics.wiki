@@ -61,6 +61,8 @@ The FOLIO app Inventory stores data in 2 schemas. The business logic in `invento
 
 `Metadb` **only takes the** `inventory_storage` **schema** from the FOLIO database and names the schema `folio_inventory`. The following chapters are described for data queries in Metadb, but can be used for the FOLIO database too. If you use the FOLIO database, you only need to modify the tables accordingly.
 
+**Please note: There can be very much records in the inventory storage. Please think carefully beforehand about how you can filter the data.**
+
 
 [[top](#inventory)]
 
