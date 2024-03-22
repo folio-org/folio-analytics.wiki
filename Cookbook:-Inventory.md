@@ -491,7 +491,7 @@ FROM
     INNER JOIN folio_inventory.instance_type ON instance_type.id = jsonb_extract_path_text(instance.jsonb, 'instanceTypeId') :: UUID
 ```
 
-Sample Output:
+Sample output:
 
 |instance_id|instance_type_id|instance_type_code|instance_type_name|instance_type_source|
 |---|---|---|---|---|
@@ -532,7 +532,7 @@ FROM
     LEFT JOIN folio_inventory.instance_format ON instance_format.id = instance_format_ids.instance_format_id
 ```
 
-Sample Output:
+Sample output:
 
 |instance_id|instance_format_id|instance_format_code|instance_format_name|instance_format_source|
 |---|---|---|---|---|
@@ -544,7 +544,36 @@ Sample Output:
 
 2.1.2.15\. Nature of content
 --------------------
-Art des Inhalts
+See also RDA 7.2. - The specific property of a resource's primary content. Examples `Textbook`, `Thesis`, `Journal`. RDA provides lists of the values. These values are sometimes also offered in translation. Please check this in your system.
+
+In FOLIO you can find the records in the table `nature_of_content_term`.
+
+Example:
+```
+WITH nature_of_content_ids AS (
+    SELECT 
+        instance.id AS instance_id,
+        nature_of_content_ids.jsonb :: uuid AS instance_nature_of_content_id
+    FROM 
+        folio_inventory.instance
+        CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'natureOfContentTermIds')) WITH ORDINALITY AS nature_of_content_ids (jsonb)
+)
+SELECT 
+    nature_of_content_ids.instance_id,
+    nature_of_content_ids.instance_nature_of_content_id,
+    jsonb_extract_path_text(nature_of_content_term.jsonb, 'name') AS nature_of_content_term_name,
+    jsonb_extract_path_text(nature_of_content_term.jsonb, 'source') AS nature_of_content_term_source
+FROM 
+    nature_of_content_ids
+    LEFT JOIN folio_inventory.nature_of_content_term ON nature_of_content_term.id = nature_of_content_ids.instance_nature_of_content_id
+```
+
+Sample output:
+
+|instance_id|instance_nature_of_content_id|nature_of_content_term_name|nature_of_content_term_source|
+|---|---|---|---|
+|89457437-a919-4b86-bcf4-c6f48cfc19f7|0abeee3d-8ad2-4b04-92ff-221b4fce1075|journal|folio|
+
 
 [[top](#inventory)]
 
