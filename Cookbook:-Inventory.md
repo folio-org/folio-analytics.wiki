@@ -925,6 +925,21 @@ A item data record representing a single item. It contains information needed to
 
 2.3.1\. Metadata to the item record
 --------------------
+Every record in FOLIO has metadata. The metadata for a item record can be queried as follows. _Please note: There can be very much records in the database. You should filter out specific item records with a WHERE clause._
+
+Example:
+```
+SELECT 
+    item.id AS item_id,
+    jsonb_extract_path_text(item.jsonb, '_version') :: INTEGER AS version,
+    COALESCE(jsonb_extract_path_text(item.jsonb, 'discoverySuppress') :: BOOLEAN, FALSE) AS discovery_suppress,
+    jsonb_extract_path_text(item.jsonb, 'metadata', 'createdDate') :: TIMESTAMPTZ AS created_date,
+    jsonb_extract_path_text(item.jsonb, 'metadata', 'updatedDate') :: TIMESTAMPTZ AS updated_date,
+    jsonb_extract_path_text(item.jsonb, 'metadata', 'createdByUserId') :: UUID AS created_by_user_id,
+    jsonb_extract_path_text(item.jsonb, 'metadata', 'updatedByUserId') :: UUID AS updated_by_user_id
+FROM 
+    folio_inventory.item
+```
 
 
 [[top](#inventory)]
