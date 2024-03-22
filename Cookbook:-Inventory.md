@@ -862,7 +862,19 @@ FROM
 
 2.2.2.4\. Holdings type
 --------------------
+The holdings record can have a type. Examples can be: `Monograph`, `Electronic`, `Serial`, `Multi-part monograph`, `Physical`. Since only the UUID of the type is in the holding record, it still has to be linked to the holding type record in a separate table via the UUID. The following example shows how to do this.
 
+Example:
+```
+SELECT 
+    holdings_record.id AS holdings_record_id,
+    jsonb_extract_path_text(holdings_record.jsonb, 'holdingsTypeId') :: UUID AS holding_type_id,
+    jsonb_extract_path_text(holdings_type.jsonb, 'name') AS holding_type_name,
+    jsonb_extract_path_text(holdings_type.jsonb, 'source') AS holding_type_source
+FROM 
+    folio_inventory.holdings_record
+    LEFT JOIN folio_inventory.holdings_type ON holdings_type.id = jsonb_extract_path_text(holdings_record.jsonb, 'holdingsTypeId') :: UUID
+```
 
 [[top](#inventory)]
 
