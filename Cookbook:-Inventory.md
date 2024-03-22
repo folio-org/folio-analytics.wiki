@@ -719,9 +719,6 @@ FROM
 2.2.2\. Holdings record
 --------------------
 
-
-[[top](#inventory)]
-
 2.2.2.1\. HRID - Human readable ID
 --------------------
 
@@ -730,9 +727,54 @@ FROM
 
 2.2.2.2\. Notes
 --------------------
-* notes
-* administrativeNotes
+You can give different notes to a holding record.
 
+* Notes
+* Administrative notes
+
+The notes are stored in arrays. The following examples show how you can extract the data for each.
+
+**Notes**
+
+Example:
+```
+SELECT 
+    holdings_record.id AS holdings_record_id,
+    jsonb_extract_path_text(notes.jsonb, 'note') AS holdings_record_note,
+    jsonb_extract_path_text(notes.jsonb, 'holdingsNoteTypeId') :: UUID AS note_type_id,
+    jsonb_extract_path_text(holdings_note_type.jsonb, 'name') AS note_type_name,
+    jsonb_extract_path_text(holdings_note_type.jsonb, 'source') AS note_type_source
+FROM 
+    folio_inventory.holdings_record
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(holdings_record.jsonb, 'notes')) WITH ORDINALITY AS notes (jsonb)
+    LEFT JOIN folio_inventory.holdings_note_type ON holdings_note_type.id = jsonb_extract_path_text(notes.jsonb, 'holdingsNoteTypeId') :: UUID
+```
+
+Sample output:
+
+|holdings_record_id|holdings_record_note|note_type_id|note_type_name|note_type_source|
+|---|---|---|---|---|
+|f955dd70-d615-4f15-8ebe-9d1e5140f4e7|Test 1|d6510242-5ec3-42ed-b593-3585d2e48fd6|Action note|folio|
+
+**Administrative notes**
+
+Example:
+```
+SELECT 
+    holdings_record.id AS holdings_record_id,
+    administrative_notes.jsonb AS administrative_notes
+FROM 
+    folio_inventory.holdings_record
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(holdings_record.jsonb, 'administrativeNotes')) WITH ORDINALITY AS administrative_notes (jsonb)
+```
+
+Sample output:
+
+|holdings_record_id|administrative_notes|
+|---|---|
+|94d7bb58-0f76-4eb0-8d91-1308f3b7491b|delete holdings after 2022|
+|94d7bb58-0f76-4eb0-8d91-1308f3b7491b|cataloged on 10/01/2022|
+|94d7bb58-0f76-4eb0-8d91-1308f3b7491b|revised on 10/10/2022|
 
 [[top](#inventory)]
 
