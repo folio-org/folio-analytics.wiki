@@ -911,6 +911,7 @@ FROM
     statistical_code_ids
     LEFT JOIN folio_inventory.statistical_code ON statistical_code.id = statistical_code_ids.statistical_code_id
     LEFT JOIN folio_inventory.statistical_code_type ON statistical_code_type.id = jsonb_extract_path_text(statistical_code.jsonb, 'statisticalCodeTypeId') :: UUID
+```
 
 
 [[top](#inventory)]
