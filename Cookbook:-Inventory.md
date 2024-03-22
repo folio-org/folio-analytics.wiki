@@ -42,6 +42,8 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
         - [2.2.2\. Holdings record](#222-holdings-record-data)
             - [2.2.2.1\. HRID - Human readable ID](#2221-hrid-human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
+                - [2.2.2.2.1\. Notes](#22221-notes)
+                - [2.2.2.2.2\. Administrative notes](#22222-administrative-notes)
             - [2.2.2.3\. Locations](#2223-locations)
             - [2.2.2.4\. Holdings type](#2224-holdings-type)
         - [2.2.3\. Statistic codes](#223-statistic-codes)
@@ -732,9 +734,9 @@ You can give different notes to a holding record.
 * Notes
 * Administrative notes
 
-The notes are stored in arrays. The following examples show how you can extract the data for each.
-
-**Notes**
+2.2.2.2.1\. Notes
+--------------------
+The notes are stored in an array. The following example show how you can extract the data.
 
 Example:
 ```
@@ -756,7 +758,12 @@ Sample output:
 |---|---|---|---|---|
 |f955dd70-d615-4f15-8ebe-9d1e5140f4e7|Test 1|d6510242-5ec3-42ed-b593-3585d2e48fd6|Action note|folio|
 
-**Administrative notes**
+
+[[top](#inventory)]
+
+2.2.2.2.2\. Administrative notes
+--------------------
+The administrative notes are stored in an array. The following example show how you can extract the data.
 
 Example:
 ```
@@ -775,6 +782,7 @@ Sample output:
 |94d7bb58-0f76-4eb0-8d91-1308f3b7491b|delete holdings after 2022|
 |94d7bb58-0f76-4eb0-8d91-1308f3b7491b|cataloged on 10/01/2022|
 |94d7bb58-0f76-4eb0-8d91-1308f3b7491b|revised on 10/10/2022|
+
 
 [[top](#inventory)]
 
