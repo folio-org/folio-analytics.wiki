@@ -47,6 +47,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
                 - [2.2.2.2.2\. Administrative notes](#22222-administrative-notes)
             - [2.2.2.3\. Locations](#2223-locations)
             - [2.2.2.4\. Holdings type](#2224-holdings-type)
+            - [2.2.2.5\. Electronic access informations](#2225-electronic-access-informations)
         - [2.2.3\. Statistic codes](#223-statistic-codes)
     - [2.3\. Items](#23-items)
         - [2.3.1\. Metadata to the item record](#231-metadata-to-the-item-record)
@@ -919,6 +920,32 @@ Sample output:
 |holdings_record_id|holding_type_id|holding_type_name|holding_type_source|
 |---|---|---|---|
 |1be016fd-9374-471d-8d4c-dd18db29ef74|03c9c400-b9e3-4a07-ac0e-05ab470233ed|Monograph|folio|
+
+
+[[top](#inventory)]
+
+2.2.2.5\. Electronic access informations
+--------------------
+If you have an electronic resource, you can have additional informations about the electronic access in the holdings record. You can querying this informations with the following sql statement.
+
+Example:
+```
+SELECT
+    holdings_record.instanceid AS instance_id,
+    holdings_record.id AS holdings_id,
+    jsonb_extract_path_text(holdings_record.jsonb, 'hrid') AS holdings_hrid,
+    jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId')::uuid AS relationship_id,
+    jsonb_extract_path_text(electronic_access_relationship.jsonb, 'name') AS relationship_name,
+    jsonb_extract_path_text(electronic_access.jsonb, 'uri') AS uri,
+    jsonb_extract_path_text(electronic_access.jsonb, 'linkText') AS link_text,
+    jsonb_extract_path_text(electronic_access.jsonb, 'materialsSpecification') AS material_specification,
+    jsonb_extract_path_text(electronic_access.jsonb, 'publicNote') AS public_note,
+    electronic_access.ordinality AS electronic_access_ordinality
+FROM
+    folio_inventory.holdings_record
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(holdings_record.jsonb, 'electronicAccess')) WITH ORDINALITY AS electronic_access (jsonb)
+    LEFT JOIN folio_inventory.electronic_access_relationship ON electronic_access_relationship.id = jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId') :: UUID
+```
 
 
 [[top](#inventory)]
