@@ -55,6 +55,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.3.2.2\. Notes](#2322-notes)
                 - [2.3.2.2.1\. Notes](#23221-notes)
                 - [2.3.2.2.2\. Administrative notes](#23222-administrative-notes)
+            - [2.3.2.3\. Electronic access informations](#2323-electronic-access-informations)
         - [2.3.3\. Statistic codes](#233-statistic-codes)
 
 1\. Basics about the data storage
@@ -1108,6 +1109,30 @@ Sample output:
 |62f5aa31-232b-4291-8094-9e51c4966a97|Here is an administrative note|
 |62f5aa31-232b-4291-8094-9e51c4966a97|Head Librarian approved read!|
 |bd403a74-0527-41ee-b248-97be2aba54f0|Coming down from the TOP -- needed as soon as possible|
+
+
+[[top](#inventory)]
+
+2.3.2.3\. Electronic access informations
+--------------------
+If you have an electronic resource as an item, you can have additional informations about the electronic access in the item record. You can querying this informations with the following sql statement.
+
+Example:
+```
+SELECT
+    item.id AS item_id,
+    jsonb_extract_path_text(item.jsonb, 'hrid') AS item_hrid,
+    jsonb_extract_path_text(electronic_access.jsonb, 'linkText') AS link_text,
+    jsonb_extract_path_text(electronic_access.jsonb, 'materialsSpecification') AS materials_specification,
+    jsonb_extract_path_text(electronic_access.jsonb, 'publicNote') AS public_note,
+    jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId') :: UUID AS relationship_id,
+    jsonb_extract_path_text(electronic_access_relationship.jsonb, 'name') AS relationship_name,
+    jsonb_extract_path_text(electronic_access.jsonb, 'uri') AS uri
+FROM
+    folio_inventory.item
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(jsonb, 'electronicAccess')) AS electronic_access(jsonb)
+    LEFT JOIN folio_inventory.electronic_access_relationship ON electronic_access_relationship.id = jsonb_extract_path_text(electronic_access.jsonb, 'relationshipId') :: UUID
+```
 
 
 [[top](#inventory)]
