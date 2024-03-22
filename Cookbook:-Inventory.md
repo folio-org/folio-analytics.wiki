@@ -984,7 +984,64 @@ FROM
 
 2.3.2.1\. Item information
 --------------------
-Item Medientyp unter material_type nicht zu verwechseln mit "Medien- und Datenträgertyp" unter instance_format
+The most informations about an item record can querying via this sql statement. This is just an exemple with a selection of properties from the item record. The Reporting SIG created a derived table `item_ext` that can also used.
+
+```
+SELECT
+    item.id                                                                                AS item_id,
+    jsonb_extract_path_text(item.jsonb, 'hrid')                                            AS item_hrid, 
+    jsonb_extract_path_text(item.jsonb, 'accessionNumber')                                 AS accession_number,
+    jsonb_extract_path_text(item.jsonb, 'barcode')                                         AS barcode,
+    jsonb_extract_path_text(item.jsonb, 'chronology')                                      AS chronology,
+    jsonb_extract_path_text(item.jsonb, 'copyNumber')                                      AS copy_number,
+    jsonb_extract_path_text(item.jsonb, 'enumeration')                                     AS enumeration,
+    jsonb_extract_path_text(item.jsonb, 'volume')                                          AS volume,
+    jsonb_extract_path_text(item.jsonb, 'inTransitDestinationServicePointId') :: UUID      AS in_transit_destination_service_point_id,
+    jsonb_extract_path_text(item_in_transit_destination_service_point.jsonb, 'name')       AS in_transit_destination_service_point_name,
+    jsonb_extract_path_text(item.jsonb, 'itemIdentifier')                                  AS item_identifier,
+    jsonb_extract_path_text(item.jsonb, 'itemLevelCallNumber')                             AS item_level_call_number,
+    jsonb_extract_path_text(item.jsonb, 'itemLevelCallNumberTypeId')::uuid                 AS item_level_call_number_type_id,
+    jsonb_extract_path_text(item_call_number_type.jsonb, 'name')                           AS call_number_type_name,
+    jsonb_extract_path_text(item.jsonb, 'effectiveCallNumberComponents', 'prefix')         AS effective_call_number_prefix,
+    jsonb_extract_path_text(item.jsonb, 'effectiveCallNumberComponents', 'callNumber')     AS effective_call_number,
+    jsonb_extract_path_text(item.jsonb, 'effectiveCallNumberComponents', 'suffix')         AS effective_call_number_suffix,
+    jsonb_extract_path_text(item.jsonb, 'effectiveCallNumberComponents', 'typeId') :: UUID AS effective_call_number_type_id,
+    jsonb_extract_path_text(effective_call_number_type.jsonb, 'name')                      AS effective_call_number_type_name,
+    jsonb_extract_path_text(item.jsonb, 'itemDamagedStatusId') :: UUID                     AS item_damaged_status_id,
+    jsonb_extract_path_text(item_damaged_status.jsonb, 'name')                             AS damaged_status_name,
+    item.materialtypeid                                                                    AS material_type_id,
+    jsonb_extract_path_text(material_type.jsonb, 'name')                                   AS material_type_name,
+    jsonb_extract_path_text(item.jsonb, 'numberOfPieces')                                  AS number_of_pieces,
+    jsonb_extract_path_text(item.jsonb, 'numberOfMissingPieces')                           AS number_of_missing_pieces,
+    item.permanentloantypeid                                                               AS permanent_loan_type_id,
+    jsonb_extract_path_text(item_permanent_loan_type.jsonb, 'name')                        AS permanent_loan_type_name,
+    item.temporaryloantypeid                                                               AS temporary_loan_type_id,
+    jsonb_extract_path_text(item_temporary_loan_type.jsonb, 'name')                        AS temporary_loan_type_name,
+    item.permanentlocationid                                                               AS permanent_location_id,
+    jsonb_extract_path_text(item_permanent_location.jsonb, 'name')                         AS permanent_location_name,
+    item.temporarylocationid                                                               AS temporary_location_id,
+    jsonb_extract_path_text(item_temporary_location.jsonb, 'name')                         AS temporary_location_name,
+    item.effectivelocationid                                                               AS effective_location_id,
+    jsonb_extract_path_text(item_effective_location.jsonb, 'name')                         AS effective_location_name,
+    jsonb_extract_path_text(item.jsonb, 'descriptionOfPieces')                             AS description_of_pieces,
+    jsonb_extract_path_text(item.jsonb, 'status', 'date')                                  AS status_date,
+    jsonb_extract_path_text(item.jsonb, 'status', 'name')                                  AS status_name,
+    item.holdingsrecordid                                                                  AS holdings_record_id,
+    COALESCE(jsonb_extract_path_text(item.jsonb, 'discoverySuppress') :: BOOLEAN, FALSE)   AS discovery_suppress
+FROM
+    folio_inventory.item
+    LEFT JOIN folio_inventory.service_point        AS item_in_transit_destination_service_point ON item_in_transit_destination_service_point.id = jsonb_extract_path_text(item.jsonb, 'inTransitDestinationServicePointId') :: UUID
+    LEFT JOIN folio_inventory.call_number_type     AS item_call_number_type                     ON item_call_number_type.id                     = jsonb_extract_path_text(item.jsonb, 'itemLevelCallNumberTypeId') :: UUID
+    LEFT JOIN folio_inventory.call_number_type     AS effective_call_number_type                ON effective_call_number_type.id                = jsonb_extract_path_text(item.jsonb, 'effectiveCallNumberComponents', 'typeId') :: UUID
+    LEFT JOIN folio_inventory.item_damaged_status                                               ON item_damaged_status.id                       = jsonb_extract_path_text(item.jsonb, 'itemDamagedStatusId') :: UUID
+    LEFT JOIN folio_inventory.material_type                                                     ON material_type.id                             = item.materialtypeid
+    LEFT JOIN folio_inventory.loan_type            AS item_permanent_loan_type                  ON item_permanent_loan_type.id                  = item.permanentloantypeid
+    LEFT JOIN folio_inventory.loan_type            AS item_temporary_loan_type                  ON item_temporary_loan_type.id                  = item.temporaryloantypeid
+    LEFT JOIN folio_inventory.location             AS item_permanent_location                   ON item_permanent_location.id                   = item.permanentlocationid
+    LEFT JOIN folio_inventory.location             AS item_temporary_location                   ON item_temporary_location.id                   = item.temporarylocationid
+    LEFT JOIN folio_inventory.location             AS item_effective_location                   ON item_effective_location.id                   = item.effectivelocationid
+```
+
 
 [[top](#inventory)]
 
