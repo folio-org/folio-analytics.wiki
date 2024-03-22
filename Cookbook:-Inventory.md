@@ -362,8 +362,8 @@ Tip: Filter the type of identifier you need in the Where clause.
 Example:
 ```
 SELECT 
-    instance.id,
-    jsonb_extract_path_text(identifiers.jsonb, 'value') AS value,
+    instance.id AS instance_id,
+    jsonb_extract_path_text(identifiers.jsonb, 'value') AS identifier_value,
     jsonb_extract_path_text(identifiers.jsonb, 'identifierTypeId') :: UUID AS identifier_type_id,
     jsonb_extract_path_text(identifier_type.jsonb, 'name') AS identifier_type_name
 FROM 
