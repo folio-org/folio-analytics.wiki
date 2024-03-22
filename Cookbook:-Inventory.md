@@ -789,6 +789,49 @@ Sample output:
 
 2.2.2.3\. Locations
 --------------------
+A holding record can contains different location types. Since only the UUIDs are in the holding record, they still have to be linked to the locations via the UUIDs. The following example shows how to do this. Please note: In the example only some data about the locations in the main query was taken. You can also add additional data from the CTE.
+
+
+Example:
+```
+WITH locations AS (
+    SELECT
+        loccampus__t.id                    AS campus_id,
+        loccampus__t.name                  AS campus_name,
+        loccampus__t.code                  AS campus_code,
+        location__t.id                     AS location_id,
+        location__t.name                   AS location_name,
+        location__t.code                   AS location_code,
+        location__t.discovery_display_name AS discovery_display_name,
+        loclibrary__t.id                   AS library_id,
+        loclibrary__t.name                 AS library_name,
+        loclibrary__t.code                 AS library_code,
+        locinstitution__t.id               AS institution_id,
+        locinstitution__t.name             AS institution_name,
+        locinstitution__t.code             AS institution_code
+    FROM
+        folio_inventory.loccampus__t
+        LEFT JOIN folio_inventory.location__t       ON location__t.campus_id = loccampus__t.id
+        LEFT JOIN folio_inventory.locinstitution__t ON locinstitution__t.id  = location__t.institution_id 
+        LEFT JOIN folio_inventory.loclibrary__t     ON loclibrary__t.id      = location__t.library_id
+)
+SELECT 
+    holdings_record.id AS holdings_record_id,
+    jsonb_extract_path_text(holdings_record.jsonb, 'permanentLocationId') :: UUID AS permanent_location_id,
+    permanent_location.location_name AS permanent_location_name,
+    permanent_location.location_code AS permanent_location_code,
+    jsonb_extract_path_text(holdings_record.jsonb, 'temporaryLocationId') :: UUID AS temporary_location_id,
+    temporary_location.location_name AS temporary_location_name,
+    temporary_location.location_code AS temporary_location_code,
+    jsonb_extract_path_text(holdings_record.jsonb, 'effectiveLocationId') :: UUID AS effective_location_id,
+    effective_location.location_name AS effective_location_name,
+    effective_location.location_code AS effective_location_code
+FROM 
+    folio_inventory.holdings_record
+    LEFT JOIN locations AS permanent_location ON permanent_location.location_id = jsonb_extract_path_text(holdings_record.jsonb, 'permanentLocationId') :: UUID
+    LEFT JOIN locations AS temporary_location ON temporary_location.location_id = jsonb_extract_path_text(holdings_record.jsonb, 'temporaryLocationId') :: UUID
+    LEFT JOIN locations AS effective_location ON effective_location.location_id = jsonb_extract_path_text(holdings_record.jsonb, 'effectiveLocationId') :: UUID
+```
 
 
 [[top](#inventory)]
