@@ -918,6 +918,7 @@ FROM
 
 2.3\. Items
 --------------------
+A item data record representing a single item. It contains information needed to identify and track a single item or piece, such as barcode, availability, and material type.
 
 
 [[top](#inventory)]
