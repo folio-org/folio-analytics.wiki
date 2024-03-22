@@ -876,6 +876,13 @@ FROM
     LEFT JOIN folio_inventory.holdings_type ON holdings_type.id = jsonb_extract_path_text(holdings_record.jsonb, 'holdingsTypeId') :: UUID
 ```
 
+Sample output:
+
+|holdings_record_id|holding_type_id|holding_type_name|holding_type_source|
+|---|---|---|---|
+|1be016fd-9374-471d-8d4c-dd18db29ef74|03c9c400-b9e3-4a07-ac0e-05ab470233ed|Monograph|folio|
+
+
 [[top](#inventory)]
 
 2.2.3\. Statistic codes
