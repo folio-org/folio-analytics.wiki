@@ -984,7 +984,7 @@ FROM
 
 2.3.2.1\. Item information
 --------------------
-The most informations about an item record can querying via this sql statement. This is just an exemple with a selection of properties from the item record. The Reporting SIG created a derived table `item_ext` that can also used.
+The most informations about an item record can querying via this sql statement. This is just an exemple with a selection of properties from the item record. The Reporting SIG created a derived table `item_ext` that can also be used.
 
 ```
 SELECT
