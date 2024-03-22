@@ -947,9 +947,6 @@ FROM
 2.3.2\. Item record
 --------------------
 
-
-[[top](#inventory)]
-
 2.3.2.1\. Item information
 --------------------
 Item Medientyp unter material_type nicht zu verwechseln mit "Medien- und Datenträgertyp" unter instance_format
