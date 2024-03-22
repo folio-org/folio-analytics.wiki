@@ -40,7 +40,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
     - [2.2\. Holdings](#22-holdings)
         - [2.2.1\. Metadata to the holdings record](#221-metadata-to-the-holdings-record)
         - [2.2.2\. Holdings record](#222-holdings-record-data)
-            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid-human-readable-id)
+            - [2.2.2.1\. HRID - Human readable ID](#2221-hrid---human-readable-id)
             - [2.2.2.2\. Notes](#2222-notes)
                 - [2.2.2.2.1\. Notes](#22221-notes)
                 - [2.2.2.2.2\. Administrative notes](#22222-administrative-notes)
