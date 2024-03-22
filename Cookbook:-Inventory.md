@@ -887,7 +887,7 @@ Sample output:
 
 2.2.3\. Statistic codes
 --------------------
-You can enter statistic codes to an holdings record.
+You can enter statistic codes to a holdings record.
 
 Example:
 ```
