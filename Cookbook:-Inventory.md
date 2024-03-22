@@ -53,6 +53,8 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
         - [2.3.2\. Item record](#232-item-record)
             - [2.3.2.1\. Item information](#2321-item-information)
             - [2.3.2.2\. Notes](#2322-notes)
+                - [2.3.2.2.1\. Notes](#23221-notes)
+                - [2.3.2.2.2\. Administrative notes](#23222-administrative-notes)
         - [2.3.3\. Statistic codes](#233-statistic-codes)
 
 1\. Basics about the data storage
@@ -1047,6 +1049,65 @@ FROM
 
 2.3.2.2\. Notes
 --------------------
+
+2.3.2.2.1\. Notes
+--------------------
+The notes are stored in an array. The following example show how you can extract the data.
+
+Example:
+```
+SELECT
+    item.id                                                                       AS item_id,
+    jsonb_extract_path_text(item.jsonb, 'hrid')                                   AS item_hrid,
+    item.holdingsrecordid                                                         AS holdings_record_id,
+    jsonb_extract_path_text(notes.jsonb, 'itemNoteTypeId') :: UUID                AS note_type_id,
+    jsonb_extract_path_text(item_note_type.jsonb, 'name')                         AS note_type_name,
+    jsonb_extract_path_text(notes.jsonb, 'note')                                  AS note,
+    COALESCE(jsonb_extract_path_text(notes.jsonb, 'staffOnly') :: BOOLEAN, FALSE) AS staff_only,
+    notes.ordinality                                                              AS note_ordinality
+FROM
+    folio_inventory.item
+    CROSS JOIN LATERAL jsonb_array_elements(jsonb_extract_path(jsonb, 'notes')) WITH ORDINALITY AS notes (jsonb)
+    LEFT JOIN folio_inventory.item_note_type ON item_note_type.id = jsonb_extract_path_text(notes.jsonb, 'itemNoteTypeId') :: UUID
+```
+
+Sample output:
+
+|Attribute|Output|
+|---|---|
+|item_id|62f5aa31-232b-4291-8094-9e51c4966a97|
+|item_hrid|it00000000001|
+|holdings_record_id|bcf1980e-fae4-47fd-b0f9-cd95fc91e9ee|
+|note_type_id|8d0a5eca-25de-4391-81a9-236eeefdd20b|
+|note_type_name|Note|
+|note|This is a note.|
+|staff_only|<ul><li>- [x] True</li><li>- [ ] False|
+|note_ordinality|1|
+
+
+[[top](#inventory)]
+
+2.3.2.2.2\. Administrative notes
+--------------------
+The administrative notes are stored in an array. The following example show how you can extract the data.
+
+Example:
+```
+SELECT 
+    item.id AS item_id,
+    administrative_notes.jsonb AS administrative_notes
+FROM 
+    folio_inventory.item
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(item.jsonb, 'administrativeNotes')) WITH ORDINALITY AS administrative_notes (jsonb) 
+```
+
+Sample output:
+
+|item_id|administrative_notes|
+|---|---|
+|62f5aa31-232b-4291-8094-9e51c4966a97|Here is an administrative note|
+|62f5aa31-232b-4291-8094-9e51c4966a97|Head Librarian approved read!|
+|bd403a74-0527-41ee-b248-97be2aba54f0|Coming down from the TOP -- needed as soon as possible|
 
 
 [[top](#inventory)]
