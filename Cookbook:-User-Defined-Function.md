@@ -1,0 +1,248 @@
+# User Defined Function
+
+**This page is still under construction!**
+
+A User Defined Function (UDF) is a SQL function that is written by the user. Such as built-in functions a UDF can accept input values. 
+
+## Table of Contents
+
+- [1\. Creating a UDF](#1-creating-a-udf)
+- [2\. Using Parameters](#2-using-parameters)
+    - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
+    - [2.2\. Creating parameters](#22-creating-parameters)
+- [3\. Set return output](#3-set-return-output)
+- [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data)
+- [5\. Other use cases](#5-other-use-cases)
+    - [5.1\. UDF for calculations](#51-udf-for-calculations)
+    - [5.2\. UDF for formatting](#52-udf-for-formatting)
+
+1\. Creating a UDF
+--------------------
+To create a UDF you can use the following structur. First check whether the function already exists. In this case, delete them first before create the new version to the database.
+
+Example:
+```
+DROP FUNCTION IF EXISTS func;
+
+CREATE FUNCTION func()(
+...
+)
+RETURNS TABLE(
+...
+)
+AS $$
+SELECT
+    ...
+FROM
+    ...
+$$
+LANGUAGE SQL
+STABLE
+PARALLEL SAFE;
+```
+
+
+[[top](#user-defined-function)]
+
+2\. Using Parameters
+--------------------
+
+2.1\. Difference between arguments and parameters
+--------------------
+There is a difference between the terms arguments and parameters.
+
+Arguments are values that you can set when you call a function. In the following example `staff` is the argument.
+
+Example:
+```
+SELECT * FROM reporting.user_groups('staff');
+```
+
+Parameters are values that are used inside the function. The values for this parameters were given via the arguments when the function was called. In the following example `user_group` is the parameter.
+
+Example:
+```
+CREATE FUNCTION reporting.user_groups(
+    user_group varchar DEFAULT ''
+)
+...
+```
+
+
+[[top](#user-defined-function)]
+
+2.2\. Creating parameters
+--------------------
+In the first block of the definition from the function you can create parameters and their datatype. It is also possible to set a default value.
+
+Example:
+```
+CREATE FUNCTION reporting.user_groups(
+    user_group varchar DEFAULT ''
+)
+...
+```
+
+You should use logical names for the parameters. The behavior of the parameters is like variables in other script languages. The parameters can be used inside the function multiple times and storing the values that were given via the arguments when the function was called. For this reason it is helpful to use default values. Default values can help you catch errors when executing the function.
+
+
+[[top](#user-defined-function)]
+
+3\. Set return output
+--------------------
+In the next step you can define a return output, e.g. a table output. In the following example you can see that you can define in the block which attributes should be shown in the output. You can also set the datatypes.
+
+Example:
+```
+CREATE FUNCTION reporting.user_groups(
+    user_group varchar DEFAULT ''
+)
+RETURNS TABLE (
+    id uuid,
+    group_name text
+)
+AS
+...
+```
+
+Sometimes you only need a return value instead of a table. The following example shows how this could be done.
+
+Example:
+```
+CREATE FUNCTION reporting.example(
+    parameter INTEGER DEFAULT 0
+) 
+RETURNS INTEGER AS
+...
+```
+
+
+[[top](#user-defined-function)]
+
+4\. Create the SQL statement to query data
+--------------------
+In the last section you can create a simple SQL statement to query the data from the database. However, you can use the parameters within the query.
+
+Example:
+```
+DROP FUNCTION IF EXISTS reporting.user_groups;
+
+CREATE FUNCTION reporting.user_groups(
+    user_group varchar DEFAULT ''
+)
+RETURNS TABLE (
+    id uuid,
+    group_name text
+)
+AS $$
+    SELECT 
+        groups__t.id,
+        groups__t.group
+    FROM 
+        folio_users.groups__t
+    WHERE 
+        ((groups__t.group = user_group) OR (user_group = ''));
+$$
+LANGUAGE SQL
+STABLE
+PARALLEL SAFE;
+```
+
+In this function we create the parameter `user_group` with a default value. The default value is an empty string. In the query we use the parameter in the WHERE clause.
+
+Function call:
+```
+SELECT * FROM reporting.user_groups('staff')
+```
+
+Output:
+
+|id|group_name|
+|---|---|
+|3684a786-6671-4268-8ed0-9db82ebca60b|staff|
+
+
+[[top](#user-defined-function)]
+
+5\. Other use cases
+--------------------
+
+5.1\. UDF for calculations
+--------------------
+You can use UDF to calculate. There are a lot of built-in functions in the DBMS, but sometimes you have individual calculations and then it is helpful to create your own function.
+
+Example:
+```
+DROP FUNCTION IF EXISTS reporting.addition_example;
+
+CREATE FUNCTION reporting.addition_example(
+    addend1 INTEGER DEFAULT 0,
+    addend2 INTEGER DEFAULT 0
+) 
+RETURNS INTEGER AS 
+$$
+    DECLARE total INTEGER := 0;
+        
+    BEGIN 
+
+        total := addend1 + addend2;  
+   
+        RETURN total;
+	
+    END;
+$$
+LANGUAGE plpgsql;
+```
+
+Function call:
+```
+SELECT * FROM reporting.addition_example(1,2)
+```
+
+Return value: `3` (INTEGER)
+
+
+[[top](#user-defined-function)]
+
+5.2\. UDF for formatting
+--------------------
+Another use case could be to format strings in a specific way instead of formatting them using the built-in functions. With UDF you have the opportunity to centrally updating the formatting in all scripts where you use the function.
+
+Example:
+```
+DROP FUNCTION IF EXISTS reporting.format_example;
+
+CREATE FUNCTION reporting.format_example(
+    firstname VARCHAR DEFAULT NULL, 
+    lastname VARCHAR DEFAULT NULL 
+)
+RETURNS VARCHAR AS
+$$
+    BEGIN
+        IF firstname IS NULL AND lastname IS NULL THEN 
+            RETURN NULL;
+        ELSIF firstname = '' AND lastname IS NOT NULL THEN 
+            RETURN lastname;
+        ELSIF firstname IS NOT NULL AND lastname IS NULL THEN 
+            RETURN firstname;
+        ELSIF firstname IS NOT NULL AND lastname = '' THEN 
+            RETURN firstname;
+        ELSE 
+            RETURN firstname || ' ' || lastname;
+        END IF;    
+    END;    
+$$
+LANGUAGE plpgsql;
+```
+
+Sample outputs:
+
+|Function call|Return value|
+|---|---|
+|```SELECT * FROM reporting.format_example('John', 'Doe')```|John Doe|
+|```SELECT * FROM reporting.format_example('John')```|John|
+|```SELECT * FROM reporting.format_example('John', '')```|John|
+|```SELECT * FROM reporting.format_example('', 'Doe')```|Doe|
+
+
+[[top](#user-defined-function)]
