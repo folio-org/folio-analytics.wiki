@@ -18,3 +18,4 @@ Cookbooks are a good introduction to reporting. In the cookbooks you will find h
 7. [User Management (UM)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-UM)
 8. [Resource Access (RA)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-RA) 
 9. [German library statistics (DBS)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-DBS#dbs---deutsche-bibliotheksstatistik-german-library-statistics)
+10. [User Defined Function (UDF)](https://github.com/folio-org/folio-analytics/wiki/Cookbook:-User-Defined-Function)
