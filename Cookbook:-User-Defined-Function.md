@@ -58,7 +58,7 @@ Example:
 SELECT * FROM reporting.user_groups('staff');
 ```
 
-Parameters are values that are used inside the function. The values for this parameters were given via the arguments when the function was called. In the following example `user_group` is the parameter.
+Parameters are values that are used inside the function. The values for these parameters were given via the arguments when the function was called. In the following example `user_group` is the parameter.
 
 Example:
 ```
