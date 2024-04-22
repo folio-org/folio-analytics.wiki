@@ -203,7 +203,7 @@ BEGIN
     DECLARE
         total INTEGER;
     BEGIN
-        PROCEDURE
+        /* PROCEDURE */
     END;
 END;
 $$
@@ -220,7 +220,7 @@ BEGIN
     DECLARE
         total INTEGER := 0;
     BEGIN
-        PROCEDURE
+        /* PROCEDURE */
     END;
 END;
 $$
