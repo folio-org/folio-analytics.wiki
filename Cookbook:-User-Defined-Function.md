@@ -50,7 +50,7 @@ PARALLEL SAFE;
 
 1.1\. General structur of an UDF
 --------------------
-There are usually three sections in an UDF. Some of them are optional.
+There are usually three sections in an UDF that can be used in the part between the `$$`. Some of them are optional.
 
 |Section|Purpose|Required|
 |---|---|---|
