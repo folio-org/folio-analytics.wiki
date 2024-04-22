@@ -6,7 +6,11 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
 
 ## Table of Contents
 
-- [1\. Creating a UDF](#1-creating-a-udf)
+- [1\. Creating an UDF](#1-creating-an-udf)
+    - [1.1\. General structur of an UDF](#11-general-structur-of-an-udf)
+        - [1.1.1\. DECLARE section](#111-declare-section)
+        - [1.1.2\. PROCEDURE section](#112-procedure-section)
+        - [1.1.3\. EXCEPTION section](#113-exception-section)
 - [2\. Using Parameters](#2-using-parameters)
     - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
     - [2.2\. Creating parameters](#22-creating-parameters)
@@ -16,7 +20,7 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
     - [5.1\. UDF for calculations](#51-udf-for-calculations)
     - [5.2\. UDF for formatting](#52-udf-for-formatting)
 
-1\. Creating a UDF
+1\. Creating an UDF
 --------------------
 To create a UDF you can use the following structur. First check whether the function already exists. In this case, delete them first before create the new version to the database.
 
@@ -40,6 +44,47 @@ LANGUAGE SQL
 STABLE
 PARALLEL SAFE;
 ```
+
+
+[[top](#user-defined-function)]
+
+1.1\. General structur of an UDF
+--------------------
+There are usually three sections in an UDF. Some of them are optional.
+
+|Section|Purpose|Required|
+|---|---|---|
+|DECLARE|Definition of variables, objects, constants and cursors|Optional|
+|PROCEDURE|SQL statements and conditions. It also execute the UDF|Mandatory|
+|EXCEPTION|Definition of exception handlers|Optional|
+
+This is the basic syntax:
+```
+BEGIN         -- optional, shows the beginning of the block
+    DECLARE   -- optional, in this section you can declare variables
+	BEGIN     -- mandatory, begin of the PROCEDURE section
+    EXCEPTION -- optional, begin of the EXCEPTION section
+	END       -- mandatory, end of the PROCEDURE section
+END           -- optional, shows the end of the block
+```
+
+
+[[top](#user-defined-function)]
+
+1.1.1\. DECLARE section
+--------------------
+
+
+[[top](#user-defined-function)]
+
+1.1.2\. PROCEDURE section
+--------------------
+
+
+[[top](#user-defined-function)]
+
+1.1.3\. EXCEPTION section
+--------------------
 
 
 [[top](#user-defined-function)]
