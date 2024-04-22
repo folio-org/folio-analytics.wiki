@@ -7,15 +7,15 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
 ## Table of Contents
 
 - [1\. Creating an UDF](#1-creating-an-udf)
-    - [1.1\. General structur of an UDF](#11-general-structur-of-an-udf)
-        - [1.1.1\. DECLARE section](#111-declare-section)
-        - [1.1.2\. PROCEDURE section](#112-procedure-section)
-        - [1.1.3\. EXCEPTION section](#113-exception-section)
 - [2\. Using Parameters](#2-using-parameters)
     - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
     - [2.2\. Creating parameters](#22-creating-parameters)
 - [3\. Set return output](#3-set-return-output)
 - [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data)
+    - [4.1\. General structur of the code block](#41-general-structur-of-the-code-block)
+        - [4.1.1\. DECLARE section](#411-declare-section)
+        - [4.1.2\. PROCEDURE section](#412-procedure-section)
+        - [4.1.3\. EXCEPTION section](#413-exception-section)
 - [5\. Other use cases](#5-other-use-cases)
     - [5.1\. UDF for calculations](#51-udf-for-calculations)
     - [5.2\. UDF for formatting](#52-udf-for-formatting)
@@ -44,47 +44,6 @@ LANGUAGE SQL
 STABLE
 PARALLEL SAFE;
 ```
-
-
-[[top](#user-defined-function)]
-
-1.1\. General structur of an UDF
---------------------
-There are usually three sections in an UDF that can be used in the part between the `$$`. Some of them are optional.
-
-|Section|Purpose|Required|
-|---|---|---|
-|DECLARE|Definition of variables, objects, constants and cursors|Optional|
-|PROCEDURE|SQL statements and conditions. It also execute the UDF|Mandatory|
-|EXCEPTION|Definition of exception handlers|Optional|
-
-This is the basic syntax:
-```
-BEGIN         -- optional, shows the beginning of the block
-    DECLARE   -- optional, in this section you can declare variables
-    BEGIN     -- mandatory, begin of the PROCEDURE section
-    EXCEPTION -- optional, begin of the EXCEPTION section
-    END       -- mandatory, end of the PROCEDURE section
-END           -- optional, shows the end of the block
-```
-
-
-[[top](#user-defined-function)]
-
-1.1.1\. DECLARE section
---------------------
-
-
-[[top](#user-defined-function)]
-
-1.1.2\. PROCEDURE section
---------------------
-
-
-[[top](#user-defined-function)]
-
-1.1.3\. EXCEPTION section
---------------------
 
 
 [[top](#user-defined-function)]
@@ -205,6 +164,47 @@ Output:
 |id|group_name|
 |---|---|
 |3684a786-6671-4268-8ed0-9db82ebca60b|staff|
+
+
+[[top](#user-defined-function)]
+
+4.1\. General structur of the code block
+--------------------
+There are usually three sections in an UDF code block that can be used in the part between the `$$`. Some of them are optional.
+
+|Section|Purpose|Required|
+|---|---|---|
+|DECLARE|Definition of variables, objects, constants and cursors|Optional|
+|PROCEDURE|SQL statements and conditions. It also execute the UDF|Mandatory|
+|EXCEPTION|Definition of exception handlers|Optional|
+
+This is the basic syntax:
+```
+BEGIN         -- optional, shows the beginning of the block
+    DECLARE   -- optional, in this section you can declare variables
+    BEGIN     -- mandatory, begin of the PROCEDURE section
+    EXCEPTION -- optional, begin of the EXCEPTION section
+    END       -- mandatory, end of the PROCEDURE section
+END           -- optional, shows the end of the block
+```
+
+
+[[top](#user-defined-function)]
+
+4.1.1\. DECLARE section
+--------------------
+
+
+[[top](#user-defined-function)]
+
+4.1.2\. PROCEDURE section
+--------------------
+
+
+[[top](#user-defined-function)]
+
+4.1.3\. EXCEPTION section
+--------------------
 
 
 [[top](#user-defined-function)]
