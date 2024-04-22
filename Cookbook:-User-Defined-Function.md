@@ -180,12 +180,12 @@ There are usually three sections in an UDF code block that can be used in the pa
 
 This is the basic syntax:
 ```
-BEGIN         -- optional, shows the beginning of the block
-    DECLARE   -- optional, in this section you can declare variables
-    BEGIN     -- mandatory, begin of the PROCEDURE section
-    EXCEPTION -- optional, begin of the EXCEPTION section
-    END       -- mandatory, end of the PROCEDURE section
-END           -- optional, shows the end of the block
+BEGIN             -- optional, shows the beginning of the block
+    DECLARE       -- optional, in this section you can declare variables
+    BEGIN         -- mandatory, begin of the PROCEDURE section
+        EXCEPTION -- optional, begin of the EXCEPTION section
+    END           -- mandatory, end of the PROCEDURE section
+END               -- optional, shows the end of the block
 ```
 
 
@@ -193,7 +193,41 @@ END           -- optional, shows the end of the block
 
 4.1.1\. DECLARE section
 --------------------
+In this section you can define your variables, constants or cursors with their data types. The data types must be available in the database. You can also initializing these with data values if you want.
 
+Example:
+```
+...
+$$
+BEGIN
+    DECLARE
+        total INTEGER;
+    BEGIN
+        PROCEDURE
+    END;
+END;
+$$
+...
+```
+
+To initialize the variables and constants with data values you use `:=`.
+
+Example:
+```
+...
+$$
+BEGIN
+    DECLARE
+        total INTEGER := 0;
+    BEGIN
+        PROCEDURE
+    END;
+END;
+$$
+...
+```
+
+_Cursors will not be explained in this cookbook_
 
 [[top](#user-defined-function)]
 
