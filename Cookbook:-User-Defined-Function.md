@@ -36,12 +36,14 @@ Example:
 DROP FUNCTION IF EXISTS schema.func;
 
 CREATE FUNCTION schema.func(
+/* parameters */
 ...
 )
+/* Set return output */
 RETURNS TABLE(
 ...
-)
-AS 
+) AS 
+/* Code block */
 $$
 BEGIN
     /* DECLARE section */
@@ -58,9 +60,9 @@ BEGIN
     END;
 END;
 $$
-LANGUAGE plpgsql
-STABLE
-PARALLEL SAFE
+LANGUAGE plpgsql -- The language of the function body
+STABLE           -- For the DBMS
+PARALLEL SAFE    -- For the DBMS
 ```
 
 You can find an example under [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data).
