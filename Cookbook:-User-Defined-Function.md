@@ -144,7 +144,7 @@ $$
 BEGIN
     /* PROCEDURE section */
     BEGIN
-	    RETURN QUERY
+        RETURN QUERY
             SELECT 
                 id AS id,
                 groups__t.GROUP AS groups
