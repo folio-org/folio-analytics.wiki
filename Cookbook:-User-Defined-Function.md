@@ -134,13 +134,15 @@ Example:
 DROP FUNCTION IF EXISTS reporting.user_groups;
 
 CREATE FUNCTION reporting.user_groups(
-    user_group varchar DEFAULT ''
+    user_group VARCHAR DEFAULT ''
 )
 RETURNS TABLE (
-    id uuid,
-    group_name text
+    id UUID,
+    group_name TEXT
 )
-AS $$
+AS 
+$$
+BEGIN
     SELECT 
         groups__t.id,
         groups__t.group
@@ -148,10 +150,11 @@ AS $$
         folio_users.groups__t
     WHERE 
         ((groups__t.group = user_group) OR (user_group = ''));
+END;
 $$
-LANGUAGE SQL
+LANGUAGE plpgsql
 STABLE
-PARALLEL SAFE;
+PARALLEL SAFE
 ```
 
 In this function we create the parameter `user_group` with a default value. The default value is an empty string. In the query we use the parameter in the WHERE clause.
@@ -244,9 +247,9 @@ Example:
 ```
 ...
 $$
-    BEGIN
-        /* PROCEDURE */
-    END;
+BEGIN
+    /* PROCEDURE */
+END;
 $$
 ...
 ```
@@ -372,8 +375,12 @@ CREATE FUNCTION reporting.addition_example(
 ) 
 RETURNS INTEGER AS 
 $$
+BEGIN
+    /* DECLARE section */
+
     DECLARE total INTEGER := 0;
         
+    /* PROCEDURE section */
     BEGIN 
 
         total := addend1 + addend2;  
@@ -381,8 +388,11 @@ $$
         RETURN total;
 	
     END;
+END;
 $$
-LANGUAGE plpgsql;
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
 ```
 
 Function call:
@@ -409,6 +419,8 @@ CREATE FUNCTION reporting.format_example(
 )
 RETURNS VARCHAR AS
 $$
+BEGIN
+    /* PROCEDURE section */
     BEGIN
         IF firstname IS NULL AND lastname IS NULL THEN 
             RETURN NULL;
@@ -421,9 +433,12 @@ $$
         ELSE 
             RETURN firstname || ' ' || lastname;
         END IF;    
-    END;    
+    END;
+END;
 $$
-LANGUAGE plpgsql;
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
 ```
 
 Sample outputs:
