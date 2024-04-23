@@ -185,6 +185,7 @@ This is the basic syntax:
 BEGIN             -- optional, shows the beginning of the block
     DECLARE       -- optional, in this section you can declare variables
     BEGIN         -- mandatory, begin of the PROCEDURE section
+        PROCEDURE -- mandatory, SQL statements
         EXCEPTION -- optional, begin of the EXCEPTION section
     END           -- mandatory, end of the PROCEDURE section
 END               -- optional, shows the end of the block
