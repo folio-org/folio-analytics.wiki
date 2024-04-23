@@ -26,8 +26,8 @@ _Please note:_
         - [5.2.3\. Loops](#523-loops)
     - [5.3\. EXCEPTION section](#53-exception-section)
 - [6\. Other use cases](#6-other-use-cases)
-    - [6.1\. UDF for calculations](#61-udf-for-calculations)
-    - [6.2\. UDF for formatting](#62-udf-for-formatting)
+    - [6.1\. Creating an UDF for calculations and an INTEGER output](#61-creating-an-udf-for-calculations-and-an-integer-output)
+    - [6.2\. Creating an UDF for formatting and a VARCHAR output](#62-creating-an-udf-for-formatting-and-a-varchar-output)
 
 1\. Creating an UDF
 --------------------
@@ -406,7 +406,7 @@ When the exceptions 1 and 2 not raised then the statement3 will execute. The `WH
 6\. Other use cases
 --------------------
 
-6.1\. UDF for calculations
+6.1\. Creating an UDF for calculations and an INTEGER output
 --------------------
 You can use UDF to calculate. There are a lot of built-in functions in the DBMS, but sometimes you have individual calculations and then it is helpful to create your own function.
 
@@ -450,7 +450,7 @@ Return value: `3` (INTEGER)
 
 [[top](#user-defined-function)]
 
-6.2\. UDF for formatting
+6.2\. Creating an UDF for formatting and a VARCHAR output
 --------------------
 Another use case could be to format strings in a specific way instead of formatting them using the built-in functions. With UDF you have the opportunity to centrally updating the formatting in all scripts where you use the function.
 
