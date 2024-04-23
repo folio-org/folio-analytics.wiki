@@ -335,7 +335,7 @@ EXCEPTION
         statement2;
     WHEN exception3 THEN
         statement3;
-...
+    ...
 ```
 
 There is also a way to create an exception `if the other exceptions will not raise`:
