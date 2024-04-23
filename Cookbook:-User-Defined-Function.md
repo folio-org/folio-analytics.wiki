@@ -4,7 +4,9 @@
 
 A User Defined Function (UDF) is a SQL function that is written by the user. Like built-in functions a UDF can accept input values, can return outputs or just execute SQL statements. 
 
-_Please note: In this cookbook we use `PL/pgSQL` (Procedural Language/PostgreSQL Structured Query Language). The procedural language of the object-relational database PostgreSQL._
+_Please note:_
+* _In this cookbook we use `PL/pgSQL` (Procedural Language/PostgreSQL Structured Query Language). The procedural language of the object-relational database PostgreSQL._
+* _This cookbook is only intended to get you started with FOLIO reporting. Only selected things are explained._
 
 ## Table of Contents
 
