@@ -285,7 +285,7 @@ ELSE
 END IF;
 ```
 
-The `IF ... THEN` statements can also be used or nested within other statements or loops.
+If you have more conditions to check then add the new condition by using the statement `ELSEIF condition THEN`.
 
 
 [[top](#user-defined-function)]
