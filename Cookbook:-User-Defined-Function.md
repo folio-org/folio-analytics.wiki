@@ -12,16 +12,16 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
     - [2.2\. Creating parameters](#22-creating-parameters)
 - [3\. Set return output](#3-set-return-output)
 - [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data)
-    - [4.1\. General structur of the code block](#41-general-structur-of-the-code-block)
-        - [4.1.1\. DECLARE section](#411-declare-section)
-        - [4.1.2\. PROCEDURE section](#412-procedure-section)
-            - [4.1.2.1\. Creating return value](#4121-creating-return-value)
-            - [4.1.2.2\. Conditions](#4122-conditions)
-            - [4.1.2.3\. Loops](#4123-loops)
-        - [4.1.3\. EXCEPTION section](#413-exception-section)
-- [5\. Other use cases](#5-other-use-cases)
-    - [5.1\. UDF for calculations](#51-udf-for-calculations)
-    - [5.2\. UDF for formatting](#52-udf-for-formatting)
+- [5\. Structure of the code block](#5-structure-of-the-code-block)
+    - [5.1\. DECLARE section](#51-declare-section)
+    - [5.2\. PROCEDURE section](#52-procedure-section)
+        - [5.2.1\. Creating return value](#521-creating-return-value)
+        - [5.2.2\. Conditions](#522-conditions)
+        - [5.2.3\. Loops](#523-loops)
+    - [5.3\. EXCEPTION section](#53-exception-section)
+- [6\. Other use cases](#6-other-use-cases)
+    - [6.1\. UDF for calculations](#61-udf-for-calculations)
+    - [6.2\. UDF for formatting](#62-udf-for-formatting)
 
 1\. Creating an UDF
 --------------------
@@ -188,7 +188,7 @@ Output:
 
 [[top](#user-defined-function)]
 
-4.1\. General structur of the code block
+5\. Structure of the code block
 --------------------
 There are usually three sections in an UDF code block that can be used in the part between the `$$`. Some of them are optional.
 
@@ -212,7 +212,7 @@ END               -- optional, shows the end of the block
 
 [[top](#user-defined-function)]
 
-4.1.1\. DECLARE section
+5.1\. DECLARE section
 --------------------
 In this section you can define your variables, constants or cursors with their data types. The data types must be available in the database. You can also initializing these with data values if you want.
 
@@ -252,7 +252,7 @@ _Cursors will not be explained in this cookbook_
 
 [[top](#user-defined-function)]
 
-4.1.2\. PROCEDURE section
+5.2\. PROCEDURE section
 --------------------
 This section is the main part of the code block from the UDF. Within this section you can call the defined variables, constants, cursors and the set parameters. It is also the place to execute the SQL statement for the UDF.
 
@@ -272,13 +272,13 @@ $$
 
 [[top](#user-defined-function)]
 
-4.1.2.1\. Creating return value
+5.2.1\. Creating return value
 --------------------
 
 
 [[top](#user-defined-function)]
 
-4.1.2.2\. Conditions
+5.2.2\. Conditions
 --------------------
 You can use the conditions to control the processing of the SQL statements inside the `PROCEDURE` section. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
 
@@ -314,14 +314,14 @@ If you have more conditions to check then add the new condition by using the sta
 
 [[top](#user-defined-function)]
 
-4.1.2.3\. Loops
+5.2.3\. Loops
 --------------------
 
 
 
 [[top](#user-defined-function)]
 
-4.1.3\. EXCEPTION section
+5.3\. EXCEPTION section
 --------------------
 The most exception are handled by the DBMS but sometimes you would like to control specific exceptions and execute a special SQL statement when the exception raised.
 
@@ -379,10 +379,10 @@ When the exceptions 1 and 2 not raised then the statement3 will execute. The `WH
 
 [[top](#user-defined-function)]
 
-5\. Other use cases
+6\. Other use cases
 --------------------
 
-5.1\. UDF for calculations
+6.1\. UDF for calculations
 --------------------
 You can use UDF to calculate. There are a lot of built-in functions in the DBMS, but sometimes you have individual calculations and then it is helpful to create your own function.
 
@@ -426,7 +426,7 @@ Return value: `3` (INTEGER)
 
 [[top](#user-defined-function)]
 
-5.2\. UDF for formatting
+6.2\. UDF for formatting
 --------------------
 Another use case could be to format strings in a specific way instead of formatting them using the built-in functions. With UDF you have the opportunity to centrally updating the formatting in all scripts where you use the function.
 
