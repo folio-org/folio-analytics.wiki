@@ -131,25 +131,28 @@ In the last section you can create a simple SQL statement to query the data from
 
 Example:
 ```
-DROP FUNCTION IF EXISTS reporting.user_groups;
+DROP FUNCTION IF EXISTS reporting.user; 
 
-CREATE FUNCTION reporting.user_groups(
-    user_group VARCHAR DEFAULT ''
+CREATE FUNCTION reporting.user(
+    user_gr varchar DEFAULT ''
 )
-RETURNS TABLE (
-    id UUID,
-    group_name TEXT
-)
-AS 
+RETURNS TABLE(
+    id varchar,
+    groups varchar
+) AS 
 $$
 BEGIN
-    SELECT 
-        groups__t.id,
-        groups__t.group
-    FROM 
-        folio_users.groups__t
-    WHERE 
-        ((groups__t.group = user_group) OR (user_group = ''));
+    /* PROCEDURE section */
+    BEGIN
+	    RETURN QUERY
+            SELECT 
+                id AS id,
+                groups__t.GROUP AS groups
+            FROM 
+                folio_users.groups__t
+            WHERE 
+                ((groups__t.group = user_gr) OR (user_gr = ''));
+    END;
 END;
 $$
 LANGUAGE plpgsql
