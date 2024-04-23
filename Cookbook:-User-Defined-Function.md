@@ -530,13 +530,13 @@ BEGIN
     BEGIN
         RETURN QUERY
             SELECT 
-                id,
-                barcode,
-                created_date
+                u.id,
+                u.barcode,
+                u.created_date
             FROM 
-                user_users
+                user_users AS u
             WHERE 
-                start_date <= created_date AND created_date < end_date;
+                start_date <= u.created_date AND u.created_date < end_date;
     END;
 END;
 $$
@@ -567,13 +567,13 @@ BEGIN
     BEGIN
         RETURN QUERY
             SELECT 
-                id,
-                barcode,
-                created_date
+                u.id,
+                u.barcode,
+                u.created_date
             FROM 
-                folio_users.users__t
+                folio_users.users__t AS u
             WHERE 
-                start_date <= created_date AND created_date < end_date;
+                start_date <= u.created_date AND u.created_date < end_date;
     END;
 END;
 $$
