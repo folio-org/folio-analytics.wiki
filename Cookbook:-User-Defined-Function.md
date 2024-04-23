@@ -139,7 +139,7 @@ RETURNS INTEGER AS
 
 4\. Create the SQL statement to query data
 --------------------
-In the last section you can create a simple SQL statement to query the data from the database. However, you can use the parameters within the query.
+In the last section, the code block, you can create a SQL statement to query the data from the database. You can use the parameters within the code block to querying the data.
 
 Example:
 ```
@@ -153,6 +153,7 @@ RETURNS TABLE(
     groups varchar
 ) AS 
 $$
+/* Code block */
 BEGIN
     /* PROCEDURE section */
     BEGIN
