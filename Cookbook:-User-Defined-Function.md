@@ -15,8 +15,9 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
     - [4.1\. General structur of the code block](#41-general-structur-of-the-code-block)
         - [4.1.1\. DECLARE section](#411-declare-section)
         - [4.1.2\. PROCEDURE section](#412-procedure-section)
-            - [4.1.2.1\. Conditions](#4121-conditions)
-            - [4.1.2.2\. Loops](#4122-loops)
+            - [4.1.2.1\. Creating return value](#4121-creating-return-value)
+            - [4.1.2.2\. Conditions](#4122-conditions)
+            - [4.1.2.3\. Loops](#4123-loops)
         - [4.1.3\. EXCEPTION section](#413-exception-section)
 - [5\. Other use cases](#5-other-use-cases)
     - [5.1\. UDF for calculations](#51-udf-for-calculations)
@@ -260,7 +261,13 @@ $$
 
 [[top](#user-defined-function)]
 
-4.1.2.1\. Conditions
+4.1.2.1\. Creating return value
+--------------------
+
+
+[[top](#user-defined-function)]
+
+4.1.2.2\. Conditions
 --------------------
 You can use the conditions to control the processing of the SQL statements inside the `PROCEDURE` section. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
 
@@ -296,7 +303,7 @@ If you have more conditions to check then add the new condition by using the sta
 
 [[top](#user-defined-function)]
 
-4.1.2.2\. Loops
+4.1.2.3\. Loops
 --------------------
 
 
