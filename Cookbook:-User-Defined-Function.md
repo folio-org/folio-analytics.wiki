@@ -148,7 +148,7 @@ BEGIN
         RETURN QUERY
             SELECT 
                 id AS id,
-                groups__t.GROUP AS groups
+                groups__t.group AS groups
             FROM 
                 folio_users.groups__t
             WHERE 
