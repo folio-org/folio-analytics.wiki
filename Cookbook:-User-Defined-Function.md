@@ -255,7 +255,7 @@ $$
 
 4.1.2.1\. Conditions
 --------------------
-You can use the conditions to control the processing of the SQL statements. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
+You can use the conditions to control the processing of the SQL statements inside the `PROCEDURE` section. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
 
 Structure of a simple `IF ... THEN` statement:
 ```
