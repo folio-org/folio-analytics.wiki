@@ -15,7 +15,10 @@ _Please note:_
     - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
     - [2.2\. Creating parameters](#22-creating-parameters)
 - [3\. Set return output](#3-set-return-output)
-- [4\. Creating an UDF to get a table output](#4-creating-an-udf-to-get-a-table-output)
+- [4\. Use cases](#4-use-cases)
+    - [4.1\. Creating an UDF to get a table output](#41-creating-an-udf-to-get-a-table-output)
+    - [4.2\. Creating an UDF for calculations and an INTEGER output](#42-creating-an-udf-for-calculations-and-an-integer-output)
+    - [4.3\. Creating an UDF for formatting and a VARCHAR output](#43-creating-an-udf-for-formatting-and-a-varchar-output)
 - [5\. Structure of the code block](#5-structure-of-the-code-block)
     - [5.1\. DECLARE section](#51-declare-section)
     - [5.2\. PROCEDURE section](#52-procedure-section)
@@ -25,9 +28,6 @@ _Please note:_
             - [5.2.2.2\. CASE WHEN](#5222-case-when)
         - [5.2.3\. Loops](#523-loops)
     - [5.3\. EXCEPTION section](#53-exception-section)
-- [6\. Other use cases](#6-other-use-cases)
-    - [6.1\. Creating an UDF for calculations and an INTEGER output](#61-creating-an-udf-for-calculations-and-an-integer-output)
-    - [6.2\. Creating an UDF for formatting and a VARCHAR output](#62-creating-an-udf-for-formatting-and-a-varchar-output)
 
 1\. Creating an UDF
 --------------------
@@ -67,7 +67,7 @@ STABLE           -- For the DBMS
 PARALLEL SAFE    -- For the DBMS
 ```
 
-You can find an example under [4\. Creating an UDF to get a table output](#4-creating-an-udf-to-get-a-table-output).
+You can find an example under [4.1\. Creating an UDF to get a table output](#41-creating-an-udf-to-get-a-table-output).
 
 
 [[top](#user-defined-function)]
@@ -147,7 +147,10 @@ RETURNS INTEGER AS
 
 [[top](#user-defined-function)]
 
-4\. Creating an UDF to get a table output
+4\. Use cases
+--------------------
+
+4.1\. Creating an UDF to get a table output
 --------------------
 In the last section, the code block, you can create a SQL statement to query the data from the database. You can use the parameters within the code block to querying the data.
 
@@ -195,6 +198,99 @@ Output:
 |id|group_name|
 |---|---|
 |3684a786-6671-4268-8ed0-9db82ebca60b|staff|
+
+
+[[top](#user-defined-function)]
+
+
+4.2\. Creating an UDF for calculations and an INTEGER output
+--------------------
+You can use UDF to calculate. There are a lot of built-in functions in the DBMS, but sometimes you have individual calculations and then it is helpful to create your own function.
+
+Example:
+```
+DROP FUNCTION IF EXISTS reporting.addition_example;
+
+CREATE FUNCTION reporting.addition_example(
+    addend1 INTEGER DEFAULT 0,
+    addend2 INTEGER DEFAULT 0
+) 
+RETURNS INTEGER AS 
+$$
+BEGIN
+    /* DECLARE section */
+
+    DECLARE total INTEGER := 0;
+        
+    /* PROCEDURE section */
+    BEGIN 
+
+        total := addend1 + addend2;  
+   
+        RETURN total;
+	
+    END;
+END;
+$$
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+```
+
+Function call:
+```
+SELECT * FROM reporting.addition_example(1,2)
+```
+
+Return value: `3` (INTEGER)
+
+
+[[top](#user-defined-function)]
+
+4.3\. Creating an UDF for formatting and a VARCHAR output
+--------------------
+Another use case could be to format strings in a specific way instead of formatting them using the built-in functions. With UDF you have the opportunity to centrally updating the formatting in all scripts where you use the function.
+
+Example:
+```
+DROP FUNCTION IF EXISTS reporting.format_example;
+
+CREATE FUNCTION reporting.format_example(
+    firstname VARCHAR DEFAULT NULL, 
+    lastname VARCHAR DEFAULT NULL 
+)
+RETURNS VARCHAR AS
+$$
+BEGIN
+    /* PROCEDURE section */
+    BEGIN
+        IF firstname IS NULL AND lastname IS NULL THEN 
+            RETURN NULL;
+        ELSIF firstname = '' AND lastname IS NOT NULL THEN 
+            RETURN lastname;
+        ELSIF firstname IS NOT NULL AND lastname IS NULL THEN 
+            RETURN firstname;
+        ELSIF firstname IS NOT NULL AND lastname = '' THEN 
+            RETURN firstname;
+        ELSE 
+            RETURN firstname || ' ' || lastname;
+        END IF;    
+    END;
+END;
+$$
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+```
+
+Sample outputs:
+
+|Function call|Return value|
+|---|---|
+|```SELECT * FROM reporting.format_example('John', 'Doe')```|John Doe|
+|```SELECT * FROM reporting.format_example('John')```|John|
+|```SELECT * FROM reporting.format_example('John', '')```|John|
+|```SELECT * FROM reporting.format_example('', 'Doe')```|Doe|
 
 
 [[top](#user-defined-function)]
@@ -399,101 +495,6 @@ EXCEPTION
 ```
 
 When the exceptions 1 and 2 not raised then the statement3 will execute. The `WHEN OTHERS` clause allows you to control the errors inside the block.
-
-
-[[top](#user-defined-function)]
-
-6\. Other use cases
---------------------
-
-6.1\. Creating an UDF for calculations and an INTEGER output
---------------------
-You can use UDF to calculate. There are a lot of built-in functions in the DBMS, but sometimes you have individual calculations and then it is helpful to create your own function.
-
-Example:
-```
-DROP FUNCTION IF EXISTS reporting.addition_example;
-
-CREATE FUNCTION reporting.addition_example(
-    addend1 INTEGER DEFAULT 0,
-    addend2 INTEGER DEFAULT 0
-) 
-RETURNS INTEGER AS 
-$$
-BEGIN
-    /* DECLARE section */
-
-    DECLARE total INTEGER := 0;
-        
-    /* PROCEDURE section */
-    BEGIN 
-
-        total := addend1 + addend2;  
-   
-        RETURN total;
-	
-    END;
-END;
-$$
-LANGUAGE plpgsql
-STABLE
-PARALLEL SAFE
-```
-
-Function call:
-```
-SELECT * FROM reporting.addition_example(1,2)
-```
-
-Return value: `3` (INTEGER)
-
-
-[[top](#user-defined-function)]
-
-6.2\. Creating an UDF for formatting and a VARCHAR output
---------------------
-Another use case could be to format strings in a specific way instead of formatting them using the built-in functions. With UDF you have the opportunity to centrally updating the formatting in all scripts where you use the function.
-
-Example:
-```
-DROP FUNCTION IF EXISTS reporting.format_example;
-
-CREATE FUNCTION reporting.format_example(
-    firstname VARCHAR DEFAULT NULL, 
-    lastname VARCHAR DEFAULT NULL 
-)
-RETURNS VARCHAR AS
-$$
-BEGIN
-    /* PROCEDURE section */
-    BEGIN
-        IF firstname IS NULL AND lastname IS NULL THEN 
-            RETURN NULL;
-        ELSIF firstname = '' AND lastname IS NOT NULL THEN 
-            RETURN lastname;
-        ELSIF firstname IS NOT NULL AND lastname IS NULL THEN 
-            RETURN firstname;
-        ELSIF firstname IS NOT NULL AND lastname = '' THEN 
-            RETURN firstname;
-        ELSE 
-            RETURN firstname || ' ' || lastname;
-        END IF;    
-    END;
-END;
-$$
-LANGUAGE plpgsql
-STABLE
-PARALLEL SAFE
-```
-
-Sample outputs:
-
-|Function call|Return value|
-|---|---|
-|```SELECT * FROM reporting.format_example('John', 'Doe')```|John Doe|
-|```SELECT * FROM reporting.format_example('John')```|John|
-|```SELECT * FROM reporting.format_example('John', '')```|John|
-|```SELECT * FROM reporting.format_example('', 'Doe')```|Doe|
 
 
 [[top](#user-defined-function)]
