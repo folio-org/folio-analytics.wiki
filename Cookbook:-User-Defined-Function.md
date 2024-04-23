@@ -299,6 +299,58 @@ If you have more conditions to check then add the new condition by using the sta
 
 4.1.3\. EXCEPTION section
 --------------------
+The most exception are handled by the DBMS but sometimes you would like to control specific exceptions and execute a special SQL statement when the exception raised.
+
+Example how you can raise an exception inside the `PROCEDURE` section:
+```
+BEGIN
+    /* DECLARE section */
+    DECLARE
+        exception_name EXCEPTION;
+		
+    /* PROCEDURE section */
+    BEGIN
+        IF condition THEN
+            RAISE exception_name;
+        ENDIF;
+		
+        /* EXCEPTION section */
+        EXCEPTION
+            WHEN exception_name THEN
+                statement;
+				
+    END;
+END;
+```
+
+In the `PROCEDURE` section the word `RAISE` refer to the `EXCEPTION` section. In the example above the exception will call if a condition is met.
+
+How to handle `multiple exceptions`:
+```
+/* EXCEPTION section */
+EXCEPTION
+    WHEN exception1 THEN
+        statement1;
+    WHEN exception2 THEN
+        statement2;
+    WHEN exception3 THEN
+        statement3;
+...
+```
+
+There is also a way to create an exception `if the other exceptions will not raise`:
+```
+/* EXCEPTION section */
+EXCEPTION
+    WHEN exception1 THEN
+        statement1;
+    WHEN exception2 THEN
+        statement2;
+    WHEN OTHERS THEN
+        statement3;
+```
+
+When the exceptions 1 and 2 not raised then the statement3 will execute. The `WHEN OTHERS` clause allows you to control the errors inside the block.
 
 
 [[top](#user-defined-function)]
