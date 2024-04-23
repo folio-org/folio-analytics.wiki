@@ -28,6 +28,7 @@ _Please note:_
     - [5.1\. Creating an UDF to get a table output](#51-creating-an-udf-to-get-a-table-output)
     - [5.2\. Creating an UDF for calculations and an INTEGER output](#52-creating-an-udf-for-calculations-and-an-integer-output)
     - [5.3\. Creating an UDF for formatting and a VARCHAR output](#53-creating-an-udf-for-formatting-and-a-varchar-output)
+- [6\. LDP and Metadb functions](#6-ldp-and-metadb-functions)
 
 1\. Creating an UDF
 --------------------
@@ -495,6 +496,89 @@ Sample outputs:
 |```SELECT * FROM reporting.format_example('John')```|John|
 |```SELECT * FROM reporting.format_example('John', '')```|John|
 |```SELECT * FROM reporting.format_example('', 'Doe')```|Doe|
+
+
+[[top](#user-defined-function)]
+
+6\. LDP and Metadb functions
+--------------------
+Creating functions for LDP and Metadb is similar to the normal way. Like the derived tables, a directive is required at the beginning.
+
+
+* For LDP:    `--ldp:function <NAME>`
+* For Metadb: `--metadb:function <NAME>`
+
+Example for `LDP`:
+```
+--ldp:function get_users
+
+DROP FUNCTION IF EXISTS get_users;
+
+CREATE FUNCTION get_users(
+    start_date date DEFAULT '2000-01-01',
+    end_date date DEFAULT '2050-01-01')
+RETURNS TABLE(
+    id uuid,
+    barcode text,
+    created_date timestamptz
+)
+AS 
+$$
+BEGIN
+    /* PROCEDURE section */
+    BEGIN
+        RETURN QUERY
+            SELECT 
+                id,
+                barcode,
+                created_date
+            FROM 
+                user_users
+            WHERE 
+                start_date <= created_date AND created_date < end_date;
+    END;
+END;
+$$
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE;
+```
+
+Example for `Metadb`:
+```
+--metadb:function get_users
+
+DROP FUNCTION IF EXISTS get_users;
+
+CREATE FUNCTION get_users(
+    start_date date DEFAULT '2000-01-01',
+    end_date date DEFAULT '2050-01-01')
+RETURNS TABLE(
+    id uuid,
+    barcode text,
+    created_date timestamptz
+)
+AS 
+$$
+BEGIN
+    /* PROCEDURE section */
+    BEGIN
+        RETURN QUERY
+            SELECT 
+                id,
+                barcode,
+                created_date
+            FROM 
+                folio_users.users__t
+            WHERE 
+                start_date <= created_date AND created_date < end_date;
+    END;
+END;
+$$
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE;
+```
 
 
 [[top](#user-defined-function)]
