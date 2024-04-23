@@ -15,6 +15,8 @@ A User Defined Function (UDF) is a SQL function that is written by the user. Suc
     - [4.1\. General structur of the code block](#41-general-structur-of-the-code-block)
         - [4.1.1\. DECLARE section](#411-declare-section)
         - [4.1.2\. PROCEDURE section](#412-procedure-section)
+            - [4.1.2.1\. Conditions](#4121-conditions)
+            - [4.1.2.2\. Loops](#4122-loops)
         - [4.1.3\. EXCEPTION section](#413-exception-section)
 - [5\. Other use cases](#5-other-use-cases)
     - [5.1\. UDF for calculations](#51-udf-for-calculations)
@@ -233,6 +235,63 @@ _Cursors will not be explained in this cookbook_
 
 4.1.2\. PROCEDURE section
 --------------------
+This section is the main part of the code block from the UDF. Within this section you can call the defined variables, constants, cursors and the set parameters. It is also the place to execute the SQL statement for the UDF.
+
+The section is surrounded by the words `BEGIN` and `END`.
+
+Example:
+```
+...
+$$
+    BEGIN
+        /* PROCEDURE */
+    END;
+$$
+...
+```
+
+
+[[top](#user-defined-function)]
+
+4.1.2.1\. Conditions
+--------------------
+You can use the conditions to control the processing of the SQL statements. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
+
+Structure of a simple `IF ... THEN` statement:
+```
+IF condition THEN
+    statement;
+END IF;
+```
+
+Structure when you have to check `2 conditions`:
+```
+IF condition1 THEN
+    statement1;
+ELSE
+    statement2;
+END IF;
+```
+
+Structure when you have to check `multiple conditions`:
+```
+IF condition1 THEN
+    statement1;
+ELSEIF condition2 THEN
+    statement2;
+ELSE
+    statement3;
+END IF;
+```
+
+The `IF ... THEN` statements can also be used or nested within other statements or loops.
+
+
+[[top](#user-defined-function)]
+
+4.1.2.2\. Loops
+--------------------
+
 
 
 [[top](#user-defined-function)]
