@@ -29,23 +29,34 @@ To create a UDF you can use the following structur. First check whether the func
 
 Example:
 ```
-DROP FUNCTION IF EXISTS func;
+DROP FUNCTION IF EXISTS schema.func;
 
-CREATE FUNCTION func()(
+CREATE FUNCTION schema.func(
 ...
 )
 RETURNS TABLE(
 ...
 )
-AS $$
-SELECT
-    ...
-FROM
-    ...
+AS 
 $$
-LANGUAGE SQL
+BEGIN
+    /* DECLARE section */
+    DECLARE
+        ...
+
+    /* PROCEDURE section */
+    BEGIN
+        ...
+		
+        /* EXCEPTION section */
+        ...
+		
+    END;
+END;
+$$
+LANGUAGE plpgsql
 STABLE
-PARALLEL SAFE;
+PARALLEL SAFE
 ```
 
 
