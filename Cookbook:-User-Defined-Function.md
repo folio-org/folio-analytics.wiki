@@ -63,6 +63,8 @@ STABLE
 PARALLEL SAFE
 ```
 
+You can find an example under [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data).
+
 
 [[top](#user-defined-function)]
 
