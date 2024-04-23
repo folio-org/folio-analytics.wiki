@@ -21,6 +21,8 @@ _Please note:_
     - [5.2\. PROCEDURE section](#52-procedure-section)
         - [5.2.1\. Creating return value](#521-creating-return-value)
         - [5.2.2\. Conditions](#522-conditions)
+            - [5.2.2.1\. IF THEN](#5221-if-then)
+            - [5.2.2.2\. CASE WHEN](#5222-case-when)
         - [5.2.3\. Loops](#523-loops)
     - [5.3\. EXCEPTION section](#53-exception-section)
 - [6\. Other use cases](#6-other-use-cases)
@@ -289,7 +291,14 @@ $$
 
 5.2.2\. Conditions
 --------------------
-You can use the conditions to control the processing of the SQL statements inside the `PROCEDURE` section. To do this you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
+You can use the conditions to control the processing of the SQL statements inside the `PROCEDURE` section. 
+
+
+[[top](#user-defined-function)]
+
+5.2.2.1\. IF THEN
+--------------------
+To control the processing you can use the statement `IF ... THEN`. It is like in other programming languages. When a condition is met, then a statement will execute. This statement can define inside the condition.
 
 Structure of a simple `IF ... THEN` statement:
 ```
@@ -319,6 +328,12 @@ END IF;
 ```
 
 If you have more conditions to check then add the new condition by using the statement `ELSEIF condition THEN`.
+
+
+[[top](#user-defined-function)]
+
+5.2.2.2\. CASE WHEN
+--------------------
 
 
 [[top](#user-defined-function)]
