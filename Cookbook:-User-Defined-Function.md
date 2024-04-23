@@ -15,7 +15,7 @@ _Please note:_
     - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
     - [2.2\. Creating parameters](#22-creating-parameters)
 - [3\. Set return output](#3-set-return-output)
-- [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data)
+- [4\. Creating an UDF to get a table output](#4-creating-an-udf-to-get-a-table-output)
 - [5\. Structure of the code block](#5-structure-of-the-code-block)
     - [5.1\. DECLARE section](#51-declare-section)
     - [5.2\. PROCEDURE section](#52-procedure-section)
@@ -67,7 +67,7 @@ STABLE           -- For the DBMS
 PARALLEL SAFE    -- For the DBMS
 ```
 
-You can find an example under [4\. Create the SQL statement to query data](#4-create-the-sql-statement-to-query-data).
+You can find an example under [4\. Creating an UDF to get a table output](#4-creating-an-udf-to-get-a-table-output).
 
 
 [[top](#user-defined-function)]
@@ -147,7 +147,7 @@ RETURNS INTEGER AS
 
 [[top](#user-defined-function)]
 
-4\. Create the SQL statement to query data
+4\. Creating an UDF to get a table output
 --------------------
 In the last section, the code block, you can create a SQL statement to query the data from the database. You can use the parameters within the code block to querying the data.
 
