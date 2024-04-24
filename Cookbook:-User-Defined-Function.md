@@ -310,7 +310,7 @@ Function call:
 SELECT * FROM reporting.delete_person(1)
 ```
 
-We call the function and set the argument `1`. The function will call and use the argument as a parameter `person_id`. Then we have to define the return type `void`. With the return type `void` we say that we just want to execute something without getting a return value. In the PROCEDURE section we check the value of the parameter. If the value of the parameter is NULL then the statement `RETURN` exit the sub program (the function) and we go back to the main program (the query) which called the function. Otherwise the rest of the PROCEDURE section will execute and end with the statement END.
+We call the function and set the argument `1`. The function will call and the value of the argument will be used as the parameter `person_id`. Then we have to define the return type `void`. With the return type `void` we are saying that we simply want to execute something without getting a return value. In the PROCEDURE section we check the value of the parameter. If the value of the parameter is NULL then the statement `RETURN` exit the sub program (the function) and we go back to the main program (the query) which called the function. Otherwise the rest of the PROCEDURE section will execute and end with the statement END.
 
 
 [[top](#user-defined-function)]
