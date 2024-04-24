@@ -359,6 +359,51 @@ If you have more conditions to check then add the new condition by using the sta
 
 4.2.2.2\. CASE WHEN
 --------------------
+Instead of an `IF... THEN` statements, `CASE WHEN` can also be used.
+
+Structure:
+```
+CASE
+    WHEN condition1 THEN
+        statement1;
+    WHEN condition2 THEN
+        statement2;
+    ELSE
+        statement3;
+END CASE;
+```
+
+Example:
+```
+CREATE OR REPLACE FUNCTION reporting.case(
+    firstname varchar
+)
+RETURNS VARCHAR AS 
+$$
+BEGIN
+    /* PROCEDURE section */
+    BEGIN
+        CASE 
+            WHEN firstname = 'Max' THEN
+                RETURN firstname;
+            WHEN firstname = 'Maxi' THEN
+                RETURN firstname;
+            ELSE
+                RETURN 'Blubb';
+        END CASE;
+    END;
+END;
+$$
+LANGUAGE plpgsql;
+```
+
+Output:
+
+|Function call|Output|
+|---|---|
+|```SELECT * FROM reporting.case('Max');```|Max|
+|```SELECT * FROM reporting.case('Maxi');```|Maxi|
+|```SELECT * FROM reporting.case('Fred');```|Blubb|
 
 
 [[top](#user-defined-function)]
