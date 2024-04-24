@@ -234,6 +234,13 @@ $$
 
 4.2.1\. Creating return value
 --------------------
+Functions are used in programming to eliminate redundancies. This means that pieces of code that are needed more often in the program in the same or a similar form are not rewritten each time, but are encapsulated in a function. This function can then be called at the points where it is needed. In most cases you want to generate a return value with a function. _Please note: You can also write functions without a return value, but in this cookbook we will only explain functions with a return value._
+
+To get a return value from a function you have to use the SQL statement `RETURN`. 
+
+Examples:
+* [5.2\. Creating an UDF for calculations and an INTEGER output](#52-creating-an-udf-for-calculations-and-an-integer-output)
+* [5.3\. Creating an UDF for formatting and a VARCHAR output](#53-creating-an-udf-for-formatting-and-a-varchar-output)
 
 
 [[top](#user-defined-function)]
