@@ -24,7 +24,6 @@ _Please note:_
         - [4.2.2\. Conditions](#422-conditions)
             - [4.2.2.1\. IF THEN](#4221-if-then)
             - [4.2.2.2\. CASE WHEN](#4222-case-when)
-        - [4.2.3\. Loops](#423-loops)
     - [4.3\. EXCEPTION section](#43-exception-section)
 - [5\. Use cases](#5-use-cases)
     - [5.1\. Creating an UDF to get a table output](#51-creating-an-udf-to-get-a-table-output)
@@ -360,13 +359,6 @@ If you have more conditions to check then add the new condition by using the sta
 
 4.2.2.2\. CASE WHEN
 --------------------
-
-
-[[top](#user-defined-function)]
-
-4.2.3\. Loops
---------------------
-
 
 
 [[top](#user-defined-function)]
