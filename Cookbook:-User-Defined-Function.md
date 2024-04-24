@@ -14,11 +14,13 @@ _Please note:_
 - [2\. Using Parameters](#2-using-parameters)
     - [2.1\. Difference between arguments and parameters](#21-difference-between-arguments-and-parameters)
     - [2.2\. Creating parameters](#22-creating-parameters)
-- [3\. Set return output](#3-set-return-output)
+- [3\. Set return type](#3-set-return-type)
 - [4\. Structure of the code block](#4-structure-of-the-code-block)
     - [4.1\. DECLARE section](#41-declare-section)
     - [4.2\. PROCEDURE section](#42-procedure-section)
-        - [4.2.1\. Creating return value](#421-creating-return-value)
+        - [4.2.1\. RETURN](#421-return)
+            - [4.2.1.1\. Functions with return value](#4211-functions-with-return-value)
+            - [4.2.1.2\. Functions without return value](#4212-functions-without-return-value)
         - [4.2.2\. Conditions](#422-conditions)
             - [4.2.2.1\. IF THEN](#4221-if-then)
             - [4.2.2.2\. CASE WHEN](#4222-case-when)
@@ -42,7 +44,7 @@ CREATE FUNCTION schema.func(
 /* parameters */
 ...
 )
-/* Set return output */
+/* Set return type */
 RETURNS TABLE(
 ...
 ) AS 
@@ -117,9 +119,11 @@ You should use logical names for the parameters. The behavior of the parameters 
 
 [[top](#user-defined-function)]
 
-3\. Set return output
+3\. Set return type
 --------------------
-In the next step you can define a return output, e.g. a table output. In the following example you can see that you can define in the block which attributes should be shown in the output. You can also set the datatypes.
+In the next step you can define a return type.
+
+In the following example you can see that we define which kind of return type should be shown in the output. In this case it is a table. You can also set the datatypes for the columns.
 
 Example:
 ```
@@ -142,6 +146,17 @@ CREATE FUNCTION reporting.example(
     parameter INTEGER DEFAULT 0
 ) 
 RETURNS INTEGER AS
+...
+```
+
+There is also the option to execute a function without a return value. A good example can be found under [4.2.1.2\. Functions without return value](#4212-functions-without-return-value).
+
+Example:
+```
+CREATE FUNCTION reporting.example(
+    parameter INTEGER DEFAULT 0 
+)
+RETURNS VOID AS 
 ...
 ```
 
@@ -232,15 +247,70 @@ $$
 
 [[top](#user-defined-function)]
 
-4.2.1\. Creating return value
+4.2.1\. RETURN
 --------------------
-Functions are used in programming to eliminate redundancies. This means that pieces of code that are needed more often in the program in the same or a similar form are not rewritten each time, but are encapsulated in a function. This function can then be called at the points where it is needed. In most cases you want to generate a return value with a function. _Please note: You can also write functions without a return value, but in this cookbook we will only explain functions with a return value._
 
-To get a return value from a function you have to use the SQL statement `RETURN`. 
+4.2.1.1\. Functions with return value
+--------------------
+Functions are used in programming to eliminate redundancies. This means that pieces of code that are needed more often in the program in the same or a similar form are not rewritten each time, but are encapsulated in a function. This function can then be called at the points where it is needed. 
+
+In the most cases you want to generate a return value with a function. To get a return value from a function you have to use the SQL statement `RETURN`. 
 
 Examples:
 * [5.2\. Creating an UDF for calculations and an INTEGER output](#52-creating-an-udf-for-calculations-and-an-integer-output)
 * [5.3\. Creating an UDF for formatting and a VARCHAR output](#53-creating-an-udf-for-formatting-and-a-varchar-output)
+
+
+[[top](#user-defined-function)]
+
+4.2.1.2\. Functions without return value
+--------------------
+You can also write functions without a return value where you use the statement `RETURN`.
+
+Example:
+We have the following table.
+
+|personid|lastname|firstname|address|city|
+|---|---|---|---|---|
+|1|Meyer|Max|Musterstraße|Musterstadt|
+|2|Schultze|Maxi|Musterstraße|Musterstadt|
+
+We would like delete records via a function from this table by using the `personid`.
+
+Function:
+```
+DROP FUNCTION IF EXISTS reporting.delete_person;
+
+CREATE FUNCTION reporting.delete_person(
+    person_id INTEGER DEFAULT NULL 
+)
+RETURNS VOID AS 
+$$
+BEGIN
+    /* PROCEDURE section */
+    BEGIN
+        IF person_id IS NULL THEN 
+            RETURN; /* Return, person_id is invalid */
+        END IF;    
+		
+        DELETE
+        FROM
+            reporting.persons
+        WHERE
+            personid = person_id;
+    END;
+END; /* Return, person_id is valid */
+$$
+LANGUAGE plpgsql
+VOLATILE
+```
+
+Function call:
+```
+SELECT * FROM reporting.delete_person(1)
+```
+
+We call the function and set the argument `1`. The function will call and use the argument as a parameter `person_id`. Then we have to define the return type `void`. With the return type `void` we say that we just want to execute something without getting an return value. In the PROCEDURE section we check the value of the parameter. If the value of the parameter is NULL then the statement `RETURN` exit the sub program (the function) and we go back to the main program (the query) which called the function. Otherwise the rest of the PROCEDURE section will execute and end with the statement END.
 
 
 [[top](#user-defined-function)]
