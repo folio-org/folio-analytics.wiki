@@ -27,13 +27,12 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.7\. Identifier](#2127-identifier)
             - [2.1.2.8\. Physical descriptions](#2128-physical-descriptions)
             - [2.1.2.9\. Languages](#2129-languages)
-            - [2.1.2.10\. Serial title](#21210-serial-title)
-            - [2.1.2.11\. Serial number](#21211-serial-number)
-            - [2.1.2.12\. Mode of issuance](#21212-mode-of-issuance)
-            - [2.1.2.13\. Instance type](#21213-instance-type)
-            - [2.1.2.14\. Instance format](#21214-instance-format)
-            - [2.1.2.15\. Nature of content](#21215-nature-of-content)
-            - [2.1.2.16\. Dissertation or thesis information](#21216-dissertation-or-thesis-information)
+            - [2.1.2.10\. Series](#21210-series)
+            - [2.1.2.11\. Mode of issuance](#21211-mode-of-issuance)
+            - [2.1.2.12\. Instance type](#21212-instance-type)
+            - [2.1.2.13\. Instance format](#21213-instance-format)
+            - [2.1.2.14\. Nature of content](#21214-nature-of-content)
+            - [2.1.2.15\. Dissertation or thesis information](#21215-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -64,6 +63,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 The FOLIO app Inventory stores data in 2 schemas. The business logic in `inventory` and the records in `inventory_storage`. If you want to query the records, please use `inventory_storage`.
 
 `Metadb` **only takes the** `inventory_storage` **schema** from the FOLIO database and names the schema `folio_inventory`. The following chapters are described for data queries in Metadb, but can be used for the FOLIO database too. If you use the FOLIO database, you only need to modify the tables accordingly.
+
 
 **Please note: There can be very much records in the inventory storage. Please think carefully beforehand about how you can filter the data.**
 
@@ -471,19 +471,26 @@ Sample Output:
 
 [[top](#inventory)]
 
-2.1.2.10\. Serial title
+2.1.2.10\. Series
 --------------------
+See also RDA 2.12 - A statement identifying a series to which a resource belongs and the numbering of the resource within the series.
+
+In FOLIO, series are stored in an array in the instance's record. The following example shows how you can query the data. Please note: The instances can always have multiple series.
+
+Example:
+```
+SELECT 
+    instance.id,
+    series.jsonb AS series
+FROM 
+    folio_inventory.instance
+    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'series')) WITH ORDINALITY AS series (jsonb)
+```
 
 
 [[top](#inventory)]
 
-2.1.2.11\. Serial number
---------------------
-
-
-[[top](#inventory)]
-
-2.1.2.12\. Mode of issuance
+2.1.2.11\. Mode of issuance
 --------------------
 See also RDA 2.13 - A categorization that reflects whether a manifestation appears in one part or multiple parts, the manner in which it is updated, and whether its completion is predetermined or not. There are 4 different types according to RDA: Single unit, Multi-part monograph, Ongoing resource, Integrating resource. In FOLIO, they have sometimes other words for.
 
@@ -510,7 +517,7 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.13\. Instance type
+2.1.2.12\. Instance type
 --------------------
 See also RDA 6.9 - The instance type descripe the kind of content from the resource. The instance type reflects the form of communication in which the content of the resource is used
 expressed and with what human sense (seeing, hearing, feeling, ...) the content is perceived.
@@ -541,7 +548,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.14\. Instance format
+2.1.2.13\. Instance format
 --------------------
 In RDA you have two different types. You have the `media type` and the `data carrier type`. 
 
@@ -583,7 +590,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.15\. Nature of content
+2.1.2.14\. Nature of content
 --------------------
 See also RDA 7.2. - The specific property of a resource's primary content. Examples `Textbook`, `Thesis`, `Journal`. RDA provides lists of the values. These values are sometimes also offered in translation. Please check this in your system.
 
@@ -618,7 +625,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.16\. Dissertation or thesis information
+2.1.2.15\. Dissertation or thesis information
 --------------------
 
 
@@ -1071,7 +1078,6 @@ FROM
     LEFT JOIN folio_inventory.location             AS item_temporary_location                   ON item_temporary_location.id                   = item.temporarylocationid
     LEFT JOIN folio_inventory.location             AS item_effective_location                   ON item_effective_location.id                   = item.effectivelocationid
 ```
-
 
 [[top](#inventory)]
 
