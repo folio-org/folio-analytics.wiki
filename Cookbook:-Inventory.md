@@ -648,25 +648,6 @@ WHERE
     jsonb_extract_path_text(nature_of_content_term.jsonb, 'name') = 'thesis'
 ```
 
-After that you can simply create an INNER JOIN to the table `instance` to get only the instance records, which are `thesis`.
-
-Example:
-```
-SELECT 
-    instance.id,
-    nature_of_content.jsonb :: uuid AS nature_of_content_id,
-    jsonb_extract_path_text(nature_of_content_term.jsonb, 'name') AS nature_of_content_name,
-    jsonb_extract_path_text(nature_of_content_term.jsonb, 'source') AS nature_of_content_source,
-    jsonb_extract_path_text(instance_record.jsonb, 'title') AS instance_title
-FROM 
-    folio_inventory.instance
-    CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'natureOfContentTermIds')) WITH ORDINALITY AS nature_of_content (jsonb)
-    LEFT JOIN folio_inventory.nature_of_content_term ON nature_of_content_term.id = nature_of_content.jsonb :: uuid
-    INNER JOIN folio_inventory.instance AS instance_record ON instance_record.id = instance.id
-WHERE 
-    jsonb_extract_path_text(nature_of_content_term.jsonb, 'name') = 'thesis'
-```
-
 
 [[top](#inventory)]
 
