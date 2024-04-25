@@ -27,7 +27,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.7\. Identifier](#2127-identifier)
             - [2.1.2.8\. Physical descriptions](#2128-physical-descriptions)
             - [2.1.2.9\. Languages](#2129-languages)
-            - [2.1.2.10\. Series](#21210-series)
+            - [2.1.2.10\. Series Statement](#21210-series-statement)
             - [2.1.2.11\. Mode of issuance](#21211-mode-of-issuance)
             - [2.1.2.12\. Instance type](#21212-instance-type)
             - [2.1.2.13\. Instance format](#21213-instance-format)
@@ -471,7 +471,7 @@ Sample Output:
 
 [[top](#inventory)]
 
-2.1.2.10\. Series
+2.1.2.10\. Series Statement
 --------------------
 See also RDA 2.12 - A statement identifying a series to which a resource belongs and the numbering of the resource within the series.
 
