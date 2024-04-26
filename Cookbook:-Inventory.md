@@ -549,7 +549,8 @@ FROM
 WHERE 
     jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'monographic series'
 ORDER BY 
-    jsonb_extract_path_text(instance_super.jsonb, 'title')
+    jsonb_extract_path_text(instance_super.jsonb, 'title'),
+    jsonb_extract_path_text(instance_sub.jsonb, 'title')
 ```
 
 
