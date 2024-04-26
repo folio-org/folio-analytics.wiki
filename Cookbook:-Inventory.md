@@ -31,11 +31,12 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.8\. Physical descriptions](#2128-physical-descriptions)
             - [2.1.2.9\. Languages](#2129-languages)
             - [2.1.2.10\. Series Statement](#21210-series-statement)
-            - [2.1.2.11\. Mode of issuance](#21211-mode-of-issuance)
-            - [2.1.2.12\. Instance type](#21212-instance-type)
-            - [2.1.2.13\. Instance format](#21213-instance-format)
-            - [2.1.2.14\. Nature of content](#21214-nature-of-content)
-            - [2.1.2.15\. Dissertation or thesis information](#21215-dissertation-or-thesis-information)
+            - [2.1.2.11\. Multipart monograph](#21211-multipart-monograph)
+            - [2.1.2.12\. Mode of issuance](#21212-mode-of-issuance)
+            - [2.1.2.13\. Instance type](#21213-instance-type)
+            - [2.1.2.14\. Instance format](#21214-instance-format)
+            - [2.1.2.15\. Nature of content](#21215-nature-of-content)
+            - [2.1.2.16\. Dissertation or thesis information](#21216-dissertation-or-thesis-information)
         - [2.1.3\. Subject cataloging](#213-subject-cataloging)
             - [2.1.3.1\. Classifications](#2131-classifications)
             - [2.1.3.2\. Subjects](#2132-subjects)
@@ -555,7 +556,13 @@ ORDER BY
 
 [[top](#inventory)]
 
-2.1.2.11\. Mode of issuance
+2.1.2.11\. Multipart monograph
+--------------------
+
+
+[[top](#inventory)]
+
+2.1.2.12\. Mode of issuance
 --------------------
 See also RDA 2.13 - A categorization that reflects whether a manifestation appears in one part or multiple parts, the manner in which it is updated, and whether its completion is predetermined or not. There are 4 different types according to RDA: Single unit, Multi-part monograph, Ongoing resource, Integrating resource. In FOLIO, they have sometimes other words for.
 
@@ -582,7 +589,7 @@ FROM
 
 [[top](#inventory)]
 
-2.1.2.12\. Instance type
+2.1.2.13\. Instance type
 --------------------
 See also RDA 6.9 - The instance type descripe the kind of content from the resource. The instance type reflects the form of communication in which the content of the resource is used
 expressed and with what human sense (seeing, hearing, feeling, ...) the content is perceived.
@@ -613,7 +620,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.13\. Instance format
+2.1.2.14\. Instance format
 --------------------
 In RDA you have two different types. You have the `media type` and the `data carrier type`. 
 
@@ -655,7 +662,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.14\. Nature of content
+2.1.2.15\. Nature of content
 --------------------
 See also RDA 7.2. - The specific property of a resource's primary content. Examples `Textbook`, `Thesis`, `Journal`. RDA provides lists of the values. These values are sometimes also offered in translation. Please check this in your system.
 
@@ -690,7 +697,7 @@ Sample output:
 
 [[top](#inventory)]
 
-2.1.2.15\. Dissertation or thesis information
+2.1.2.16\. Dissertation or thesis information
 --------------------
 See also RDA 7.9 - A university thesis is a work that is presented to obtain an academic degree.
 
