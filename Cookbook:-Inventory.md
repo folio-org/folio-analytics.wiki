@@ -521,7 +521,12 @@ Sample Output:
 --------------------
 See also RDA 2.12 - A statement identifying a series to which a resource belongs and the numbering of the resource within the series.
 
-In FOLIO, series are stored in an array in the instance's record. The following example shows how you can query the data. Please note: The instances can always have multiple series.
+**Please note:** 
+
+* The instances can always have multiple series.
+* Series can also have subseries.
+
+In FOLIO, series are stored in an array in the instance's record. The following example shows how you can query the data. 
 
 Example:
 ```
