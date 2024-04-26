@@ -32,6 +32,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.9\. Languages](#2129-languages)
             - [2.1.2.10\. Series Statement](#21210-series-statement)
             - [2.1.2.11\. Multipart monograph](#21211-multipart-monograph)
+                - [2.1.2.11.1\. Multipart monographs that are part of a series](#212111-multipart-monographs-that-are-part-of-a-series)
             - [2.1.2.12\. Mode of issuance](#21212-mode-of-issuance)
             - [2.1.2.13\. Instance type](#21213-instance-type)
             - [2.1.2.14\. Instance format](#21214-instance-format)
@@ -553,7 +554,6 @@ ORDER BY
     jsonb_extract_path_text(instance_sub.jsonb, 'title')
 ```
 
-Series can also contain multipart monographs. Please see the following chapter to learn how to query the titles of series and multi-part monographs together.
 
 [[top](#inventory)]
 
@@ -585,8 +585,11 @@ ORDER BY
     jsonb_extract_path_text(instance_sub.jsonb, 'title')
 ```
 
-**Multi-part monographs that are part of a series**
 
+[[top](#inventory)]
+
+2.1.2.11.1\. Multipart monographs that are part of a series
+--------------------
 As described in the previous chapter, series can also contain multi-part monographs. The following example shows how you can query the titles of series and multi-part monographs together.
 
 Example:
@@ -636,8 +639,8 @@ FROM
     LEFT JOIN series ON series.volume_instance_id = instance.id
 WHERE 
     (
-           multipart_monograph.parent_title_instance_title IS NOT NULL 
-        OR series.volume_instance_title IS NOT NULL 
+            multipart_monograph.parent_title_instance_title IS NOT NULL 
+        AND series.volume_instance_title IS NOT NULL 
     )
 ```
 
