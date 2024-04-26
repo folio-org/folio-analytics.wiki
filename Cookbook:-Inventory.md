@@ -600,6 +600,17 @@ ORDER BY
     sub_series.volume_instance_title
 ```
 
+Sample output:
+
+|Attribut|Sample output|
+|---|---|
+|series_instance_id|f975a0f3-e433-525d-afce-057dc33fa4c1|
+|series_instance_title|Abhandlungen der Mathematisch-Physikalischen Klasse der Königlich Bayerischen Akademie der Wissenschaften. Supplement-Band|
+|sub_series_instance_id|181c8364-f2b5-50e8-b82c-6822683eebad|
+|sub_series_instance_title|Beiträge zur Naturgeschichte Ostasiens|
+|volume_instance_id|a9e2beca-2cb8-5554-a9cb-9dad8f1f014c|
+|volume_instance_title|Japanische Pennatuliden / Heinrich Balss|
+
 
 [[top](#inventory)]
 
