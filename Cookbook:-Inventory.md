@@ -10,7 +10,10 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
 - [1\. Basics about the data storage](#1-basics-about-the-data-storage)
     - [1.1\. What you can find in the inventory storage?](#11-what-you-can-find-in-the-inventory-storage)
     - [1.2\. How to querying arrays in the records?](#12-how-to-querying-arrays-in-the-records)
-    - [1.3\. Book binding with other works](#13-book-binding-with-other-works)
+    - [1.3\. Relationships](#13-relationships)
+        - [1.3.1\. Relationship between instances](#131-relationship-between-instances)
+        - [1.3.2\. Relationship between holdings](#132-relationship-between-holdings)
+        - [1.3.3\. Relationship between items](#133-relationship-between-items)
     - [1.4\. Connection between instance, holdings and items](#14-connection-between-instance-holdings-and-items)
 - [2\. Querying the data of inventory](#2-querying-the-data-of-inventory)
     - [2.1\. Instance](#21-instance)
@@ -146,7 +149,48 @@ Also note that if there are more objects in the array, you will get more rows in
 
 [[top](#inventory)]
 
-1.3\. Book binding with other works
+1.3\. Relationships
+--------------------
+
+
+
+1.3.1\. Relationship between instances
+--------------------
+In the Instance relationship, you can have any relationships between an instance and another instance. The kind of relationship can be stored in the system. There is a table in the database with the name `instance_relationship` where the relationships are stored. Within this table you have three columns that describe the relationship.
+
+|Column|Description|
+|---|---|
+|superinstanceid|UUID for the parent instances. The parent instance is the record chosen as the primary record and to which all other child records are linked.|
+|subinstanceid|UUID for the child instances. A child instance record is any record that has been associated with a parent record.|
+|instancerelationshiptypeid|UUID for the type of relationship. The values for these types are stored in the table `instance_relationship_type`|
+
+To combine the informations, you have to connect all these tables together.
+
+Example:
+```
+SELECT 
+    instance_super.id AS parent_instance_id,
+    jsonb_extract_path_text(instance_super.jsonb, 'title') AS parent_instance_title,
+    instance_sub.id AS child_instance_id,
+    jsonb_extract_path_text(instance_sub.jsonb, 'title') AS child_instance_title,
+    jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') AS relationship
+FROM 
+    folio_inventory.instance_relationship
+    INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+    INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+    LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid
+```
+
+
+[[top](#inventory)]
+
+1.3.2\. Relationship between holdings
+--------------------
+
+
+[[top](#inventory)]
+
+1.3.3\. Relationship between items
 --------------------
 
 
@@ -485,6 +529,27 @@ SELECT
 FROM 
     folio_inventory.instance
     CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'series')) WITH ORDINALITY AS series (jsonb)
+```
+
+If you use a hierarchical description, you can also connect to the series through the relationship between instances. The parent instance is the series and the child instance is the volume of the series.
+
+Example:
+```
+SELECT 
+    instance_super.id AS parent_instance_id,
+    jsonb_extract_path_text(instance_super.jsonb, 'title') AS parent_instance_title,
+    instance_sub.id AS child_instance_id,
+    jsonb_extract_path_text(instance_sub.jsonb, 'title') AS child_instance_title,
+    jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') AS relationship
+FROM 
+    folio_inventory.instance_relationship
+    INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+    INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+    LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid 
+WHERE 
+    jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'monographic series'
+ORDER BY 
+    jsonb_extract_path_text(instance_super.jsonb, 'title')
 ```
 
 
