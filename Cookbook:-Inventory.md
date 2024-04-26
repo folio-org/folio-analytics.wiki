@@ -31,6 +31,7 @@ Please note: Data storage can vary. MARC data is used in many libraries and can 
             - [2.1.2.8\. Physical descriptions](#2128-physical-descriptions)
             - [2.1.2.9\. Languages](#2129-languages)
             - [2.1.2.10\. Series Statement](#21210-series-statement)
+                - [2.1.2.10.1\. Sub series](#212101-sub-series)
             - [2.1.2.11\. Multipart monograph](#21211-multipart-monograph)
                 - [2.1.2.11.1\. Multipart monographs that are part of a series](#212111-multipart-monographs-that-are-part-of-a-series)
             - [2.1.2.12\. Mode of issuance](#21212-mode-of-issuance)
@@ -519,12 +520,9 @@ Sample Output:
 
 2.1.2.10\. Series Statement
 --------------------
-See also RDA 2.12 - A statement identifying a series to which a resource belongs and the numbering of the resource within the series.
+See also RDA 2.12 - A statement identifying a series to which a resource belongs and the numbering of the resource within the series. 
 
-**Please note:** 
-
-* The instances can always have multiple series.
-* Series can also have subseries.
+_Please note: The instances can always have multiple series._
 
 In FOLIO, series are stored in an array in the instance's record. The following example shows how you can query the data. 
 
@@ -557,6 +555,49 @@ WHERE
 ORDER BY 
     jsonb_extract_path_text(instance_super.jsonb, 'title'),
     jsonb_extract_path_text(instance_sub.jsonb, 'title')
+```
+
+
+[[top](#inventory)]
+
+2.1.2.10.1\. Sub series
+--------------------
+Sometimes a series can have a sub-series. This can also be queried in the relationship between the instances.
+
+Example:
+```
+WITH sub_series AS (
+    SELECT 
+        instance_super.id AS sub_series_instance_id,
+        jsonb_extract_path_text(instance_super.jsonb, 'title') AS sub_series_instance_title,
+        instance_sub.id AS volume_instance_id,
+        jsonb_extract_path_text(instance_sub.jsonb, 'title') AS volume_instance_title
+    FROM 
+        folio_inventory.instance_relationship
+        INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+        INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+        LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid 
+    WHERE 
+        jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'monographic series'
+    ORDER BY 
+        jsonb_extract_path_text(instance_super.jsonb, 'title'),
+        jsonb_extract_path_text(instance_sub.jsonb, 'title')
+)
+SELECT 
+    series.id AS series_instance_id,
+    jsonb_extract_path_text(series.jsonb, 'title') AS series_instance_title,
+    sub_series.sub_series_instance_id,
+    sub_series.sub_series_instance_title,
+    sub_series.volume_instance_id,
+    sub_series.volume_instance_title
+FROM 
+    sub_series
+    INNER JOIN folio_inventory.instance_relationship ON instance_relationship.subinstanceid = sub_series.sub_series_instance_id
+    INNER JOIN folio_inventory.instance AS series ON series.id = instance_relationship.superinstanceid
+ORDER BY 
+    jsonb_extract_path_text(series.jsonb, 'title'),
+    sub_series.sub_series_instance_title,
+    sub_series.volume_instance_title
 ```
 
 
