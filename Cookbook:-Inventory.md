@@ -558,6 +558,31 @@ ORDER BY
 
 2.1.2.11\. Multipart monograph
 --------------------
+A resource that is available (either simultaneously or sequentially) in multiple parts appears that is complete or within a limited number of parts should be completed (e.g. a lexicon in two volumes or three audio cassettes, as Set appear).
+
+See also RDA 1.5 - How you can querying the data depends on how you create the bibliographic description according to RDA. 
+
+* English-American region: It will either be a comprehensive description or an analytical description used. LC practice for general cataloging/PCC practice: Do not create hierarchical descriptions.
+* D-A-CH (German region): You can use all variants of descriptions. In the most cases there is a hierarchical description.
+
+If you use the hierarchical description the following example can help you to querying the data:
+```
+SELECT 
+    instance_super.id AS parent_title_instance_id,
+    jsonb_extract_path_text(instance_super.jsonb, 'title') AS parent_title_instance_title,
+    instance_sub.id AS volume_instance_id,
+    jsonb_extract_path_text(instance_sub.jsonb, 'title') AS volume_instance_title
+FROM 
+    folio_inventory.instance_relationship
+    INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+    INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+    LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid 
+WHERE 
+    jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'multipart monograph'
+ORDER BY 
+    jsonb_extract_path_text(instance_super.jsonb, 'title'),
+    jsonb_extract_path_text(instance_sub.jsonb, 'title')
+```
 
 
 [[top](#inventory)]
