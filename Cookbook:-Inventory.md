@@ -531,16 +531,15 @@ FROM
     CROSS JOIN LATERAL jsonb_array_elements_text(jsonb_extract_path(instance.jsonb, 'series')) WITH ORDINALITY AS series (jsonb)
 ```
 
-If you use a hierarchical description, you can also connect to the series through the relationship between instances. The parent instance is the series and the child instance is the volume of the series.
+If you use a hierarchical description, you can also connect to the series through the relationship between instances.
 
 Example:
 ```
 SELECT 
-    instance_super.id AS parent_instance_id,
-    jsonb_extract_path_text(instance_super.jsonb, 'title') AS parent_instance_title,
-    instance_sub.id AS child_instance_id,
-    jsonb_extract_path_text(instance_sub.jsonb, 'title') AS child_instance_title,
-    jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') AS relationship
+    instance_super.id AS series_instance_id,
+    jsonb_extract_path_text(instance_super.jsonb, 'title') AS series_instance_title,
+    instance_sub.id AS volume_instance_id,
+    jsonb_extract_path_text(instance_sub.jsonb, 'title') AS volume_instance_title
 FROM 
     folio_inventory.instance_relationship
     INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
