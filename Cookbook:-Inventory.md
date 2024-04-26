@@ -590,7 +590,7 @@ ORDER BY
 
 2.1.2.11.1\. Multipart monographs that are part of a series
 --------------------
-As described in the previous chapter, series can also contain multi-part monographs. The following example shows how you can query the titles of series and multi-part monographs together.
+As described in the previous chapter for the series statement, series can also contain multi-part monographs. The following example shows how you can query the titles of series and multi-part monographs together.
 
 Example:
 ```
