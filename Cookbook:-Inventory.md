@@ -640,7 +640,7 @@ FROM
 WHERE 
     (
             multipart_monograph.parent_title_instance_title IS NOT NULL 
-        AND series.volume_instance_title IS NOT NULL 
+        AND series.series_instance_title IS NOT NULL 
     )
 ```
 
