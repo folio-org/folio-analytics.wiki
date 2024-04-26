@@ -553,6 +553,7 @@ ORDER BY
     jsonb_extract_path_text(instance_sub.jsonb, 'title')
 ```
 
+Series can also contain multipart monographs. Please see the following chapter to learn how to query the titles of series and multi-part monographs together.
 
 [[top](#inventory)]
 
@@ -582,6 +583,62 @@ WHERE
 ORDER BY 
     jsonb_extract_path_text(instance_super.jsonb, 'title'),
     jsonb_extract_path_text(instance_sub.jsonb, 'title')
+```
+
+**Multi-part monographs that are part of a series**
+
+As described in the previous chapter, series can also contain multi-part monographs. The following example shows how you can query the titles of series and multi-part monographs together.
+
+Example:
+```
+WITH multipart_monograph AS (
+    SELECT 
+        instance_super.id AS parent_title_instance_id,
+        jsonb_extract_path_text(instance_super.jsonb, 'title') AS parent_title_instance_title,
+        instance_sub.id AS volume_instance_id,
+        jsonb_extract_path_text(instance_sub.jsonb, 'title') AS volume_instance_title
+    FROM 
+        folio_inventory.instance_relationship
+        INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+        INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+        LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid 
+    WHERE 
+        jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'multipart monograph'
+    ORDER BY 
+        jsonb_extract_path_text(instance_super.jsonb, 'title'),
+        jsonb_extract_path_text(instance_sub.jsonb, 'title')
+),
+series AS (
+    SELECT 
+        instance_super.id AS series_instance_id,
+        jsonb_extract_path_text(instance_super.jsonb, 'title') AS series_instance_title,
+        instance_sub.id AS volume_instance_id,
+        jsonb_extract_path_text(instance_sub.jsonb, 'title') AS volume_instance_title
+    FROM 
+        folio_inventory.instance_relationship
+        INNER JOIN folio_inventory.instance AS instance_super ON instance_super.id = instance_relationship.superinstanceid 
+        INNER JOIN folio_inventory.instance AS instance_sub ON instance_sub.id = instance_relationship.subinstanceid 
+        LEFT JOIN folio_inventory.instance_relationship_type ON instance_relationship_type.id = instance_relationship.instancerelationshiptypeid 
+    WHERE 
+        jsonb_extract_path_text(instance_relationship_type.jsonb, 'name') = 'monographic series'
+    ORDER BY 
+        jsonb_extract_path_text(instance_super.jsonb, 'title'),
+        jsonb_extract_path_text(instance_sub.jsonb, 'title')
+)
+SELECT 
+    instance.id AS instance_id,
+    jsonb_extract_path_text(instance.jsonb, 'title') AS volume_title,
+    multipart_monograph.parent_title_instance_title AS multipart_monograph_title,
+    series.series_instance_title AS series_title
+FROM 
+    folio_inventory.instance
+    LEFT JOIN multipart_monograph ON multipart_monograph.volume_instance_id = instance.id
+    LEFT JOIN series ON series.volume_instance_id = instance.id
+WHERE 
+    (
+           multipart_monograph.parent_title_instance_title IS NOT NULL 
+        OR series.volume_instance_title IS NOT NULL 
+    )
 ```
 
 
