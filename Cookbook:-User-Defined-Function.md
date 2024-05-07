@@ -752,7 +752,7 @@ BEGIN
             WHERE 
                 start_date <= u.created_date AND u.created_date < end_date
             ;
-			/* Query End */
+            /* Query End */
     END;
 END;
 $$
