@@ -616,7 +616,7 @@ Sample outputs:
 
 [[top](#user-defined-function)]
 
-6. Reports for the FOLIO app Reporting
+6\. Reports for the FOLIO app Reporting
 --------------------
 
 6.1\. Basics and Tips
