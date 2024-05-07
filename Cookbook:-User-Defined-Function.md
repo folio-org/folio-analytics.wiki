@@ -29,7 +29,9 @@ _Please note:_
     - [5.1\. Creating an UDF to get a table output](#51-creating-an-udf-to-get-a-table-output)
     - [5.2\. Creating an UDF for calculations and an INTEGER output](#52-creating-an-udf-for-calculations-and-an-integer-output)
     - [5.3\. Creating an UDF for formatting and a VARCHAR output](#53-creating-an-udf-for-formatting-and-a-varchar-output)
-- [6\. LDP and Metadb functions](#6-ldp-and-metadb-functions)
+- [6. Reports for the FOLIO app Reporting](#6-reports-for-the-folio-app-reporting)
+    - [6.1\. Basics and Tips](#61-basics-and-tips)
+    - [6.2\. LDP and Metadb functions](#62-ldp-and-metadb-functions)
 
 1\. Creating an UDF
 --------------------
@@ -614,7 +616,38 @@ Sample outputs:
 
 [[top](#user-defined-function)]
 
-6\. LDP and Metadb functions
+6. Reports for the FOLIO app Reporting
+--------------------
+
+6.1\. Basics and Tips
+--------------------
+You need two files to write a report.
+
+* SQL file with an UDF
+* JSON file with the definition of the fields for the formular in the FOLIO app
+
+The SQL file contains an UDF that will be used to querying the data in the database. It must be an UDF because the values for the parameters are individual. The app passes the individual values ​​from the form to the UDF. The mapping between the values ​​from the form and the parameters in the UDF is done by using the named notation when calling the function. 
+
+Example using named notation
+```
+SELECT function(a => 'Hello', b => 'World');
+```
+
+To guarantee the mapping you need the expression in the JSON file for the fields. It is the key `name` in the array `parameters`.
+
+The full description of how you write the reports you can find in the repository of the FOLIO app Reporting.
+
+**Tips**
+
+* The data types for the parameters must match those of the attributes in the database. Otherwise there is an error message.
+* The data types of the attributes in the query (PROCEDURE section) must match those that are then used in the output table (return section). A good practice is to have an explicit type cast for each attribute in the query (PROCEDURE section) that matches the data types in the output (return section).
+* Everything must be unique, that means the schemas must be added to the attributes.
+* SQL and PL/pgSQL can be used. 
+
+
+[[top](#user-defined-function)]
+
+6.2\. LDP and Metadb functions
 --------------------
 Creating functions for LDP and Metadb is similar to the normal way. Like the derived tables, a directive is required at the beginning.
 
@@ -629,28 +662,44 @@ Example for `LDP`:
 DROP FUNCTION IF EXISTS get_users;
 
 CREATE FUNCTION get_users(
-    start_date date DEFAULT '2000-01-01',
-    end_date date DEFAULT '2050-01-01'
+
+    /* Parameters */
+
+    start_date DATE DEFAULT '2000-01-01',
+    end_date   DATE DEFAULT '2050-01-01'
+	
 )
+/* Set return type */
 RETURNS TABLE(
-    id uuid,
-    barcode text,
-    created_date timestamptz
+
+    /* Output table */
+
+    id           UUID,
+    barcode      TEXT,
+    created_date TIMESTAMPTZ
 )
 AS 
+/* Code block */
 $$
 BEGIN
+    
     /* PROCEDURE section */
     BEGIN
+
+        /* RETURN value is the result of a query */
         RETURN QUERY
+
+            /* Query Start */
             SELECT 
-                u.id,
-                u.barcode,
-                u.created_date
+                u.id           :: UUID,
+                u.barcode      :: TEXT,
+                u.created_date :: TIMESTAMPTZ
             FROM 
                 user_users AS u
             WHERE 
-                start_date <= u.created_date AND u.created_date < end_date;
+                start_date <= u.created_date AND u.created_date < end_date
+            ;
+            /* Query End */
     END;
 END;
 $$
@@ -666,28 +715,44 @@ Example for `Metadb`:
 DROP FUNCTION IF EXISTS get_users;
 
 CREATE FUNCTION get_users(
+
+    /* Parameters */
+
     start_date date DEFAULT '2000-01-01',
-    end_date date DEFAULT '2050-01-01'
+    end_date date   DEFAULT '2050-01-01'
+	
 )
+/* Set return type */
 RETURNS TABLE(
-    id uuid,
-    barcode text,
-    created_date timestamptz
+
+    /* Output table */
+
+    id           UUID,
+    barcode      TEXT,
+    created_date TIMESTAMPTZ
 )
 AS 
+/* Code block */
 $$
 BEGIN
+
     /* PROCEDURE section */
     BEGIN
+
+        /* RETURN value is the result of a query */
         RETURN QUERY
+
+            /* Query Start */
             SELECT 
-                u.id,
-                u.barcode,
-                u.created_date
+                u.id           :: UUID,
+                u.barcode      :: TEXT,
+                u.created_date :: TIMESTAMPTZ
             FROM 
                 folio_users.users__t AS u
             WHERE 
-                start_date <= u.created_date AND u.created_date < end_date;
+                start_date <= u.created_date AND u.created_date < end_date
+            ;
+			/* Query End */
     END;
 END;
 $$
